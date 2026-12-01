@@ -312,8 +312,24 @@ function Quizzes() {
                     />
                   </Link>
                 </Tooltip>
-              </div>
               {/* Multiple choice end*/}
+
+              {/* Multiple choice reverse*/}
+                <Tooltip title={t("ACTIVE_QUIZZES.MULTIPLE_CHOICE_REVERSE")} placement="top" arrow>
+                  <Link
+                    className={styles["action-button__icon"]}
+                    to={`/my-quiz/${quiz.quiz_id}/multiple-choice-quiz?language=${quiz?.target_language}&redirect=true`}
+                  >
+                    <img
+                      width={40}
+                      height={40}
+                      src="/assets/multiple-choice-reverse.svg"
+                      alt={t("ACTIVE_QUIZZES.MULTIPLE_CHOICE_REVERSE")}
+                    />
+                  </Link>
+                </Tooltip>
+              </div>
+              {/* Multiple choice reverse END*/}
 
               <div className={styles["vocab-card__footer"]}>
                 <Link

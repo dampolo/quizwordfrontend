@@ -243,6 +243,7 @@
     "AUDIO_REVERSE": "In umgekehrter Reihenfolge hören",
     "LISTEN": "Hörübung",
     "MULTIPLE_CHOICE": "Multiple Choice",
+    "MULTIPLE_CHOICE_REVERSE": "Umgekehrte Multiple Choice",
     "WORD_COUNT_one": "{{count}} Wort",
     "WORD_COUNT_other": "{{count}} Wörter",
     "CREATED": "Erstellt",

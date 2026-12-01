@@ -243,6 +243,7 @@
     "AUDIO_REVERSE": "Listen in reverse order",
     "LISTEN": "Listening exercise",
     "MULTIPLE_CHOICE": "Multiple choice",
+    "MULTIPLE_CHOICE_REVERSE": "Reverse multiple choice",
     "WORD_COUNT_one": "{{count}} word",
     "WORD_COUNT_other": "{{count}} words",
     "CREATED": "Created",

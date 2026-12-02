@@ -318,7 +318,7 @@ function Quizzes() {
                 <Tooltip title={t("ACTIVE_QUIZZES.MULTIPLE_CHOICE_REVERSE")} placement="top" arrow>
                   <Link
                     className={styles["action-button__icon"]}
-                    to={`/my-quiz/${quiz.quiz_id}/multiple-choice-quiz?language=${quiz?.target_language}&redirect=true`}
+                    to={`/my-quiz/${quiz.quiz_id}/multiple-choice-quiz?language=${quiz?.target_language}&redirect=true&reverse=true`}
                   >
                     <img
                       width={40}

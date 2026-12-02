@@ -13,6 +13,8 @@ function MultipleChoiceQuiz() {
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get("redirect") === "true";
   const language = searchParams.get("language");
+  const reverse = searchParams.get("reverse");
+
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -77,7 +79,7 @@ function MultipleChoiceQuiz() {
   useEffect(() => {
     async function loadData() {
       try {
-        const quizData = await getMultipleChoiceQuiz(id, language);
+        const quizData = await getMultipleChoiceQuiz(id, language, reverse);
 
         setQuiz(quizData);
         setCurrentQuestionIndex(0);

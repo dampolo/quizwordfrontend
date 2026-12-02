@@ -153,10 +153,10 @@ export function QuizProvider({
     }
   }
 
-  async function getMultipleChoiceQuiz(id, language) {
+  async function getMultipleChoiceQuiz(id, language, reverse = false) {
     try {
       const response = await apiFetch(
-        `${api}multiple-choice-quiz/?id=${id}&language=${language}`,
+        `${api}multiple-choice-quiz/?id=${id}&language=${language}&reverse=${reverse}`,
       );
       const data = await response.json();
       if (!response.ok) {

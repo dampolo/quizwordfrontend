@@ -1,2 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /my-quiz/
+Disallow: /api/
+
+Sitemap: https://quiz-word.com/sitemap.xml

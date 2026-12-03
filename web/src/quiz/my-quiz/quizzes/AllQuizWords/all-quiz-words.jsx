@@ -332,7 +332,7 @@ function AllQuizWords() {
 
                   <div className={styles["column"]}>
                     <span className={styles["label"]}>Wort</span>
-                    <h4>{item.correct_answer}</h4>
+                    <h4>{item.source_word}</h4>
                   </div>
 
                   <div className={styles["column"]}>

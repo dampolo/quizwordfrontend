@@ -13,7 +13,7 @@ function MultipleChoiceQuiz() {
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get("redirect") === "true";
   const language = searchParams.get("language");
-  const reverse = searchParams.get("reverse");
+  const reverse = searchParams.get("reverse") === "true";
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState([]);
@@ -51,17 +51,16 @@ function MultipleChoiceQuiz() {
       { id: currentConcept.id, answer: formData.answer },
     ];
 
-    console.log(updatedAnswers);
     
-
     if (currentQuestionIndex === concepts.length - 1) {
       setIsSubmitting(true);
-      try {
-        const result = await postQuizAnswers(id, {
-          direction: "FORWARD",
+      let payload = {
+          direction:  reverse ? "REVERSE" : "FORWARD",
           answers: updatedAnswers,
-        });
-        navigate(`/my-quiz/${id}/quiz-results?language=${language}&redirect=true`, { state: result });
+        }
+      try {
+        const result = await postQuizAnswers(id, payload );
+        navigate(`/my-quiz/${id}/quiz-results?language=${language}&redirect=true$reverse=${reverse}`, { state: result });
       } catch (error) {
         toast.error(error.message || "Quiz could not be submitted.");
       } finally {

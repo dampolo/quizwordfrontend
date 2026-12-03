@@ -302,7 +302,7 @@ function Quizzes() {
                 <Tooltip title={t("ACTIVE_QUIZZES.MULTIPLE_CHOICE")} placement="top" arrow>
                   <Link
                     className={styles["action-button__icon"]}
-                    to={`/my-quiz/${quiz.quiz_id}/multiple-choice-quiz?language=${quiz?.target_language}&redirect=true`}
+                    to={`/my-quiz/${quiz.quiz_id}/multiple-choice-quiz?language=${quiz?.target_language}&redirect=true&reverse=false`}
                   >
                     <img
                       width={40}
@@ -315,7 +315,7 @@ function Quizzes() {
               {/* Multiple choice end*/}
 
               {/* Multiple choice reverse*/}
-                {/* <Tooltip title={t("ACTIVE_QUIZZES.MULTIPLE_CHOICE_REVERSE")} placement="top" arrow>
+                <Tooltip title={t("ACTIVE_QUIZZES.MULTIPLE_CHOICE_REVERSE")} placement="top" arrow>
                   <Link
                     className={styles["action-button__icon"]}
                     to={`/my-quiz/${quiz.quiz_id}/multiple-choice-quiz?language=${quiz?.target_language}&redirect=true&reverse=true`}
@@ -327,7 +327,7 @@ function Quizzes() {
                       alt={t("ACTIVE_QUIZZES.MULTIPLE_CHOICE_REVERSE")}
                     />
                   </Link>
-                </Tooltip> */}
+                </Tooltip>
               </div>
               {/* Multiple choice reverse END*/}
 

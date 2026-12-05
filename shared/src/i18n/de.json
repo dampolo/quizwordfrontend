@@ -287,6 +287,51 @@
     "SUCCESS": "Bewertungen",
     "PRICE": "Preis"
   },
+  "PRICING": {
+    "BADGE": "Einfache, transparente Preise",
+    "TITLE": "Wähle dein Lernprogramm",
+    "DESCRIPTION": "Lerne Sprachen schneller mit wissenschaftlich fundierten Wiederholungen, interaktiven Quizzen und persönlichen Lernplänen.",
+    "ONE_TIME": "einmalig",
+    "STANDARD": {
+      "BADGE": "Einstieg",
+      "DESCRIPTION": "Alles für dein tägliches Vokabeltraining in deinem eigenen Tempo.",
+      "AMOUNT": "0 €",
+      "FEATURES": {
+        "VOCABULARY_LISTS": "Grundwortschatz-Listen",
+        "FLASHCARDS": "Einfache Lernkarten",
+        "DAILY_QUIZZES": "Bis zu 3 Quizze pro Tag",
+        "PROGRESS_TRACKING": "Einfache Lernfortschrittsübersicht"
+      },
+      "ACTION": "Jetzt starten"
+    },
+    "PREMIUM": {
+      "POPULAR": "Am beliebtesten",
+      "BADGE": "Empfohlen",
+      "DESCRIPTION": "Alles, um dir Wörter schneller zu merken und sicherer zu sprechen.",
+      "AMOUNT": "9,99 €",
+      "FEATURES": {
+        "UNLIMITED_QUIZZES": "Unbegrenzte Quizze",
+        "SPACED_REPETITION": "Intelligente Wiederholungsintervalle",
+        "NATIVE_AUDIO": "Aussprache durch Muttersprachler",
+        "MNEMONICS": "Eselsbrücken und Beispielsätze",
+        "OFFLINE_MODE": "Offline-Modus zum Lernen unterwegs"
+      },
+      "ACTION": "Premium anfragen"
+    },
+    "PRO": {
+      "BADGE": "Vollzugriff",
+      "DESCRIPTION": "Für intensives Lernen, Sprachbegeisterte und die Prüfungsvorbereitung.",
+      "AMOUNT": "19,99 €",
+      "FEATURES": {
+        "PREMIUM_INCLUSIONS": "Alles aus Premium, zusätzlich:",
+        "AI_STUDY_PLANS": "Persönliche KI-Lernpläne",
+        "BULK_IMPORT": "Sammelimport für CSV und Kartensätze",
+        "LANGUAGE_PAIR_SWITCHING": "Wechsel zwischen Sprachpaaren",
+        "PRIORITY_SUPPORT": "Priorisierter Support rund um die Uhr"
+      },
+      "ACTION": "Pro anfragen"
+    }
+  },
   "BUTTONS": {
     "CANCEL": "Abbrechen",
     "SAVE": "Speichern",

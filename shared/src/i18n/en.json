@@ -287,6 +287,51 @@
     "SUCCESS": "Stories",
     "PRICE": "Price"
   },
+  "PRICING": {
+    "BADGE": "Simple, Transparent Pricing",
+    "TITLE": "Choose Your Learning Plan",
+    "DESCRIPTION": "Accelerate your language mastery with science-backed spaced repetition, interactive quizzes, and personalized study paths.",
+    "ONE_TIME": "one-time",
+    "STANDARD": {
+      "BADGE": "Starter",
+      "DESCRIPTION": "Essential tools to build your daily vocabulary habit at your own pace.",
+      "AMOUNT": "€0",
+      "FEATURES": {
+        "VOCABULARY_LISTS": "Core vocabulary lists",
+        "FLASHCARDS": "Basic flashcards",
+        "DAILY_QUIZZES": "Up to 3 quizzes per day",
+        "PROGRESS_TRACKING": "Standard progress tracking"
+      },
+      "ACTION": "Get Started"
+    },
+    "PREMIUM": {
+      "POPULAR": "Most Popular",
+      "BADGE": "Recommended",
+      "DESCRIPTION": "Everything you need to retain words faster and speak with confidence.",
+      "AMOUNT": "€9.99",
+      "FEATURES": {
+        "UNLIMITED_QUIZZES": "Unlimited quizzes",
+        "SPACED_REPETITION": "Smart spaced repetition",
+        "NATIVE_AUDIO": "Native audio pronunciation",
+        "MNEMONICS": "Mnemonic tips & example sentences",
+        "OFFLINE_MODE": "Offline mode for studying anywhere"
+      },
+      "ACTION": "Ask about Premium"
+    },
+    "PRO": {
+      "BADGE": "All-Access",
+      "DESCRIPTION": "Built for power learners, polyglots, and intensive exam preparation.",
+      "AMOUNT": "€19.99",
+      "FEATURES": {
+        "PREMIUM_INCLUSIONS": "Everything in Premium, plus:",
+        "AI_STUDY_PLANS": "AI-powered personalized study plans",
+        "BULK_IMPORT": "Bulk CSV & deck import",
+        "LANGUAGE_PAIR_SWITCHING": "Multi-language pair switching",
+        "PRIORITY_SUPPORT": "Priority 24/7 support"
+      },
+      "ACTION": "Ask about Pro"
+    }
+  },
   "BUTTONS": {
     "CANCEL": "Cancel",
     "SAVE": "Save",

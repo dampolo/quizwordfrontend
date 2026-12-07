@@ -287,6 +287,25 @@
     "SUCCESS": "Stories",
     "PRICE": "Price"
   },
+  "PAYMENT": {
+    "BACK": "Back to pricing",
+    "TITLE": "Payment",
+    "DESCRIPTION": "Complete your purchase to start learning languages with Quiz Word.",
+    "METHOD": "Payment method",
+    "PAYPAL_CAPTION": "Fast & secure",
+    "PAYPAL_NOTE": "You’ll be redirected to PayPal’s secure website to complete this transaction.",
+    "VOUCHER": "Voucher",
+    "VOUCHER_PLACEHOLDER": "Your voucher code",
+    "REDEEM": "Redeem",
+    "SUMMARY": "Order summary",
+    "PRODUCT_DESCRIPTION": "Unlimited access • All courses & quizzes",
+    "COURSE_PRICE": "Course price",
+    "TAX": "VAT ({{rate}})",
+    "TOTAL": "Total",
+    "BUY": "Buy",
+    "SECURE_PAYMENT": "Secure, SSL-encrypted payment",
+    "GUARANTEE": "14-day money-back guarantee"
+  },
   "PRICING": {
     "BADGE": "Simple, Transparent Pricing",
     "TITLE": "Choose Your Learning Plan",

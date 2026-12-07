@@ -287,6 +287,25 @@
     "SUCCESS": "Bewertungen",
     "PRICE": "Preis"
   },
+  "PAYMENT": {
+    "BACK": "Zur Preisübersicht",
+    "TITLE": "Zahlung",
+    "DESCRIPTION": "Schließe deinen Kauf ab, um deine Sprachlernreise mit Quiz Word zu beginnen.",
+    "METHOD": "Zahlungsmethode",
+    "PAYPAL_CAPTION": "Schnell & Sicher",
+    "PAYPAL_NOTE": "Zum Abschluss dieser Transaktion wirst du auf die sicheren Server von PayPal weitergeleitet.",
+    "VOUCHER": "Gutschein",
+    "VOUCHER_PLACEHOLDER": "Dein Gutschein",
+    "REDEEM": "Einlösen",
+    "SUMMARY": "Bestellübersicht",
+    "PRODUCT_DESCRIPTION": "Unbegrenzter Zugang • Alle Kurse & Quizze",
+    "COURSE_PRICE": "Kurspreis",
+    "TAX": "MwSt ({{rate}})",
+    "TOTAL": "Gesamt",
+    "BUY": "Kaufen",
+    "SECURE_PAYMENT": "SSL-verschlüsselte, sichere Zahlung",
+    "GUARANTEE": "14 Tage Geld-zurück-Garantie"
+  },
   "PRICING": {
     "BADGE": "Einfache, transparente Preise",
     "TITLE": "Wähle dein Lernprogramm",

@@ -1,14 +1,11 @@
 @use "../../../styles/basic";
 
-$checkout-accent: #4f42df;
-$checkout-border: #deddee;
-
 .checkout {
-  --checkout-badge-bg: #e1ddfc;
+  --checkout-badge-bg: #{basic.$qw-third};
 
   min-height: 100vh;
   padding: 0.625rem clamp(1.25rem, 6.3vw, 3.5rem) 2rem;
-  background-color: #f6f7fc;
+  background-color: basic.$qw-bg-quiz;
   color: basic.$qw-color-heading;
   font-size: 0.71875rem;
   line-height: 1.6;
@@ -32,11 +29,11 @@ $checkout-border: #deddee;
       }
 
       &:hover {
-        color: $checkout-accent;
+        color: basic.$qw-primary;
       }
 
       &:focus-visible {
-        outline: 0.125rem solid $checkout-accent;
+        outline: 0.125rem solid basic.$qw-primary;
       }
     }
 
@@ -60,24 +57,10 @@ $checkout-border: #deddee;
         aspect-ratio: 1;
         border-radius: 0.375rem;
         background-color: var(--checkout-badge-bg);
-        color: $checkout-accent;
+        color: basic.$qw-primary;
 
         svg {
           width: 1rem;
-        }
-      }
-
-      .checkout__button {
-        min-height: 2.125rem;
-        padding: 0.375rem 1rem;
-        border-radius: 0.375rem;
-        background-color: $checkout-accent;
-        color: basic.$qw-fourth;
-        font-size: 0.625rem;
-        font-weight: 650;
-
-        &:disabled {
-          cursor: default;
         }
       }
 
@@ -109,7 +92,7 @@ $checkout-border: #deddee;
             gap: 0.75rem;
             min-height: 4.3125rem;
             padding: 0.75rem 1.0625rem;
-            border: 0.09375rem solid $checkout-accent;
+            border: 0.09375rem solid basic.$qw-primary;
             border-radius: 0.5625rem;
             background-color: basic.$qw-fourth;
 
@@ -132,7 +115,7 @@ $checkout-border: #deddee;
               width: 1.0625rem;
               height: 1.0625rem;
               margin-inline-start: auto;
-              accent-color: $checkout-accent;
+              accent-color: basic.$qw-primary;
             }
           }
 
@@ -146,11 +129,16 @@ $checkout-border: #deddee;
             display: flex;
             gap: 0.6875rem;
 
+            .main-quiz-button {
+              width: auto;
+              margin: 0;
+            }
+
             input {
               flex: 1;
               min-width: 0;
               padding: 0.375rem 0.6875rem;
-              border: 0.0625rem solid #cecee1;
+              border: 0.0625rem solid basic.$qw-border-color;
               border-radius: 0.375rem;
               background-color: basic.$qw-fourth;
               color: inherit;
@@ -160,7 +148,7 @@ $checkout-border: #deddee;
               }
 
               &:focus-visible {
-                outline: 0.125rem solid $checkout-accent;
+                outline: 0.125rem solid basic.$qw-primary;
                 outline-offset: -0.125rem;
               }
             }
@@ -170,10 +158,10 @@ $checkout-border: #deddee;
 
       .checkout__summary {
         padding: 0.9375rem 1.0625rem 1.1875rem;
-        border: 0.0625rem solid $checkout-border;
+        border: 0.0625rem solid basic.$qw-border-color;
         border-radius: 0.5625rem;
         background-color: basic.$qw-fourth;
-        box-shadow: 0 0.5rem 1.125rem rgba($checkout-accent, 0.055);
+        box-shadow: basic.$box-shadow;
 
         h2 {
           font-size: 1.0625rem;
@@ -231,7 +219,7 @@ $checkout-border: #deddee;
             font-weight: 550;
 
             dd {
-              color: $checkout-accent;
+              color: basic.$qw-primary;
               font-size: 1rem;
               font-weight: 700;
             }
@@ -239,9 +227,8 @@ $checkout-border: #deddee;
         }
 
         .checkout__buy {
-          width: 100%;
+          max-width: none;
           margin-top: 0.9375rem;
-          box-shadow: 0 0.125rem 0.1875rem rgba($checkout-accent, 0.23);
           text-transform: uppercase;
         }
 
@@ -258,9 +245,9 @@ $checkout-border: #deddee;
 
             .checkout__guarantee-icon {
               flex: none;
-              width: 0.6875rem;
+              width: 1rem;
               aspect-ratio: 1;
-              background-color: $checkout-accent;
+              background-color: basic.$qw-primary;
               mask: var(--checkout-guarantee-icon) center / contain no-repeat;
 
               &--secure {
@@ -286,10 +273,6 @@ $checkout-border: #deddee;
 
     .checkout__columns {
       grid-template-columns: minmax(0, 1fr);
-
-      .checkout__button {
-        min-height: 2.75rem;
-      }
 
       .checkout__details .checkout__voucher .checkout__voucher-fields input {
         font-size: 1rem;

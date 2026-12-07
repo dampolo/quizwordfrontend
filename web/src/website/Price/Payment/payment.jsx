@@ -56,7 +56,7 @@ function Payment() {
               <h2><label htmlFor="checkout-voucher">{t("VOUCHER")}</label></h2>
               <div className="checkout__voucher-fields">
                 <input id="checkout-voucher" name="voucher" type="text" placeholder={t("VOUCHER_PLACEHOLDER")} />
-                <button className="checkout__button" type="button" disabled>{t("REDEEM")}</button>
+                <button className="main-quiz-button" type="button">{t("REDEEM")}</button>
               </div>
             </section>
           </div>
@@ -90,7 +90,7 @@ function Payment() {
               </div>
             </dl>
 
-            <button className="checkout__button checkout__buy" type="button" disabled>
+            <button className="main-quiz-button checkout__buy" type="button">
               {t("BUY")} <span aria-hidden="true">⟶</span>
             </button>
 

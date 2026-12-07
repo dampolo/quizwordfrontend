@@ -1,29 +1,30 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import "./price.scss";
-
+import PageTitle from "../../components/PageTitle/PageTitle";
+import BackButton from "../../components/BackButton/BackButton";
 
 function Price() {
   const { t } = useTranslation();
 
   return (
     <main className="main-price">
+      <PageTitle title="Price" />
+      <BackButton to="/" className="back-button" aria-label={t("BACK")} />
       <section className="pricing" aria-labelledby="pricing-title">
         <header className="pricing-header">
           <span className="pricing-badge">
-            <span aria-hidden="true">✦</span>{" "}
-            {t("PRICING.BADGE")}
+            <span aria-hidden="true">✦</span> {t("PRICING.BADGE")}
           </span>
-          <h1 id="pricing-title">
-            {t("PRICING.TITLE")}
-          </h1>
-          <p>
-            {t("PRICING.DESCRIPTION")}
-          </p>
+          <h1 id="pricing-title">{t("PRICING.TITLE")}</h1>
+          <p>{t("PRICING.DESCRIPTION")}</p>
         </header>
 
         <div className="pricing-plans">
-          <article className="plan plan--standard" aria-labelledby="pricing-standard">
+          <article
+            className="plan plan--standard"
+            aria-labelledby="pricing-standard"
+          >
             <div className="plan-header">
               <h2 id="pricing-standard">
                 <span
@@ -63,7 +64,9 @@ function Price() {
                 <span
                   aria-hidden="true"
                   className="pricing-icon"
-                  style={{ "--pricing-icon": "url(/assets/multiple-choice.svg)" }}
+                  style={{
+                    "--pricing-icon": "url(/assets/multiple-choice.svg)",
+                  }}
                 />
                 {t("PRICING.STANDARD.FEATURES.DAILY_QUIZZES")}
               </li>
@@ -82,7 +85,10 @@ function Price() {
             </Link>
           </article>
 
-          <article className="plan plan--premium" aria-labelledby="pricing-premium">
+          <article
+            className="plan plan--premium"
+            aria-labelledby="pricing-premium"
+          >
             <span className="plan-popular">
               <span aria-hidden="true">★</span> {t("PRICING.PREMIUM.POPULAR")}
             </span>
@@ -110,7 +116,9 @@ function Price() {
                 <span
                   aria-hidden="true"
                   className="pricing-icon"
-                  style={{ "--pricing-icon": "url(/assets/multiple-choice.svg)" }}
+                  style={{
+                    "--pricing-icon": "url(/assets/multiple-choice.svg)",
+                  }}
                 />
                 {t("PRICING.PREMIUM.FEATURES.UNLIMITED_QUIZZES")}
               </li>
@@ -159,15 +167,15 @@ function Price() {
                 <span
                   aria-hidden="true"
                   className="pricing-icon"
-                  style={{ "--pricing-icon": "url(/assets/multiple-choice.svg)" }}
+                  style={{
+                    "--pricing-icon": "url(/assets/multiple-choice.svg)",
+                  }}
                 />
                 Pro
               </h2>
               <span className="plan-badge">{t("PRICING.PRO.BADGE")}</span>
             </div>
-            <p className="plan-description">
-              {t("PRICING.PRO.DESCRIPTION")}
-            </p>
+            <p className="plan-description">{t("PRICING.PRO.DESCRIPTION")}</p>
             <p className="plan-price">
               <strong>{t("PRICING.PRO.AMOUNT")}</strong>{" "}
               <span>{t("PRICING.ONE_TIME")}</span>
@@ -178,7 +186,9 @@ function Price() {
                 <span
                   aria-hidden="true"
                   className="pricing-icon"
-                  style={{ "--pricing-icon": "url(/assets/multiple-choice.svg)" }}
+                  style={{
+                    "--pricing-icon": "url(/assets/multiple-choice.svg)",
+                  }}
                 />
                 {t("PRICING.PRO.FEATURES.PREMIUM_INCLUSIONS")}
               </li>

@@ -301,6 +301,8 @@
     "PRODUCT_DESCRIPTION": "Unbegrenzter Zugang • Alle Kurse & Quizze",
     "COURSE_PRICE": "Kurspreis",
     "TAX": "MwSt ({{rate}})",
+    "DISCOUNT": "Rabat ({{rate}})",
+
     "TOTAL": "Gesamt",
     "BUY": "Kaufen",
     "SECURE_PAYMENT": "SSL-verschlüsselte, sichere Zahlung",

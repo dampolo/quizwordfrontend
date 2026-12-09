@@ -301,6 +301,8 @@
     "PRODUCT_DESCRIPTION": "Unlimited access • All courses & quizzes",
     "COURSE_PRICE": "Course price",
     "TAX": "VAT ({{rate}})",
+    "DISCOUNT": "Discount ({{rate}})",
+
     "TOTAL": "Total",
     "BUY": "Buy",
     "SECURE_PAYMENT": "Secure, SSL-encrypted payment",

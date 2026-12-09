@@ -32,8 +32,6 @@ export function PurchaseProvider({
         error.response = data;
         throw error;
       }
-      console.log(data);
-
       return data;
     } catch (error) {
       console.error("Email change failed:", error);
@@ -58,7 +56,9 @@ export function PurchaseProvider({
   }
 
   return (
-    <PurchaseContext.Provider value={{ checkDiscountCode, getServiceCatalog }}>
+    <PurchaseContext.Provider
+      value={{ checkDiscountCode, getServiceCatalog }}
+    >
       {children}
     </PurchaseContext.Provider>
   );

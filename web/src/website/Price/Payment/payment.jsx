@@ -16,10 +16,10 @@ function Payment() {
   const initialData = { code: null, abo_choice: program };
 
   const [discountCode, setDiscountCode] = useState(initialData);
-  const [serviceData, setServiceData] = useState(null);
+  const [regularServiceData, setRegularServiceData] = useState(null);
+  const [discountedServiceData, setDiscountedServiceData] = useState(null);
   const [discountError, setDiscountError] = useState(null);
   const [isCheckingDiscount, setIsCheckingDiscount] = useState(true);
-
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -31,7 +31,6 @@ function Payment() {
     });
   }
 
-
   async function handleCheckDiscountCode(payload) {
     setDiscountError(null);
     setIsCheckingDiscount(true);
@@ -39,14 +38,17 @@ function Payment() {
     try {
       const response = await checkDiscountCode(payload);
 
-      if (response) {
-        setServiceData(response);
+      if (response?.discount) {
+        setDiscountedServiceData(response);
+      } else if (response) {
+        setRegularServiceData(response);
+        setDiscountedServiceData(null);
       }
     } catch (error) {
       const message = error.response?.message || t("VOUCHER_ERROR");
-
       if (payload.code != null) {
         setDiscountError({ code: payload.code, message });
+        setDiscountedServiceData(null);
       }
 
       toast.error(message);
@@ -68,7 +70,7 @@ function Payment() {
     style: "percent",
     maximumFractionDigits: 2,
   });
-  const amounts = serviceData?.amounts;
+  const amounts = (discountedServiceData ?? regularServiceData)?.amounts;
   const netAmount = amounts?.net_amount;
   const taxAmount = amounts?.tax_amount;
   const discountAmount = amounts?.discount_amount;
@@ -228,9 +230,9 @@ function Payment() {
 
               <div
                 className={
-                  amounts == null
-                    ? "checkout__discount"
-                    : "checkout__discount discount_code"
+                  discountedServiceData != null
+                    ? "checkout__discount discount_code"
+                    : "checkout__discount"
                 }
               >
                 <dt>

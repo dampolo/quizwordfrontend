@@ -55,8 +55,13 @@ function Payment() {
     style: "percent",
     maximumFractionDigits: 2,
   });
-  const taxPercentage = serviceData?.amounts?.tax_percentage;
-  const discountPercentage = serviceData?.amounts?.discount_percentage;
+  const amounts = serviceData?.amounts;
+  const netAmount = amounts?.net_amount;
+  const taxAmount = amounts?.tax_amount;
+  const discountAmount = amounts?.discount_amount;
+  const grossAmount = amounts?.gross_amount;
+  const taxPercentage = amounts?.tax_percentage;
+  const discountPercentage = amounts?.discount_percentage;
 
   return (
     <main className="checkout" aria-labelledby="checkout-title">
@@ -165,7 +170,9 @@ function Payment() {
               {/* Netto */}
               <div>
                 <dt>{t("COURSE_PRICE")}</dt>
-                <dd>{currency.format(serviceData?.amounts?.net_amount)}</dd>
+                <dd>
+                  {netAmount != null ? currency.format(Number(netAmount)) : "-"}
+                </dd>
               </div>
 
               {/* Tax */}
@@ -178,12 +185,14 @@ function Payment() {
                         : percent.format(taxPercentage / 100),
                   })}
                 </dt>
-                <dd>{currency.format(serviceData?.amounts?.tax_amount)}</dd>
+                <dd>
+                  {taxAmount != null ? currency.format(Number(taxAmount)) : "-"}
+                </dd>
               </div>
 
               <div
                 className={
-                  serviceData?.amounts == null
+                  amounts == null
                     ? "checkout__discount"
                     : "checkout__discount discount_code"
                 }
@@ -197,14 +206,18 @@ function Payment() {
                   })}
                 </dt>
                 <dd>
-                  {currency.format(serviceData?.amounts?.discount_amount)}
+                  {discountAmount != null
+                    ? currency.format(Number(discountAmount))
+                    : "-"}
                 </dd>
               </div>
 
               {/* Gross Amount */}
               <div className="checkout__total">
                 <dt>{t("TOTAL")}</dt>
-                <dd>{currency.format(serviceData?.amounts?.gross_amount)}</dd>
+                <dd>
+                  {grossAmount != null ? currency.format(Number(grossAmount)) : "-"}
+                </dd>
               </div>
             </dl>
 

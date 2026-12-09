@@ -5,13 +5,14 @@ import PageTitle from "../../components/PageTitle/PageTitle";
 import BackButton from "../../components/BackButton/BackButton";
 import usePurchase from "@quizword/shared/purchase/usePurchase";
 import { toast } from "react-toastify";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function Price() {
   const { t } = useTranslation();
   const { getServiceCatalog } = usePurchase();
 
   const [service, setService] = useState([]);
+  const catalogRequest = useRef(null);
 
   const amountPremium = service[0]?.amount;
   const amountPro = service[1]?.amount;
@@ -21,23 +22,32 @@ function Price() {
     maximumFractionDigits: 2,
   });
 
-  async function loadServiceCatalog() {
-    try {
-      const response = await getServiceCatalog();
-      if (!response) return;
-
-      setService(response);
-      console.log(response);
-    } catch (error) {
-      const message = error.response?.message;
-
-      toast.error(message);
-    }
-  }
-
   useEffect(() => {
+    let active = true;
+
+    // Reuse the request if React runs this effect again during the same visit.
+    const request = (catalogRequest.current ??= getServiceCatalog());
+
+    async function loadServiceCatalog() {
+      try {
+        const response = await request;
+
+        if (active && Array.isArray(response)) {
+          setService(response);
+        }
+      } catch (error) {
+        if (active) {
+          toast.error(error?.response?.message ?? "Failed to load prices.");
+        }
+      }
+    }
+
     loadServiceCatalog();
-  }, []);
+
+    return () => {
+      active = false;
+    };
+  }, [getServiceCatalog]);
 
   return (
     <main className="main-price">

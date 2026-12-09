@@ -156,7 +156,7 @@ function Price() {
               </li>
             </ul>
 
-            <Link className="main-quiz-button" to="/contact">
+            <Link className="main-quiz-button" to="/price/payment?program=premium">
               {t("PRICING.PREMIUM.ACTION")}
             </Link>
           </article>
@@ -226,7 +226,7 @@ function Price() {
               </li>
             </ul>
 
-            <Link className="plan-action" to="/contact">
+            <Link className="plan-action"to="/price/payment?program=pro">
               {t("PRICING.PRO.ACTION")}
             </Link>
           </article>

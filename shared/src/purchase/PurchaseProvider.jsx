@@ -8,6 +8,7 @@ export function PurchaseProvider({
   api: apiOverride,
   apiFetch: fetchOverride,
   request,
+  onError = console.error,
 }) {
   const contextApi = useApi();
   const api = apiOverride ?? contextApi;
@@ -40,8 +41,24 @@ export function PurchaseProvider({
     }
   }
 
+  async function getServiceCatalog() {
+    try {
+      const response = await apiFetch(`${api}service-catalog/`);
+
+      if (!response.ok) {
+        throw new Error("Failed to load prices.");
+      }
+
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error(error);
+      onError("Failed to load quizzes.");
+    }
+  }
+
   return (
-    <PurchaseContext.Provider value={{ checkDiscountCode }}>
+    <PurchaseContext.Provider value={{ checkDiscountCode, getServiceCatalog }}>
       {children}
     </PurchaseContext.Provider>
   );

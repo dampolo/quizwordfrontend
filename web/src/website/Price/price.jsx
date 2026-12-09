@@ -3,9 +3,41 @@ import { Link } from "react-router-dom";
 import "./price.scss";
 import PageTitle from "../../components/PageTitle/PageTitle";
 import BackButton from "../../components/BackButton/BackButton";
+import usePurchase from "@quizword/shared/purchase/usePurchase";
+import { toast } from "react-toastify";
+import { useEffect, useState } from "react";
 
 function Price() {
   const { t } = useTranslation();
+  const { getServiceCatalog } = usePurchase();
+
+  const [service, setService] = useState([]);
+
+  const amountPremium = service[0]?.amount;
+  const amountPro = service[1]?.amount;
+
+  const formatter = new Intl.NumberFormat("de-DE", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+
+  async function loadServiceCatalog() {
+    try {
+      const response = await getServiceCatalog();
+      if (!response) return;
+
+      setService(response);
+      console.log(response);
+    } catch (error) {
+      const message = error.response?.message;
+
+      toast.error(message);
+    }
+  }
+
+  useEffect(() => {
+    loadServiceCatalog();
+  }, []);
 
   return (
     <main className="main-price">
@@ -40,7 +72,7 @@ function Price() {
               {t("PRICING.STANDARD.DESCRIPTION")}
             </p>
             <p className="plan-price">
-              <strong>{t("PRICING.STANDARD.AMOUNT")}</strong>
+              <strong>€ 0</strong>
             </p>
 
             <ul className="plan-features">
@@ -99,7 +131,7 @@ function Price() {
                   className="pricing-icon"
                   style={{ "--pricing-icon": "url(/assets/flip-card.svg)" }}
                 />
-                Premium
+                {service[0]?.abo_choice}
               </h2>
               <span className="plan-badge">{t("PRICING.PREMIUM.BADGE")}</span>
             </div>
@@ -107,7 +139,11 @@ function Price() {
               {t("PRICING.PREMIUM.DESCRIPTION")}
             </p>
             <p className="plan-price">
-              <strong>{t("PRICING.PREMIUM.AMOUNT")}</strong>{" "}
+              <strong>
+                {amountPremium != null
+                  ? `€ ${formatter.format(Number(amountPremium))}`
+                  : ""}
+              </strong>{" "}
               <span>{t("PRICING.ONE_TIME")}</span>
             </p>
 
@@ -156,7 +192,10 @@ function Price() {
               </li>
             </ul>
 
-            <Link className="main-quiz-button" to="/price/payment?program=premium">
+            <Link
+              className="main-quiz-button"
+              to="/price/payment?program=premium"
+            >
               {t("PRICING.PREMIUM.ACTION")}
             </Link>
           </article>
@@ -171,13 +210,17 @@ function Price() {
                     "--pricing-icon": "url(/assets/multiple-choice.svg)",
                   }}
                 />
-                Pro
+                {service[1]?.abo_choice}
               </h2>
               <span className="plan-badge">{t("PRICING.PRO.BADGE")}</span>
             </div>
             <p className="plan-description">{t("PRICING.PRO.DESCRIPTION")}</p>
             <p className="plan-price">
-              <strong>{t("PRICING.PRO.AMOUNT")}</strong>{" "}
+              <strong>
+                {amountPro != null
+                  ? `€ ${formatter.format(Number(amountPro))}`
+                  : ""}
+              </strong>{" "}
               <span>{t("PRICING.ONE_TIME")}</span>
             </p>
 
@@ -226,7 +269,7 @@ function Price() {
               </li>
             </ul>
 
-            <Link className="plan-action"to="/price/payment?program=pro">
+            <Link className="plan-action" to="/price/payment?program=pro">
               {t("PRICING.PRO.ACTION")}
             </Link>
           </article>

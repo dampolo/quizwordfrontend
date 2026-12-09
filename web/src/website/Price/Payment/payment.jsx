@@ -17,28 +17,41 @@ function Payment() {
 
   const [discountCode, setDiscountCode] = useState(initialData);
   const [serviceData, setServiceData] = useState(null);
+  const [discountError, setDiscountError] = useState(null);
+  const [isCheckingDiscount, setIsCheckingDiscount] = useState(true);
+
 
   function handleChange(e) {
     const { name, value } = e.target;
-    console.log(name);
 
+    setDiscountError(null);
     setDiscountCode({
       ...discountCode,
       [name]: value,
     });
   }
 
-  async function handleCheckDiscountCode() {
+
+  async function handleCheckDiscountCode(payload) {
+    setDiscountError(null);
+    setIsCheckingDiscount(true);
+
     try {
-      const response = await checkDiscountCode(discountCode);
-      if (!response) return;
+      const response = await checkDiscountCode(payload);
 
-      setServiceData(response);
-      console.log(response);
+      if (response) {
+        setServiceData(response);
+      }
     } catch (error) {
-      const message = error.response?.message;
+      const message = error.response?.message || t("VOUCHER_ERROR");
 
-      toast.error(message || t("LOGIN.ERROR"));
+      if (payload.code != null) {
+        setDiscountError({ code: payload.code, message });
+      }
+
+      toast.error(message);
+    } finally {
+      setIsCheckingDiscount(false);
     }
   }
 
@@ -62,6 +75,8 @@ function Payment() {
   const grossAmount = amounts?.gross_amount;
   const taxPercentage = amounts?.tax_percentage;
   const discountPercentage = amounts?.discount_percentage;
+  const voucherError =
+    discountError?.code === discountCode.code ? discountError?.message : null;
 
   return (
     <main className="checkout" aria-labelledby="checkout-title">
@@ -129,19 +144,37 @@ function Payment() {
                 <label htmlFor="checkout-voucher">{t("VOUCHER")}</label>
               </h2>
               <div className="checkout__voucher-fields">
-                <input
-                  id="checkout-voucher"
-                  name="code"
-                  type="text"
-                  value={discountCode.code}
-                  onChange={handleChange}
-                  placeholder={t("VOUCHER_PLACEHOLDER")}
-                />
+                <div className="checkout__voucher-input">
+                  <input
+                    id="checkout-voucher"
+                    name="code"
+                    type="text"
+                    value={discountCode.code ?? ""}
+                    onChange={handleChange}
+                    placeholder={t("VOUCHER_PLACEHOLDER")}
+                    aria-invalid={Boolean(voucherError)}
+                    aria-describedby={
+                      voucherError ? "checkout-voucher-error" : undefined
+                    }
+                  />
+                  {voucherError && (
+                    <div id="checkout-voucher-error" className="discount-error">
+                      <img
+                        width={25}
+                        height={25}
+                        src="/assets/error.svg"
+                        alt=""
+                      />
+                      {voucherError}
+                    </div>
+                  )}
+                </div>
 
                 <button
                   className="main-quiz-button"
                   type="button"
-                  onClick={handleCheckDiscountCode}
+                  onClick={() => handleCheckDiscountCode(discountCode)}
+                  disabled={isCheckingDiscount}
                 >
                   {t("REDEEM")}
                 </button>
@@ -161,7 +194,10 @@ function Payment() {
                 </svg>
               </span>
               <div>
-                <h3>Quiz Word <span className="checkout__programm">{program}</span></h3>
+                <h3>
+                  Quiz Word{" "}
+                  <span className="checkout__programm">{program}</span>
+                </h3>
                 <p>{t("PRODUCT_DESCRIPTION")}</p>
               </div>
             </div>
@@ -216,7 +252,9 @@ function Payment() {
               <div className="checkout__total">
                 <dt>{t("TOTAL")}</dt>
                 <dd>
-                  {grossAmount != null ? currency.format(Number(grossAmount)) : "-"}
+                  {grossAmount != null
+                    ? currency.format(Number(grossAmount))
+                    : "-"}
                 </dd>
               </div>
             </dl>

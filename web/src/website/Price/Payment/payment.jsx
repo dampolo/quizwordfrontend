@@ -1,24 +1,22 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import "./payment.scss";
 import PageTitle from "../../../components/PageTitle/PageTitle";
 import BackButton from "../../../components/BackButton/BackButton";
 import usePurchase from "@quizword/shared/purchase/usePurchase";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-
-const previewOrder = {
-  price: 9.99,
-  tax: 1.9,
-  taxRate: 0.19,
-  total: 11.89,
-};
 
 function Payment() {
   const { t, i18n } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
   const { checkDiscountCode } = usePurchase();
+  const [searchParams] = useSearchParams();
+  const program = searchParams.get("program");
 
-  const [discountCode, setDiscountCode] = useState("");
+  const initialData = { code: null, abo_choice: program };
+
+  const [discountCode, setDiscountCode] = useState(initialData);
+  const [serviceData, setServiceData] = useState(null);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -35,13 +33,18 @@ function Payment() {
       const response = await checkDiscountCode(discountCode);
       if (!response) return;
 
+      setServiceData(response);
       console.log(response);
     } catch (error) {
       const message = error.response?.message;
-    
+
       toast.error(message || t("LOGIN.ERROR"));
     }
   }
+
+  useEffect(() => {
+    handleCheckDiscountCode(initialData);
+  }, []);
 
   const currency = new Intl.NumberFormat(i18n.resolvedLanguage, {
     style: "currency",
@@ -50,8 +53,10 @@ function Payment() {
 
   const percent = new Intl.NumberFormat(i18n.resolvedLanguage, {
     style: "percent",
-    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
   });
+  const taxPercentage = serviceData?.amounts?.tax_percentage;
+  const discountPercentage = serviceData?.amounts?.discount_percentage;
 
   return (
     <main className="checkout" aria-labelledby="checkout-title">
@@ -128,7 +133,11 @@ function Payment() {
                   placeholder={t("VOUCHER_PLACEHOLDER")}
                 />
 
-                <button className="main-quiz-button" type="button"  onClick={handleCheckDiscountCode}>
+                <button
+                  className="main-quiz-button"
+                  type="button"
+                  onClick={handleCheckDiscountCode}
+                >
                   {t("REDEEM")}
                 </button>
               </div>
@@ -153,19 +162,49 @@ function Payment() {
             </div>
 
             <dl className="checkout__prices">
+              {/* Netto */}
               <div>
                 <dt>{t("COURSE_PRICE")}</dt>
-                <dd>{currency.format(previewOrder.price)}</dd>
+                <dd>{currency.format(serviceData?.amounts?.net_amount)}</dd>
               </div>
+
+              {/* Tax */}
               <div>
                 <dt>
-                  {t("TAX", { rate: percent.format(previewOrder.taxRate) })}
+                  {t("TAX", {
+                    rate:
+                      taxPercentage == null
+                        ? "—"
+                        : percent.format(taxPercentage / 100),
+                  })}
                 </dt>
-                <dd>{currency.format(previewOrder.tax)}</dd>
+                <dd>{currency.format(serviceData?.amounts?.tax_amount)}</dd>
               </div>
+
+              <div
+                className={
+                  serviceData?.amounts == null
+                    ? "checkout__discount"
+                    : "checkout__discount discount_code"
+                }
+              >
+                <dt>
+                  {t("DISCOUNT", {
+                    rate:
+                      discountPercentage == null
+                        ? "—"
+                        : percent.format(discountPercentage / 100),
+                  })}
+                </dt>
+                <dd>
+                  {currency.format(serviceData?.amounts?.discount_amount)}
+                </dd>
+              </div>
+
+              {/* Gross Amount */}
               <div className="checkout__total">
                 <dt>{t("TOTAL")}</dt>
-                <dd>{currency.format(previewOrder.total)}</dd>
+                <dd>{currency.format(serviceData?.amounts?.gross_amount)}</dd>
               </div>
             </dl>
 

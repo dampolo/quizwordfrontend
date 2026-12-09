@@ -209,6 +209,12 @@
             white-space: nowrap;
           }
 
+          .checkout__discount {
+            margin-top: 0.75rem;
+            padding-top: 0.9375rem;
+            border-top: 0.0625rem solid basic.$qw-border-color;
+          }
+          
           .checkout__total {
             margin-top: 0.75rem;
             padding-top: 0.9375rem;
@@ -221,6 +227,10 @@
               font-size: 1rem;
               font-weight: 700;
             }
+          }
+
+          .discount_code {
+            color: green;
           }
         }
 

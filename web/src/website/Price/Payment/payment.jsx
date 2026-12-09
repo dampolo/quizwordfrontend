@@ -161,7 +161,7 @@ function Payment() {
                 </svg>
               </span>
               <div>
-                <h3>Quiz Word Premium</h3>
+                <h3>Quiz Word <span className="checkout__programm">{program}</span></h3>
                 <p>{t("PRODUCT_DESCRIPTION")}</p>
               </div>
             </div>

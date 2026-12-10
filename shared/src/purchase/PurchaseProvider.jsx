@@ -15,6 +15,30 @@ export function PurchaseProvider({
   const defaultFetch = useApiFetch(request, api);
   const apiFetch = fetchOverride ?? defaultFetch;
 
+  async function checkPurchase(aboChoice) {
+    const response = await apiFetch(`${api}check-customer/${encodeURIComponent(aboChoice)}/`);
+
+    if (response.status === 200) {
+      return null;
+    }
+
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      data = null;
+    }
+
+    if (response.status === 409) {
+      return { code: data?.code };
+    }
+
+    const error = new Error(data?.message ?? data?.detail ?? "Failed to check the purchase.");
+    error.response = data;
+    throw error;
+  }
+
+
   async function checkDiscountCode(payload) {
     try {
       const response = await apiFetch(`${api}discount-codes/validate_code/`, {
@@ -73,7 +97,7 @@ export function PurchaseProvider({
 
   return (
     <PurchaseContext.Provider
-      value={{ checkDiscountCode, getServiceCatalog, postPayPalOrder }}
+      value={{ checkPurchase, checkDiscountCode, getServiceCatalog, postPayPalOrder }}
     >
       {children}
     </PurchaseContext.Provider>

@@ -10,7 +10,7 @@ import { useAuth } from "../../../context/auth/useAuth";
 
 function Payment() {
   const { t, i18n } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
-  const { checkDiscountCode } = usePurchase();
+  const { checkDiscountCode, checkPurchase } = usePurchase();
   const { isAuthenticated, loading } = useAuth();
   const [searchParams] = useSearchParams();
   const program = searchParams.get("program");
@@ -24,6 +24,7 @@ function Payment() {
   const [discountedServiceData, setDiscountedServiceData] = useState(null);
   const [discountError, setDiscountError] = useState(null);
   const [isCheckingDiscount, setIsCheckingDiscount] = useState(true);
+  const [isCheckingPurchase, setIsCheckingPurchase] = useState(false);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -61,8 +62,9 @@ function Payment() {
     }
   }
 
-  function submitOrder() {
-    if (loading || isCheckingDiscount || grossAmount == null) {
+
+  async function submitOrder() {
+    if (isSubmitDisabled) {
       return;
     }
     if (!isAuthenticated) {
@@ -70,9 +72,26 @@ function Payment() {
       return;
     }
 
-    navigate(`/price/paypal?${new URLSearchParams({ program })}`, {
-      state: { discountCode: discountedServiceData?.discount?.code ?? null },
-    });
+    setIsCheckingPurchase(true);
+
+    try {
+      const conflict = await checkPurchase(program);
+      if (conflict) {
+        const messageKey = conflict.code === "premium_blocked_by_pro"
+          ? "PREMIUM_BLOCKED_BY_PRO"
+          : "ALREADY_PURCHASED";
+        toast.info(t(messageKey));
+        return;
+      }
+
+      navigate(`/price/paypal?${new URLSearchParams({ program })}`, {
+        state: { discountCode: discountedServiceData?.discount?.code ?? null },
+      });
+    } catch {
+      toast.error(t("PURCHASE_CHECK_ERROR"));
+    } finally {
+      setIsCheckingPurchase(false);
+    }
   }
 
   useEffect(() => {
@@ -93,6 +112,7 @@ function Payment() {
   const taxAmount = amounts?.tax_amount;
   const discountAmount = amounts?.discount_amount;
   const grossAmount = amounts?.gross_amount;
+  const isSubmitDisabled = loading || isCheckingDiscount || isCheckingPurchase || grossAmount == null;
   const taxPercentage = amounts?.tax_percentage;
   const discountPercentage = amounts?.discount_percentage;
   const voucherError =
@@ -194,7 +214,7 @@ function Payment() {
                   className="main-quiz-button"
                   type="button"
                   onClick={() => handleCheckDiscountCode(discountCode)}
-                  disabled={isCheckingDiscount}
+                  disabled={isCheckingDiscount || isCheckingPurchase}
                 >
                   {t("REDEEM")}
                 </button>
@@ -283,7 +303,7 @@ function Payment() {
               className="main-quiz-button checkout__buy"
               type="button"
               onClick={submitOrder}
-              disabled={loading || isCheckingDiscount || grossAmount == null}
+              disabled={isSubmitDisabled}
             >
               {t("BUY")} <span aria-hidden="true">⟶</span>
             </button>

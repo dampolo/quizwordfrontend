@@ -55,6 +55,9 @@ function Footer({ language, onLanguageChange }) {
           <Link to="/contact" className="footer__link">
             {t("FOOTER.CONTACT")}
           </Link>
+          <Link to="/price" className="footer__link">
+            {t("FOOTER.PRICE")}
+          </Link>
         </nav>
 
         {onLanguageChange && (

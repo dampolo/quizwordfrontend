@@ -1,17 +1,21 @@
 import { useTranslation } from "react-i18next";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import "./payment.scss";
 import PageTitle from "../../../components/PageTitle/PageTitle";
 import BackButton from "../../../components/BackButton/BackButton";
 import usePurchase from "@quizword/shared/purchase/usePurchase";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
+import { useAuth } from "../../../context/auth/useAuth";
 
 function Payment() {
   const { t, i18n } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
   const { checkDiscountCode } = usePurchase();
+  const { isAuthenticated, loading } = useAuth();
   const [searchParams] = useSearchParams();
   const program = searchParams.get("program");
+  const navigate = useNavigate();
+
 
   const initialData = { code: null, abo_choice: program };
 
@@ -55,6 +59,20 @@ function Payment() {
     } finally {
       setIsCheckingDiscount(false);
     }
+  }
+
+  function submitOrder() {
+    if (loading) return;
+    if (!isAuthenticated) {
+      toast.info("Bitte melde dich zuerst an.");
+      return;
+    }
+      console.log(program, discountCode);
+      
+    navigate(`/price/paypal?program=${program}&discountCode=${discountCode}`);
+
+    console.log("Angemeldet – Bestellung kann fortgesetzt werden.");
+    // Hier kommt der Bestellaufruf hin.
   }
 
   useEffect(() => {
@@ -261,7 +279,11 @@ function Payment() {
               </div>
             </dl>
 
-            <button className="main-quiz-button checkout__buy" type="button">
+            <button
+              className="main-quiz-button checkout__buy"
+              type="button"
+              onClick={submitOrder}
+            >
               {t("BUY")} <span aria-hidden="true">⟶</span>
             </button>
 

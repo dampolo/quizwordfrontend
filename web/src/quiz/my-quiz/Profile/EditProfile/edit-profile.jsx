@@ -89,6 +89,7 @@ function EditProfile() {
     street: "",
     street_number: "",
     city: "",
+    country: "",
     postcode: "",
     has_subscription: "",
     description: "",
@@ -107,6 +108,7 @@ function EditProfile() {
         street: profile.street || "",
         street_number: profile.street_number || "",
         city: profile.city || "",
+        country: profile.country || "",
         postcode: profile.postcode || "",
         has_subscription: profile.has_subscription,
         description: profile.description || "",
@@ -217,6 +219,12 @@ function EditProfile() {
           label="City:"
           name="city"
           value={form.city}
+          onChange={handleChange}
+        />
+        <InfoRow
+          label="Country:"
+          name="country"
+          value={form.country}
           onChange={handleChange}
         />
 

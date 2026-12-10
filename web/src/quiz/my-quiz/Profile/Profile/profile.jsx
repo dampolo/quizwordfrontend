@@ -95,6 +95,8 @@ function Profile() {
 
         <InfoRow label="City:" value={profile.city} />
 
+        <InfoRow label="Country:" value={profile.country} />
+
         <InfoRow label="Postal Code:" value={profile.postcode} />
 
         <InfoRow label="Subscription:" value={profile.has_subscription} />

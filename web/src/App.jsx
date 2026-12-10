@@ -42,6 +42,7 @@ import Imprint from "./components/Imprint/imprint";
 import PrivacyPolicy from "./components/PrivacyPolicy/privacy-policy";
 import Price from "./website/Price/price";
 import Payment from "./website/Price/Payment/payment";
+import PayPal from "./website/Price/Payment/paypal";
 import HelpDesk from "./website/HelpDesk/help-desk";
 import EditLanguages from "./components/ChooseLanguage/EditLanguages";
 import ResetPassword from "./quiz/auth/ResetPassword/reset-password";
@@ -73,6 +74,7 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/price" element={<Price />} />
             <Route path="/price/payment" element={<Payment />} />
+            <Route path="/price/paypal" element={<PayPal />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/help-desk" element={<HelpDesk />} />
             <Route path="/login-quiz" element={<LoginQuiz />} />

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import "./payment.scss";
 import PageTitle from "../../../components/PageTitle/PageTitle";
 import BackButton from "../../../components/BackButton/BackButton";
@@ -62,17 +62,17 @@ function Payment() {
   }
 
   function submitOrder() {
-    if (loading) return;
-    if (!isAuthenticated) {
-      toast.info("Bitte melde dich zuerst an.");
+    if (loading || isCheckingDiscount || grossAmount == null) {
       return;
     }
-      console.log(program, discountCode);
-      
-    navigate(`/price/paypal?program=${program}&discountCode=${discountCode}`);
+    if (!isAuthenticated) {
+      toast.info(t("LOGIN_REQUIRED"));
+      return;
+    }
 
-    console.log("Angemeldet – Bestellung kann fortgesetzt werden.");
-    // Hier kommt der Bestellaufruf hin.
+    navigate(`/price/paypal?${new URLSearchParams({ program })}`, {
+      state: { discountCode: discountedServiceData?.discount?.code ?? null },
+    });
   }
 
   useEffect(() => {
@@ -283,6 +283,7 @@ function Payment() {
               className="main-quiz-button checkout__buy"
               type="button"
               onClick={submitOrder}
+              disabled={loading || isCheckingDiscount || grossAmount == null}
             >
               {t("BUY")} <span aria-hidden="true">⟶</span>
             </button>

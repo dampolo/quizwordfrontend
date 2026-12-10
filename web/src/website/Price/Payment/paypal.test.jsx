@@ -1,0 +1,84 @@
+import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
+import { MemoryRouter } from "react-router-dom";
+import { afterEach, expect, test, vi } from "vitest";
+import { toast } from "react-toastify";
+import usePurchase from "@quizword/shared/purchase/usePurchase";
+import PayPal from "./paypal";
+
+vi.hoisted(() => {
+  vi.stubEnv("VITE_PAYPAL_CLIENT_ID", "test-client-id");
+});
+
+vi.mock("react-i18next", () => {
+  const t = (key, values) => values ? `${key} ${values.invoice}` : key;
+  return { useTranslation: () => ({ t }) };
+});
+vi.mock("../../../context/auth/useAuth", () => ({
+  useAuth: () => ({ isAuthenticated: true, loading: false }),
+}));
+vi.mock("@quizword/shared/purchase/usePurchase", () => ({ default: vi.fn() }));
+vi.mock("react-toastify", () => ({ toast: { error: vi.fn(), info: vi.fn() } }));
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
+
+
+async function renderPayPal() {
+  const { container } = render(
+    <MemoryRouter initialEntries={[{
+      pathname: "/price/paypal",
+      search: "?program=pro",
+      state: { discountCode: "QUIZ20" },
+    }]}>
+      <PayPal />
+    </MemoryRouter>,
+  );
+  const script = document.head.querySelector('script[src$="/web-sdk/v6/core"]');
+  await act(async () => {
+    script.dispatchEvent(new Event("load"));
+  });
+  script.remove();
+
+  return { container, payButton: container.querySelector('button[type="button"]') };
+}
+
+
+test("retries capture of the approved PayPal order without creating a second order", async () => {
+  const postPayPalOrder = vi.fn()
+    .mockResolvedValueOnce({ orderID: "ORDER123" })
+    .mockRejectedValueOnce(new Error("Connection lost"))
+    .mockResolvedValueOnce({ status: "success", invoice_id: 17 });
+  usePurchase.mockReturnValue({ postPayPalOrder });
+
+  const start = vi.fn();
+  vi.stubGlobal("paypal", {
+    createInstance: vi.fn().mockResolvedValue({
+      findEligibleMethods: vi.fn().mockResolvedValue({ isEligible: () => true }),
+      createPayPalOneTimePaymentSession: ({ onApprove }) => ({
+        start: start.mockImplementation(async (_options, order) => onApprove(await order)),
+      }),
+    }),
+  });
+
+  const { container, payButton } = await renderPayPal();
+  fireEvent.click(payButton);
+
+  await waitFor(() => {
+    expect(toast.error).toHaveBeenCalledWith("PAYPAL_CAPTURE_ERROR");
+    expect(payButton.disabled).toBe(false);
+  });
+  fireEvent.click(payButton);
+
+  await waitFor(() => {
+    expect(container.querySelector('[role="status"]').textContent).toBe("PAYPAL_SUCCESS 17");
+  });
+  expect(start).toHaveBeenCalledOnce();
+  expect(postPayPalOrder.mock.calls).toEqual([
+    ["create-order", { abo_choice: "pro", discount_code: "QUIZ20" }],
+    ["capture-order", { orderID: "ORDER123" }],
+    ["capture-order", { orderID: "ORDER123" }],
+  ]);
+});

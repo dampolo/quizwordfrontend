@@ -39,6 +39,22 @@ export function PurchaseProvider({
     }
   }
 
+
+  async function postPayPalOrder(action, body) {
+    const response = await apiFetch(`${api}paypal/${action}/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.discount_code?.[0] ?? data.detail ?? data.error);
+    }
+    return data;
+  }
+
+
   async function getServiceCatalog() {
     try {
       const response = await apiFetch(`${api}service-catalog/`);
@@ -57,7 +73,7 @@ export function PurchaseProvider({
 
   return (
     <PurchaseContext.Provider
-      value={{ checkDiscountCode, getServiceCatalog }}
+      value={{ checkDiscountCode, getServiceCatalog, postPayPalOrder }}
     >
       {children}
     </PurchaseContext.Provider>

@@ -9,7 +9,7 @@ import { toast } from "react-toastify";
 import { useAuth } from "../../../context/auth/useAuth";
 
 function Payment() {
-  const { t, i18n } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
+  const { t, i18n } = useTranslation();
   const { checkDiscountCode, checkPurchase } = usePurchase();
   const { isAuthenticated, loading } = useAuth();
   const [searchParams] = useSearchParams();
@@ -50,7 +50,7 @@ function Payment() {
         setDiscountedServiceData(null);
       }
     } catch (error) {
-      const message = error.response?.message || t("VOUCHER_ERROR");
+      const message = error.response?.message || t("PAYMENT.VOUCHER_ERROR");
       if (payload.code != null) {
         setDiscountError({ code: payload.code, message });
         setDiscountedServiceData(null);
@@ -67,7 +67,7 @@ function Payment() {
       return;
     }
     if (!isAuthenticated) {
-      toast.info(t("LOGIN_REQUIRED"));
+      toast.info(t("PAYMENT.LOGIN_REQUIRED"));
       return;
     }
 
@@ -78,8 +78,8 @@ function Payment() {
       if (conflict) {
         const messageKey =
           conflict.code === "premium_blocked_by_pro"
-            ? "PREMIUM_BLOCKED_BY_PRO"
-            : "ALREADY_PURCHASED";
+            ? "PAYMENT.PREMIUM_BLOCKED_BY_PRO"
+            : "PAYMENT.ALREADY_PURCHASED";
         toast.info(t(messageKey));
         return;
       }
@@ -94,7 +94,7 @@ function Payment() {
         setProfileIncomplete(true);
         return;
       }
-      toast.error(t("PURCHASE_CHECK_ERROR"));
+      toast.error(t("PAYMENT.PURCHASE_CHECK_ERROR"));
     } finally {
       setIsCheckingPurchase(false);
     }
@@ -132,48 +132,25 @@ function Payment() {
         <BackButton
           to="/price"
           className="back-button"
-          aria-label={t("BACK")}
+          aria-label={t("PAYMENT.BACK")}
         />
         <div className="checkout__columns">
           <div className="checkout__details">
-            <h1 id="checkout-title">{t("TITLE")}</h1>
-            <p className="checkout__subtitle">{t("DESCRIPTION")}</p>
+            <h1 id="checkout-title">{t("PAYMENT.TITLE")}</h1>
+            <p className="checkout__subtitle">{t("PAYMENT.DESCRIPTION")}</p>
 
             <section
               className="checkout__method"
               aria-labelledby="payment-method-title"
             >
-              <h2 id="payment-method-title">{t("METHOD")}</h2>
+              <h2 id="payment-method-title">{t("PAYMENT.METHOD")}</h2>
               <label className="checkout__option">
                 <span className="checkout__badge" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M19 6V4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14v-2" />
-                    <rect
-                      x="8"
-                      y="7"
-                      width="13"
-                      height="10"
-                      rx="2"
-                      fill="currentColor"
-                    />
-                    <circle
-                      cx="16"
-                      cy="12"
-                      r="1"
-                      stroke="none"
-                      fill="var(--checkout-badge-bg)"
-                    />
-                  </svg>
+                  <img src="/assets/paypal.svg" alt="PayPal"/>
                 </span>
                 <span>
                   <strong>PayPal</strong>
-                  <small>{t("PAYPAL_CAPTION")}</small>
+                  <small>{t("PAYMENT.PAYPAL_CAPTION")}</small>
                 </span>
                 <input
                   type="radio"
@@ -183,12 +160,12 @@ function Payment() {
                   defaultChecked
                 />
               </label>
-              <p id="paypal-note">{t("PAYPAL_NOTE")}</p>
+              <p id="paypal-note">{t("PAYMENT.PAYPAL_NOTE")}</p>
             </section>
 
             <section className="checkout__voucher">
               <h2>
-                <label htmlFor="checkout-voucher">{t("VOUCHER")}</label>
+                <label htmlFor="checkout-voucher">{t("PAYMENT.VOUCHER")}</label>
               </h2>
               <div className="checkout__voucher-fields">
                 <div className="checkout__voucher-input">
@@ -198,7 +175,7 @@ function Payment() {
                     type="text"
                     value={discountCode.code ?? ""}
                     onChange={handleChange}
-                    placeholder={t("VOUCHER_PLACEHOLDER")}
+                    placeholder={t("PAYMENT.VOUCHER_PLACEHOLDER")}
                     aria-invalid={Boolean(voucherError)}
                     aria-describedby={
                       voucherError ? "checkout-voucher-error" : undefined
@@ -223,7 +200,7 @@ function Payment() {
                   onClick={() => handleCheckDiscountCode(discountCode)}
                   disabled={isCheckingDiscount || isCheckingPurchase}
                 >
-                  {t("REDEEM")}
+                  {t("PAYMENT.REDEEM")}
                 </button>
               </div>
             </section>
@@ -233,7 +210,7 @@ function Payment() {
             className="checkout__summary"
             aria-labelledby="order-summary-title"
           >
-            <h2 id="order-summary-title">{t("SUMMARY")}</h2>
+            <h2 id="order-summary-title">{t("PAYMENT.SUMMARY")}</h2>
             <div className="checkout__product">
               <span className="checkout__badge" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -245,14 +222,14 @@ function Payment() {
                   Quiz Word{" "}
                   <span className="checkout__programm">{program}</span>
                 </h3>
-                <p>{t("PRODUCT_DESCRIPTION")}</p>
+                <p>{t("PAYMENT.PRODUCT_DESCRIPTION")}</p>
               </div>
             </div>
 
             <dl className="checkout__prices">
               {/* Netto */}
               <div>
-                <dt>{t("COURSE_PRICE")}</dt>
+                <dt>{t("PAYMENT.COURSE_PRICE")}</dt>
                 <dd>
                   {netAmount != null ? currency.format(Number(netAmount)) : "-"}
                 </dd>
@@ -261,7 +238,7 @@ function Payment() {
               {/* Tax */}
               <div>
                 <dt>
-                  {t("TAX", {
+                  {t("PAYMENT.TAX", {
                     rate:
                       taxPercentage == null
                         ? "—"
@@ -281,7 +258,7 @@ function Payment() {
                 }
               >
                 <dt>
-                  {t("DISCOUNT", {
+                  {t("PAYMENT.DISCOUNT", {
                     rate:
                       discountPercentage == null
                         ? "—"
@@ -297,7 +274,7 @@ function Payment() {
 
               {/* Gross Amount */}
               <div className="checkout__total">
-                  <dt>{t("TOTAL")}</dt>
+                  <dt>{t("PAYMENT.TOTAL")}</dt>
                   <dd>
                     {grossAmount != null
                       ? currency.format(Number(grossAmount))
@@ -308,13 +285,13 @@ function Payment() {
 
             {profileIncomplete ? (
               <>
-                <p role="status">{t("PROFILE_INCOMPLETE")}</p>
+                <p role="status">{t("PAYMENT.PROFILE_INCOMPLETE")}</p>
                 <Link
                   className="main-quiz-button checkout__buy"
                   to="/my-quiz/edit-profile"
                   state={{ checkoutProgram: program }}
                 >
-                  {t("COMPLETE_BILLING_DETAILS")}
+                  {t("PAYMENT.COMPLETE_BILLING_DETAILS")}
                 </Link>
               </>
             ) : (
@@ -324,7 +301,7 @@ function Payment() {
                 onClick={submitOrder}
                 disabled={isSubmitDisabled}
               >
-                {t("BUY")} <span aria-hidden="true">⟶</span>
+                {t("PAYMENT.BUY")} <span aria-hidden="true">⟶</span>
               </button>
             )}
 
@@ -334,14 +311,14 @@ function Payment() {
                   className="checkout__guarantee-icon checkout__guarantee-icon--secure"
                   aria-hidden="true"
                 />
-                {t("SECURE_PAYMENT")}
+                {t("PAYMENT.SECURE_PAYMENT")}
               </li>
               <li>
                 <span
                   className="checkout__guarantee-icon checkout__guarantee-icon--time"
                   aria-hidden="true"
                 />
-                {t("GUARANTEE")}
+                {t("PAYMENT.GUARANTEE")}
               </li>
             </ul>
           </section>

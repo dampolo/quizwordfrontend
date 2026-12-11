@@ -59,6 +59,7 @@ import Translation from "./quiz/my-quiz/Translate/Translation";
 import { TranslationProvider } from "./context/translation/TranslationProvider";
 import MultipleChoiceQuiz from "./quiz/my-quiz/quizzes/MultipleChoiceQuiz/multiple-choice-quiz";
 import { PurchaseProvider } from "./context/purchase/PurchaseProvider";
+import PaymentSuccess from "./website/Price/PaymentSuccess/payment-success";
 
 function App() {
   return (
@@ -75,6 +76,7 @@ function App() {
             <Route path="/price" element={<Price />} />
             <Route path="/price/payment" element={<Payment />} />
             <Route path="/price/paypal" element={<PayPal />} />
+            <Route path="/price/payment-success" element={<PaymentSuccess />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/help-desk" element={<HelpDesk />} />
             <Route path="/login-quiz" element={<LoginQuiz />} />

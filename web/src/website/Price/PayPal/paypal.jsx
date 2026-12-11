@@ -15,21 +15,29 @@ import { useAuth } from "../../../context/auth/useAuth";
 import "./paypal.scss";
 
 const clientId = import.meta.env.VITE_PAYPAL_CLIENT_ID?.trim();
-const environment = import.meta.env.VITE_PAYPAL_LIVE === "true" ? "production" : "sandbox";
-
+const environment =
+  import.meta.env.VITE_PAYPAL_LIVE === "true" ? "production" : "sandbox";
 
 /** Checks PayPal availability and manages payment for the selected plan. */
 function PayPalCheckout({ program, discountCode }) {
-  const { t } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
+  const { t } = useTranslation();
   const { postPayPalOrder } = usePurchase();
   const [busy, setBusy] = useState(false);
   const [approvedOrderId, setApprovedOrderId] = useState(null);
   const [invoiceId, setInvoiceId] = useState(null);
   const pending = useRef(false);
-  const { eligiblePaymentMethods, isLoading, error: eligibilityError } = useEligibleMethods({
+  const {
+    eligiblePaymentMethods,
+    isLoading,
+    error: eligibilityError,
+  } = useEligibleMethods({
     payload: { currencyCode: "EUR" },
   });
-  const { handleClick, isPending, error: sessionError } = usePayPalOneTimePaymentSession({
+  const {
+    handleClick,
+    isPending,
+    error: sessionError,
+  } = usePayPalOneTimePaymentSession({
     createOrder,
     /** Saves the approved order ID so the same payment can be retried if capture fails. */
     async onApprove({ orderId }) {
@@ -38,7 +46,7 @@ function PayPalCheckout({ program, discountCode }) {
     },
     /** Tells the customer that they canceled the PayPal payment. */
     onCancel() {
-      toast.info(t("PAYPAL_CANCELLED"));
+      toast.info(t("PAYMENT.PAYPAL_CANCELLED"));
     },
     onError: reportPaymentError,
     presentationMode: "auto",
@@ -48,10 +56,11 @@ function PayPalCheckout({ program, discountCode }) {
   // Notify the customer if the SDK cannot load or check payment availability.
   useEffect(() => {
     if (sdkError) {
-      toast.error(t("PAYPAL_UNAVAILABLE"), { toastId: "paypal-sdk-unavailable" });
+      toast.error(t("PAYMENT.PAYPAL_UNAVAILABLE"), {
+        toastId: "paypal-sdk-unavailable",
+      });
     }
   }, [sdkError, t]);
-
 
   /** Sends the plan and optional voucher to the backend and returns the order ID to PayPal. */
   async function createOrder() {
@@ -65,11 +74,10 @@ function PayPalCheckout({ program, discountCode }) {
     return { orderId: orderID };
   }
 
-
   /** Asks the backend to capture the approved order and shows the confirmed invoice ID. */
   async function captureOrder(orderId) {
     try {
-      const { status, invoice_id: invoice } = await postPayPalOrder(
+      const { status, invoice_number: invoice } = await postPayPalOrder(
         "capture-order",
         { orderID: orderId },
       );
@@ -78,16 +86,14 @@ function PayPalCheckout({ program, discountCode }) {
       }
       setInvoiceId(invoice);
     } catch {
-      toast.error(t("PAYPAL_CAPTURE_ERROR"));
+      toast.error(t("PAYMENT.PAYPAL_CAPTURE_ERROR"));
     }
   }
 
-
   /** Shows one notification even when the SDK and the click handler report the same error. */
   function reportPaymentError() {
-    toast.error(t("PAYPAL_ERROR"), { toastId: "paypal-payment-error" });
+    toast.error(t("PAYMENT.PAYPAL_ERROR"), { toastId: "paypal-payment-error" });
   }
-
 
   /** Starts PayPal checkout or retries capture of the approved order while blocking duplicate clicks. */
   async function handlePay() {
@@ -112,17 +118,24 @@ function PayPalCheckout({ program, discountCode }) {
   }
 
   if (invoiceId != null) {
-    return <p role="status">{t("PAYPAL_SUCCESS", { invoice: invoiceId })}</p>;
+    return (
+      <Navigate
+        to="/price/payment-success"
+        replace
+        state={{ invoiceNumber: invoiceId }}
+      />
+    );
   }
+
   if (!approvedOrderId) {
     if (sdkError) {
-      return <p role="status">{t("PAYPAL_UNAVAILABLE")}</p>;
+      return <p role="status">{t("PAYMENT.PAYPAL_UNAVAILABLE")}</p>;
     }
     if (isPending || isLoading) {
-      return <p role="status">{t("PAYPAL_LOADING")}</p>;
+      return <p role="status">{t("PAYMENT.PAYPAL_LOADING")}</p>;
     }
     if (!eligiblePaymentMethods?.isEligible("paypal")) {
-      return <p role="status">{t("PAYPAL_UNAVAILABLE")}</p>;
+      return <p role="status">{t("PAYMENT.PAYPAL_UNAVAILABLE")}</p>;
     }
   }
 
@@ -133,15 +146,16 @@ function PayPalCheckout({ program, discountCode }) {
       onClick={handlePay}
       disabled={busy}
     >
-      {t(approvedOrderId ? "PAYPAL_RETRY_CAPTURE" : "PAYPAL_PAY")}
+      {t(
+        approvedOrderId ? "PAYMENT.PAYPAL_RETRY_CAPTURE" : "PAYMENT.PAYPAL_PAY",
+      )}
     </button>
   );
 }
 
-
 /** Checks sign-in and checkout details, then renders the order summary and PayPal controls. */
 export default function PayPal() {
-  const { t, i18n } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
+  const { t, i18n } = useTranslation();
   const { isAuthenticated, loading } = useAuth();
   const [searchParams] = useSearchParams();
   const { state } = useLocation();
@@ -173,7 +187,7 @@ export default function PayPal() {
         <BackButton
           to={checkoutUrl}
           className="back-button"
-          label={t("PAYPAL_BACK")}
+          label={t("PAYMENT.PAYPAL_BACK")}
         />
         <div className="paypal__columns">
           <section className="paypal__summary">
@@ -184,7 +198,7 @@ export default function PayPal() {
             {/* Gross Amount */}
             <div className="checkout__total">
               <dl className="paypal__total">
-                <dt>{t("TOTAL")}</dt>
+                <dt>{t("PAYMENT.TOTAL")}</dt>
                 <dd>
                   {grossAmount != null
                     ? currency.format(Number(grossAmount))
@@ -193,7 +207,11 @@ export default function PayPal() {
               </dl>
             </div>
             {clientId ? (
-              <PayPalProvider clientId={clientId} environment={environment} pageType="checkout">
+              <PayPalProvider
+                clientId={clientId}
+                environment={environment}
+                pageType="checkout"
+              >
                 <PayPalCheckout
                   key={program}
                   program={program}
@@ -201,7 +219,7 @@ export default function PayPal() {
                 />
               </PayPalProvider>
             ) : (
-              <p role="status">{t("PAYPAL_UNAVAILABLE")}</p>
+              <p role="status">{t("PAYMENT.PAYPAL_UNAVAILABLE")}</p>
             )}
           </section>
         </div>

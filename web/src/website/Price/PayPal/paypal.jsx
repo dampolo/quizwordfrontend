@@ -10,11 +10,11 @@ import { useAuth } from "../../../context/auth/useAuth";
 import "./paypal.scss";
 
 const clientId = import.meta.env.VITE_PAYPAL_CLIENT_ID?.trim();
-const sdkUrl = import.meta.env.VITE_PAYPAL_LIVE === "true"
-  ? "https://www.paypal.com/web-sdk/v6/core"
-  : "https://www.sandbox.paypal.com/web-sdk/v6/core";
+const sdkUrl =
+  import.meta.env.VITE_PAYPAL_LIVE === "true"
+    ? "https://www.paypal.com/web-sdk/v6/core"
+    : "https://www.sandbox.paypal.com/web-sdk/v6/core";
 let sdkScript;
-
 
 function loadPayPalSdk() {
   sdkScript ??= new Promise((resolve, reject) => {
@@ -33,7 +33,6 @@ function loadPayPalSdk() {
   });
   return sdkScript;
 }
-
 
 function PayPalCheckout({ program, discountCode }) {
   const { t } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
@@ -61,7 +60,9 @@ function PayPalCheckout({ program, discountCode }) {
           components: ["paypal-payments"],
           pageType: "checkout",
         });
-        const methods = await instance.findEligibleMethods({ currencyCode: "EUR" });
+        const methods = await instance.findEligibleMethods({
+          currencyCode: "EUR",
+        });
         if (active) {
           setUnavailable(!methods.isEligible("paypal"));
           setSdk(instance);
@@ -79,7 +80,6 @@ function PayPalCheckout({ program, discountCode }) {
     };
   }, [t]);
 
-
   async function createOrder() {
     const { orderID } = await postPayPalOrder("create-order", {
       abo_choice: program,
@@ -91,10 +91,12 @@ function PayPalCheckout({ program, discountCode }) {
     return { orderId: orderID };
   }
 
-
   async function captureOrder(orderId) {
     try {
-      const { status, invoice_id: invoice } = await postPayPalOrder("capture-order", { orderID: orderId });
+      const { status, invoice_id: invoice } = await postPayPalOrder(
+        "capture-order",
+        { orderID: orderId },
+      );
       if (status !== "success" || invoice == null) {
         throw new Error("PayPal capture was not confirmed");
       }
@@ -103,7 +105,6 @@ function PayPalCheckout({ program, discountCode }) {
       toast.error(t("PAYPAL_CAPTURE_ERROR"));
     }
   }
-
 
   async function handlePay() {
     if (pending.current) {
@@ -156,20 +157,29 @@ function PayPalCheckout({ program, discountCode }) {
   }
 
   return (
-    <button className="main-quiz-button paypal__buy" type="button" onClick={handlePay} disabled={busy}>
+    <button
+      className="main-quiz-button paypal__buy"
+      type="button"
+      onClick={handlePay}
+      disabled={busy}
+    >
       {t(approvedOrderId ? "PAYPAL_RETRY_CAPTURE" : "PAYPAL_PAY")}
     </button>
   );
 }
 
-
 export default function PayPal() {
-  const { t } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
+  const { t, i18n } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
   const { isAuthenticated, loading } = useAuth();
   const [searchParams] = useSearchParams();
   const { state } = useLocation();
   const program = searchParams.get("program");
   const checkoutUrl = `/price/payment?${new URLSearchParams({ program })}`;
+  const grossAmount = state?.grossAmount;
+  const currency = new Intl.NumberFormat(i18n.resolvedLanguage, {
+    style: "currency",
+    currency: "EUR",
+  });
 
   if (loading) {
     return <PreLoader />;
@@ -188,13 +198,33 @@ export default function PayPal() {
     <main className="paypal" aria-labelledby="paypal-title">
       <div className="paypal__container">
         <PageTitle title="PayPal" />
-        <BackButton to={checkoutUrl} className="back-button" label={t("PAYPAL_BACK")} />
+        <BackButton
+          to={checkoutUrl}
+          className="back-button"
+          label={t("PAYPAL_BACK")}
+        />
         <div className="paypal__columns">
           <section className="paypal__summary">
             <h1 id="paypal-title">PayPal</h1>
-            <p>Quiz Word <span className="paypal__program">{program}</span></p>
-            
-            <PayPalCheckout key={program} program={program} discountCode={state.discountCode} />
+            <p>
+              Quiz Word <span className="paypal__program">{program}</span>
+            </p>
+            {/* Gross Amount */}
+            <div className="checkout__total">
+              <dl className="paypal__total">
+                <dt>{t("TOTAL")}</dt>
+                <dd>
+                  {grossAmount != null
+                    ? currency.format(Number(grossAmount))
+                    : "-"}
+                </dd>
+              </dl>
+            </div>
+            <PayPalCheckout
+              key={program}
+              program={program}
+              discountCode={state.discountCode}
+            />
           </section>
         </div>
       </div>

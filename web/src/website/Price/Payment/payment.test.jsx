@@ -5,7 +5,12 @@ import usePurchase from "@quizword/shared/purchase/usePurchase";
 import { toast } from "react-toastify";
 import { useAuth } from "../../../context/auth/useAuth";
 import EditProfile from "../../../quiz/my-quiz/Profile/EditProfile/edit-profile";
+import PayPal from "../PayPal/paypal";
 import Payment from "./payment";
+
+vi.hoisted(() => {
+  vi.stubEnv("VITE_PAYPAL_CLIENT_ID", "");
+});
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key) => key, i18n: { resolvedLanguage: "de" } }),
@@ -33,16 +38,15 @@ function renderCheckout(path) {
   useAuth.mockReturnValue({ profile: { username: "customer" }, updateProfile, isAuthenticated: true });
 
   const checkPurchase = vi.fn().mockRejectedValue({ response: { code: "profile_incomplete" } });
-  usePurchase.mockReturnValue({
-    checkPurchase,
-    checkDiscountCode: vi.fn().mockResolvedValue({ amounts: { gross_amount: 100 } }),
-  });
+  const checkDiscountCode = vi.fn().mockResolvedValue({ amounts: { gross_amount: 100 } });
+  usePurchase.mockReturnValue({ checkPurchase, checkDiscountCode });
 
   const { container, getByTestId } = render(
     <MemoryRouter initialEntries={[path]}>
       <CurrentLocation />
       <Routes>
         <Route path="/price/payment" element={<Payment />} />
+        <Route path="/price/paypal" element={<PayPal />} />
         <Route path="/my-quiz/edit-profile" element={<EditProfile />} />
         <Route path="/my-quiz/profile" element={<div />} />
       </Routes>
@@ -52,13 +56,41 @@ function renderCheckout(path) {
   return {
     updateProfile,
     checkPurchase,
+    checkDiscountCode,
     get location() { return getByTestId("location").textContent; },
     get buy() { return container.querySelector('button.checkout__buy[type="button"]'); },
+    get voucher() { return container.querySelector('input[name="code"]'); },
+    get redeem() { return container.querySelector('.checkout__voucher button[type="button"]'); },
+    get total() { return container.querySelector(".checkout__total dd"); },
+    get paypalTotal() { return container.querySelector(".paypal__total dd"); },
     get editBilling() { return container.querySelector('a[href="/my-quiz/edit-profile"]'); },
     get street() { return container.querySelector('input[name="street"]'); },
     get save() { return container.querySelector('button[type="submit"]'); },
   };
 }
+
+
+it("shows the discounted checkout total on the PayPal page after a voucher is redeemed", async () => {
+  const checkout = renderCheckout("/price/payment?program=pro");
+  checkout.checkPurchase.mockResolvedValue(null);
+  await waitFor(() => expect(checkout.total?.textContent).toBe("100,00\u00A0€"));
+
+  checkout.checkDiscountCode.mockResolvedValueOnce({
+    amounts: { gross_amount: "80.00" },
+    discount: { code: "QUIZ20" },
+  });
+  fireEvent.change(checkout.voucher, { target: { value: "QUIZ20" } });
+  fireEvent.click(checkout.redeem);
+
+  await waitFor(() => expect(checkout.total?.textContent).toBe("80,00\u00A0€"));
+  expect(checkout.checkDiscountCode).toHaveBeenLastCalledWith({ code: "QUIZ20", abo_choice: "pro" });
+  fireEvent.click(checkout.buy);
+
+  await waitFor(() => {
+    expect(checkout.location).toBe("/price/paypal?program=pro");
+    expect(checkout.paypalTotal?.textContent).toBe("80,00\u00A0€");
+  });
+});
 
 
 it.each(["premium", "pro"])("returns to the %s checkout after saving billing details", async (program) => {

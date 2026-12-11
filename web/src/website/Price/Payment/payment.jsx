@@ -16,7 +16,6 @@ function Payment() {
   const program = searchParams.get("program");
   const navigate = useNavigate();
 
-
   const initialData = { code: null, abo_choice: program };
 
   const [discountCode, setDiscountCode] = useState(initialData);
@@ -63,7 +62,6 @@ function Payment() {
     }
   }
 
-
   async function submitOrder() {
     if (isSubmitDisabled) {
       return;
@@ -78,15 +76,18 @@ function Payment() {
     try {
       const conflict = await checkPurchase(program);
       if (conflict) {
-        const messageKey = conflict.code === "premium_blocked_by_pro"
-          ? "PREMIUM_BLOCKED_BY_PRO"
-          : "ALREADY_PURCHASED";
+        const messageKey =
+          conflict.code === "premium_blocked_by_pro"
+            ? "PREMIUM_BLOCKED_BY_PRO"
+            : "ALREADY_PURCHASED";
         toast.info(t(messageKey));
         return;
       }
 
       navigate(`/price/paypal?${new URLSearchParams({ program })}`, {
-        state: { discountCode: discountedServiceData?.discount?.code ?? null },
+        state: { discountCode: discountedServiceData?.discount?.code ?? null,
+          grossAmount
+         },
       });
     } catch (error) {
       if (error.response?.code === "profile_incomplete") {
@@ -117,7 +118,8 @@ function Payment() {
   const taxAmount = amounts?.tax_amount;
   const discountAmount = amounts?.discount_amount;
   const grossAmount = amounts?.gross_amount;
-  const isSubmitDisabled = loading || isCheckingDiscount || isCheckingPurchase || grossAmount == null;
+  const isSubmitDisabled =
+    loading || isCheckingDiscount || isCheckingPurchase || grossAmount == null;
   const taxPercentage = amounts?.tax_percentage;
   const discountPercentage = amounts?.discount_percentage;
   const voucherError =
@@ -295,12 +297,12 @@ function Payment() {
 
               {/* Gross Amount */}
               <div className="checkout__total">
-                <dt>{t("TOTAL")}</dt>
-                <dd>
-                  {grossAmount != null
-                    ? currency.format(Number(grossAmount))
-                    : "-"}
-                </dd>
+                  <dt>{t("TOTAL")}</dt>
+                  <dd>
+                    {grossAmount != null
+                      ? currency.format(Number(grossAmount))
+                      : "-"}
+                  </dd>
               </div>
             </dl>
 

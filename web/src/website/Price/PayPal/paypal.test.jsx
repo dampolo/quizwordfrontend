@@ -6,12 +6,12 @@ import usePurchase from "@quizword/shared/purchase/usePurchase";
 import PayPal from "./paypal";
 
 vi.hoisted(() => {
-  vi.stubEnv("VITE_PAYPAL_CLIENT_ID", "test-client-id");
+  vi.stubEnv("VITE_PAYPAL_CLIENT_ID", "test-client-id"); 
 });
 
 vi.mock("react-i18next", () => {
   const t = (key, values) => values ? `${key} ${values.invoice}` : key;
-  return { useTranslation: () => ({ t }) };
+  return { useTranslation: () => ({ t, i18n: { resolvedLanguage: "de" } }) };
 });
 vi.mock("../../../context/auth/useAuth", () => ({
   useAuth: () => ({ isAuthenticated: true, loading: false }),
@@ -31,7 +31,7 @@ async function renderPayPal() {
     <MemoryRouter initialEntries={[{
       pathname: "/price/paypal",
       search: "?program=pro",
-      state: { discountCode: "QUIZ20" },
+      state: { discountCode: "QUIZ20", grossAmount: "1234.56" },
     }]}>
       <PayPal />
     </MemoryRouter>,
@@ -42,11 +42,15 @@ async function renderPayPal() {
   });
   script.remove();
 
-  return { container, payButton: container.querySelector('button[type="button"]') };
+  return {
+    container,
+    payButton: container.querySelector('button[type="button"]'),
+    total: container.querySelector(".paypal__total dd"),
+  };
 }
 
 
-test("retries capture of the approved PayPal order without creating a second order", async () => {
+test("displays the total in euros and retries capture without creating a second order", async () => {
   const postPayPalOrder = vi.fn()
     .mockResolvedValueOnce({ orderID: "ORDER123" })
     .mockRejectedValueOnce(new Error("Connection lost"))
@@ -63,7 +67,8 @@ test("retries capture of the approved PayPal order without creating a second ord
     }),
   });
 
-  const { container, payButton } = await renderPayPal();
+  const { container, payButton, total } = await renderPayPal();
+  expect(total?.textContent).toBe("1.234,56\u00A0€");
   fireEvent.click(payButton);
 
   await waitFor(() => {

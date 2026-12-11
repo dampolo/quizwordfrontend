@@ -4,6 +4,7 @@ import App from "./App";
 import { ApiProvider } from "@quizword/shared/api/provider";
 import { BrowserRouter } from "react-router-dom";
 import { AuthProvider } from "./context/auth/AuthProvider";
+import { PurchaseProvider } from "./context/purchase/PurchaseProvider";
 import "./styles/basic.scss";
 import "./i18n/i18n";
 

@@ -11,7 +11,7 @@ export default function Settings() {
           Du kannst hier alle deine Rechnungen anschauen.
         </p>
         <Link
-          to="/my-quiz/delete-account"
+          to="/my-quiz/settings/all-invoices"
           className={`main-quiz-button ${styles["delete-btn"]}`}
         >
           {" "}

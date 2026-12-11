@@ -47,6 +47,7 @@ import HelpDesk from "./website/HelpDesk/help-desk";
 import EditLanguages from "./components/ChooseLanguage/EditLanguages";
 import ResetPassword from "./quiz/auth/ResetPassword/reset-password";
 import Settings from "./quiz/my-quiz/Settings/settings";
+import AllInvoices from "./quiz/my-quiz/Settings/AllInvoices/all-invoices";
 import ChangeEmail from "./quiz/my-quiz/Profile/ChangeEmail/change-email";
 import ChangePassword from "./quiz/my-quiz/Profile/ChangePassword/change-password";
 import ChangeUsername from "./quiz/my-quiz/Profile/ChangeUsername/change-username";
@@ -58,7 +59,6 @@ import FlipCardQuizReverse from "./quiz/my-quiz/quizzes/FlipCardQuizReverse/flip
 import Translation from "./quiz/my-quiz/Translate/Translation";
 import { TranslationProvider } from "./context/translation/TranslationProvider";
 import MultipleChoiceQuiz from "./quiz/my-quiz/quizzes/MultipleChoiceQuiz/multiple-choice-quiz";
-import { PurchaseProvider } from "./context/purchase/PurchaseProvider";
 import PaymentSuccess from "./website/Price/PaymentSuccess/payment-success";
 
 function App() {
@@ -172,6 +172,7 @@ function App() {
               <Route path="choose-languages" element={<ChooseLanguages />} />
               <Route path="edit-languages" element={<EditLanguages />} />
               <Route path="settings" element={<Settings />} />
+              <Route path="settings/all-invoices" element={<AllInvoices />} />
               <Route path="translation" element={<Translation />} />
             </Route>
           </Route>

@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
+import {
+  PayPalProvider,
+  useEligibleMethods,
+  usePayPalOneTimePaymentSession,
+} from "@paypal/react-paypal-js/sdk-v6";
 import usePurchase from "@quizword/shared/purchase/usePurchase";
 import BackButton from "../../../components/BackButton/BackButton";
 import PageTitle from "../../../components/PageTitle/PageTitle";
@@ -10,76 +15,45 @@ import { useAuth } from "../../../context/auth/useAuth";
 import "./paypal.scss";
 
 const clientId = import.meta.env.VITE_PAYPAL_CLIENT_ID?.trim();
-const sdkUrl =
-  import.meta.env.VITE_PAYPAL_LIVE === "true"
-    ? "https://www.paypal.com/web-sdk/v6/core"
-    : "https://www.sandbox.paypal.com/web-sdk/v6/core";
-let sdkScript;
+const environment = import.meta.env.VITE_PAYPAL_LIVE === "true" ? "production" : "sandbox";
 
-function loadPayPalSdk() {
-  sdkScript ??= new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = sdkUrl;
-    script.async = true;
-    script.onload = () => resolve(window.paypal);
-    script.onerror = () => {
-      script.remove();
-      reject(new Error("Could not load the PayPal SDK"));
-    };
-    document.head.append(script);
-  }).catch((error) => {
-    sdkScript = undefined;
-    throw error;
-  });
-  return sdkScript;
-}
 
+/** Checks PayPal availability and manages payment for the selected plan. */
 function PayPalCheckout({ program, discountCode }) {
   const { t } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
   const { postPayPalOrder } = usePurchase();
-  const [sdk, setSdk] = useState(null);
-  const [unavailable, setUnavailable] = useState(false);
   const [busy, setBusy] = useState(false);
   const [approvedOrderId, setApprovedOrderId] = useState(null);
   const [invoiceId, setInvoiceId] = useState(null);
   const pending = useRef(false);
+  const { eligiblePaymentMethods, isLoading, error: eligibilityError } = useEligibleMethods({
+    payload: { currencyCode: "EUR" },
+  });
+  const { handleClick, isPending, error: sessionError } = usePayPalOneTimePaymentSession({
+    createOrder,
+    /** Saves the approved order ID so the same payment can be retried if capture fails. */
+    async onApprove({ orderId }) {
+      setApprovedOrderId(orderId);
+      await captureOrder(orderId);
+    },
+    /** Tells the customer that they canceled the PayPal payment. */
+    onCancel() {
+      toast.info(t("PAYPAL_CANCELLED"));
+    },
+    onError: reportPaymentError,
+    presentationMode: "auto",
+  });
+  const sdkError = eligibilityError ?? sessionError;
 
+  // Notify the customer if the SDK cannot load or check payment availability.
   useEffect(() => {
-    if (!clientId) {
-      return;
+    if (sdkError) {
+      toast.error(t("PAYPAL_UNAVAILABLE"), { toastId: "paypal-sdk-unavailable" });
     }
-    let active = true;
+  }, [sdkError, t]);
 
-    loadPayPalSdk()
-      .then(async (paypal) => {
-        if (!active) {
-          return;
-        }
-        const instance = await paypal.createInstance({
-          clientId,
-          components: ["paypal-payments"],
-          pageType: "checkout",
-        });
-        const methods = await instance.findEligibleMethods({
-          currencyCode: "EUR",
-        });
-        if (active) {
-          setUnavailable(!methods.isEligible("paypal"));
-          setSdk(instance);
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setUnavailable(true);
-          toast.error(t("PAYPAL_UNAVAILABLE"));
-        }
-      });
 
-    return () => {
-      active = false;
-    };
-  }, [t]);
-
+  /** Sends the plan and optional voucher to the backend and returns the order ID to PayPal. */
   async function createOrder() {
     const { orderID } = await postPayPalOrder("create-order", {
       abo_choice: program,
@@ -91,6 +65,8 @@ function PayPalCheckout({ program, discountCode }) {
     return { orderId: orderID };
   }
 
+
+  /** Asks the backend to capture the approved order and shows the confirmed invoice ID. */
   async function captureOrder(orderId) {
     try {
       const { status, invoice_id: invoice } = await postPayPalOrder(
@@ -106,6 +82,14 @@ function PayPalCheckout({ program, discountCode }) {
     }
   }
 
+
+  /** Shows one notification even when the SDK and the click handler report the same error. */
+  function reportPaymentError() {
+    toast.error(t("PAYPAL_ERROR"), { toastId: "paypal-payment-error" });
+  }
+
+
+  /** Starts PayPal checkout or retries capture of the approved order while blocking duplicate clicks. */
   async function handlePay() {
     if (pending.current) {
       return;
@@ -113,33 +97,14 @@ function PayPalCheckout({ program, discountCode }) {
     pending.current = true;
     setBusy(true);
 
-    let errorReported = false;
-    const reportError = () => {
-      if (!errorReported) {
-        errorReported = true;
-        toast.error(t("PAYPAL_ERROR"));
-      }
-    };
-
     try {
       if (approvedOrderId) {
         await captureOrder(approvedOrderId);
-        return;
+      } else {
+        await handleClick();
       }
-
-      const session = sdk.createPayPalOneTimePaymentSession({
-        onApprove({ orderId }) {
-          setApprovedOrderId(orderId);
-          return captureOrder(orderId);
-        },
-        onCancel() {
-          toast.info(t("PAYPAL_CANCELLED"));
-        },
-        onError: reportError,
-      });
-      await session.start({ presentationMode: "auto" }, createOrder());
     } catch {
-      reportError();
+      reportPaymentError();
     } finally {
       pending.current = false;
       setBusy(false);
@@ -149,11 +114,16 @@ function PayPalCheckout({ program, discountCode }) {
   if (invoiceId != null) {
     return <p role="status">{t("PAYPAL_SUCCESS", { invoice: invoiceId })}</p>;
   }
-  if (!clientId || unavailable) {
-    return <p role="status">{t("PAYPAL_UNAVAILABLE")}</p>;
-  }
-  if (!sdk) {
-    return <p role="status">{t("PAYPAL_LOADING")}</p>;
+  if (!approvedOrderId) {
+    if (sdkError) {
+      return <p role="status">{t("PAYPAL_UNAVAILABLE")}</p>;
+    }
+    if (isPending || isLoading) {
+      return <p role="status">{t("PAYPAL_LOADING")}</p>;
+    }
+    if (!eligiblePaymentMethods?.isEligible("paypal")) {
+      return <p role="status">{t("PAYPAL_UNAVAILABLE")}</p>;
+    }
   }
 
   return (
@@ -168,6 +138,8 @@ function PayPalCheckout({ program, discountCode }) {
   );
 }
 
+
+/** Checks sign-in and checkout details, then renders the order summary and PayPal controls. */
 export default function PayPal() {
   const { t, i18n } = useTranslation(undefined, { keyPrefix: "PAYMENT" });
   const { isAuthenticated, loading } = useAuth();
@@ -220,11 +192,17 @@ export default function PayPal() {
                 </dd>
               </dl>
             </div>
-            <PayPalCheckout
-              key={program}
-              program={program}
-              discountCode={state.discountCode}
-            />
+            {clientId ? (
+              <PayPalProvider clientId={clientId} environment={environment} pageType="checkout">
+                <PayPalCheckout
+                  key={program}
+                  program={program}
+                  discountCode={state.discountCode}
+                />
+              </PayPalProvider>
+            ) : (
+              <p role="status">{t("PAYPAL_UNAVAILABLE")}</p>
+            )}
           </section>
         </div>
       </div>

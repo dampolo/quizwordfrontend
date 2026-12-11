@@ -307,6 +307,8 @@
     "LOGIN_REQUIRED": "Please log in first.",
     "ALREADY_PURCHASED": "You’ve already purchased this course.",
     "PREMIUM_BLOCKED_BY_PRO": "You already have Pro and can’t purchase Premium.",
+    "PROFILE_INCOMPLETE": "Complete your billing details to continue your purchase.",
+    "COMPLETE_BILLING_DETAILS": "Complete billing details",
     "PURCHASE_CHECK_ERROR": "Could not check your purchase status. Please try again.",
     "VOUCHER": "Voucher",
     "VOUCHER_PLACEHOLDER": "Your voucher code",

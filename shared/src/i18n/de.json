@@ -308,6 +308,8 @@
     "LOGIN_REQUIRED": "Bitte melde dich zuerst an.",
     "ALREADY_PURCHASED": "Du hast diesen Kurs bereits gekauft.",
     "PREMIUM_BLOCKED_BY_PRO": "Du hast bereits Pro und kannst Premium nicht kaufen.",
+    "PROFILE_INCOMPLETE": "Bitte vervollständige deine Rechnungsdaten, um den Kauf fortzusetzen.",
+    "COMPLETE_BILLING_DETAILS": "Rechnungsdaten ergänzen",
     "PURCHASE_CHECK_ERROR": "Dein Kaufstatus konnte nicht geprüft werden. Bitte versuche es erneut.",
     "VOUCHER": "Gutschein",
     "VOUCHER_PLACEHOLDER": "Dein Gutschein",

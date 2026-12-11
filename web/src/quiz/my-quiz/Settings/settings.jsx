@@ -1,9 +1,23 @@
+import styles from "./settings.module.scss";
+import { Link } from "react-router-dom";
 
 export default function Settings() {
-    return (
-        <section>
-            <h1>Einstellungen</h1>
-            <p>Die Sektion ist in progress.</p>
-        </section>
-    )
+  return (
+    <div className={styles["profile-user"]}>
+      <h1>Einstellungen</h1>
+      <h2 className={styles["features-title"]}>Rechnungen:</h2>
+      <div className={styles["profile-user__card"]}>
+        <p>
+          Du kannst hier alle deine Rechnungen anschauen.
+        </p>
+        <Link
+          to="/my-quiz/delete-account"
+          className={`main-quiz-button ${styles["delete-btn"]}`}
+        >
+          {" "}
+          Rechnungen
+        </Link>
+      </div>
+    </div>
+  );
 }

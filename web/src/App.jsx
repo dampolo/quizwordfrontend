@@ -66,28 +66,32 @@ function App() {
     // Auth
     <>
       <Routes>
-        <Route element={<PurchaseProvider><Outlet /></PurchaseProvider>}>
-          <Route element={<PublicLayout />}>
-            <Route path="/" element={<Website />} />
-            <Route path="/more-examples" element={<MoreExamples />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/imprint" element={<Imprint />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/price" element={<Price />} />
-            <Route path="/price/payment" element={<Payment />} />
-            <Route path="/price/paypal" element={<PayPal />} />
-            <Route path="/price/payment-success" element={<PaymentSuccess />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/help-desk" element={<HelpDesk />} />
-            <Route path="/login-quiz" element={<LoginQuiz />} />
-            <Route path="/create-account" element={<CreateAccount />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/resend-new-link" element={<ResendNewLink />} />
-            <Route path="/confirmation" element={<Confirmation />} />
-            <Route path="/verify-email/:uidb64/:token" element={<Confirmation />}/>
-            <Route path="/reset-password/:uid/:token" element={<ResetPassword />}/>
-            <Route path="*" element={<PageNotFound />} />
-          </Route>
+        <Route element={<PublicLayout />}>
+          <Route path="/" element={<Website />} />
+          <Route path="/more-examples" element={<MoreExamples />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/imprint" element={<Imprint />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/price" element={<Price />} />
+          <Route path="/price/payment" element={<Payment />} />
+          <Route path="/price/paypal" element={<PayPal />} />
+          <Route path="/price/payment-success" element={<PaymentSuccess />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/help-desk" element={<HelpDesk />} />
+          <Route path="/login-quiz" element={<LoginQuiz />} />
+          <Route path="/create-account" element={<CreateAccount />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/resend-new-link" element={<ResendNewLink />} />
+          <Route path="/confirmation" element={<Confirmation />} />
+          <Route
+            path="/verify-email/:uidb64/:token"
+            element={<Confirmation />}
+          />
+          <Route
+            path="/reset-password/:uid/:token"
+            element={<ResetPassword />}
+          />
+          <Route path="*" element={<PageNotFound />} />
         </Route>
 
         {/* Protected */}
@@ -114,20 +118,35 @@ function App() {
               <Route path="change-password" element={<ChangePassword />} />
               <Route path="change-username" element={<ChangeUsername />} />
               <Route path="delete-account" element={<DeleteAccount />} />
-              <Route path="change-profile-image" element={<ChangeProfileImage />}/>
+              <Route
+                path="change-profile-image"
+                element={<ChangeProfileImage />}
+              />
 
               {/* Vocabulary */}
               <Route path="all-words" element={<AllWords />} />
-              <Route path="random-repeat-words" element={<RandomRepeadWords />} />
-              <Route path="random-repeat-flip-card" element={<RandomRepeadFlipCard />}/>
+              <Route
+                path="random-repeat-words"
+                element={<RandomRepeadWords />}
+              />
+              <Route
+                path="random-repeat-flip-card"
+                element={<RandomRepeadFlipCard />}
+              />
               <Route path=":id/show-word" element={<ShowWord />} />
               <Route path=":id/edit-word" element={<EditWord />} />
               <Route path="add-new-word" element={<AddNewWord />} />
               <Route path="all-categories" element={<AllCategories />} />
-              <Route path=":id/all-category-words" element={<AllCategoryWords />} />
+              <Route
+                path=":id/all-category-words"
+                element={<AllCategoryWords />}
+              />
               <Route path="add-new-category" element={<AddNewCategory />} />
-              <Route path="all-categories/:id/edit-category" element={<EditCategory />}/>
-              
+              <Route
+                path="all-categories/:id/edit-category"
+                element={<EditCategory />}
+              />
+
               {/* Quizzes */}
               <Route path="all-quizzes" element={<AllQuizzes />} />
               <Route path="add-new-quiz" element={<AddNewQuiz />} />
@@ -135,12 +154,21 @@ function App() {
               <Route path=":id/play-quiz" element={<PlayQuiz />} />
               <Route path=":id/hear-quiz" element={<HearQuiz />} />
               <Route path=":id/flip-card-quiz" element={<FlipCardQuiz />} />
-              <Route path=":id/flip-card-quiz-reverse" element={<FlipCardQuizReverse />} />
+              <Route
+                path=":id/flip-card-quiz-reverse"
+                element={<FlipCardQuizReverse />}
+              />
               <Route path=":id/learn-quiz" element={<LearnQuiz />} />
               <Route path=":id/word-audio-loop" element={<WordAudioLoop />} />
-              <Route path=":id/word-audio-loop-reverse" element={<WordAudioLoopReverse />} />
+              <Route
+                path=":id/word-audio-loop-reverse"
+                element={<WordAudioLoopReverse />}
+              />
               <Route path=":id/quiz-results" element={<QuizResults />} />
-              <Route path=":id/multiple-choice-quiz" element={<MultipleChoiceQuiz />} />
+              <Route
+                path=":id/multiple-choice-quiz"
+                element={<MultipleChoiceQuiz />}
+              />
               <Route path="choose-languages" element={<ChooseLanguages />} />
               <Route path="edit-languages" element={<EditLanguages />} />
               <Route path="settings" element={<Settings />} />

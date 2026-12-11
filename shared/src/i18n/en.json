@@ -303,7 +303,7 @@
     "PAYPAL_CAPTURE_ERROR": "Could not confirm the payment. Try completing the same payment again.",
     "PAYPAL_RETRY_CAPTURE": "Retry completing payment",
     "PAYPAL_CANCELLED": "The PayPal payment was cancelled.",
-    "PAYPAL_SUCCESS": "Payment confirmed. Invoice ID {{invoice}}.",
+    "PAYPAL_SUCCESS": "Payment confirmed. Invoice Nummer {{invoice}}.",
     "LOGIN_REQUIRED": "Please log in first.",
     "ALREADY_PURCHASED": "You’ve already purchased this course.",
     "PREMIUM_BLOCKED_BY_PRO": "You already have Pro and can’t purchase Premium.",

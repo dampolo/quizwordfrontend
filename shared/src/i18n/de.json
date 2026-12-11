@@ -304,7 +304,7 @@
     "PAYPAL_CAPTURE_ERROR": "Die Zahlung konnte nicht bestätigt werden. Versuche, dieselbe Zahlung erneut abzuschließen.",
     "PAYPAL_RETRY_CAPTURE": "Zahlung erneut abschließen",
     "PAYPAL_CANCELLED": "Die PayPal-Zahlung wurde abgebrochen.",
-    "PAYPAL_SUCCESS": "Zahlung bestätigt. Rechnungs-ID {{invoice}}.",
+    "PAYPAL_SUCCESS": "Zahlung bestätigt. Rechnungsnummer {{invoice}}.",
     "LOGIN_REQUIRED": "Bitte melde dich zuerst an.",
     "ALREADY_PURCHASED": "Du hast diesen Kurs bereits gekauft.",
     "PREMIUM_BLOCKED_BY_PRO": "Du hast bereits Pro und kannst Premium nicht kaufen.",

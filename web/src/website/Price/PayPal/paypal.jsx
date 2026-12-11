@@ -193,6 +193,7 @@ export default function PayPal() {
           <section className="paypal__summary">
             <h1 id="paypal-title">PayPal</h1>
             <p>Quiz Word <span className="paypal__program">{program}</span></p>
+            
             <PayPalCheckout key={program} program={program} discountCode={state.discountCode} />
           </section>
         </div>

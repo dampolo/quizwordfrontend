@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import "./payment.scss";
 import PageTitle from "../../../components/PageTitle/PageTitle";
 import BackButton from "../../../components/BackButton/BackButton";
@@ -25,6 +25,7 @@ function Payment() {
   const [discountError, setDiscountError] = useState(null);
   const [isCheckingDiscount, setIsCheckingDiscount] = useState(true);
   const [isCheckingPurchase, setIsCheckingPurchase] = useState(false);
+  const [profileIncomplete, setProfileIncomplete] = useState(false);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -87,7 +88,11 @@ function Payment() {
       navigate(`/price/paypal?${new URLSearchParams({ program })}`, {
         state: { discountCode: discountedServiceData?.discount?.code ?? null },
       });
-    } catch {
+    } catch (error) {
+      if (error.response?.code === "profile_incomplete") {
+        setProfileIncomplete(true);
+        return;
+      }
       toast.error(t("PURCHASE_CHECK_ERROR"));
     } finally {
       setIsCheckingPurchase(false);
@@ -299,14 +304,27 @@ function Payment() {
               </div>
             </dl>
 
-            <button
-              className="main-quiz-button checkout__buy"
-              type="button"
-              onClick={submitOrder}
-              disabled={isSubmitDisabled}
-            >
-              {t("BUY")} <span aria-hidden="true">⟶</span>
-            </button>
+            {profileIncomplete ? (
+              <>
+                <p role="status">{t("PROFILE_INCOMPLETE")}</p>
+                <Link
+                  className="main-quiz-button checkout__buy"
+                  to="/my-quiz/edit-profile"
+                  state={{ checkoutProgram: program }}
+                >
+                  {t("COMPLETE_BILLING_DETAILS")}
+                </Link>
+              </>
+            ) : (
+              <button
+                className="main-quiz-button checkout__buy"
+                type="button"
+                onClick={submitOrder}
+                disabled={isSubmitDisabled}
+              >
+                {t("BUY")} <span aria-hidden="true">⟶</span>
+              </button>
+            )}
 
             <ul className="checkout__guarantees">
               <li>

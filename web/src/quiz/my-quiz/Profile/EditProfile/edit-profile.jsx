@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import styles from "./edit-profile.module.scss";
 import { useAuth } from "../../../../context/auth/useAuth";
@@ -78,6 +78,7 @@ function EditProfile() {
   const { profile, updateProfile } = useAuth();
   const [errors, setErrors] = useState({});
   const navigate = useNavigate();
+  const checkoutProgram = useLocation().state?.checkoutProgram;
 
   const [form, setForm] = useState({
     id: "",
@@ -133,9 +134,14 @@ function EditProfile() {
       setErrors({});
       await updateProfile(form);
       toast.success("Dein Profil wurde aktualisiert!");
-      navigate(
-        `/my-quiz/profile`,
-      );
+
+      if (checkoutProgram) {
+        navigate(`/price/payment?${new URLSearchParams({ program: checkoutProgram })}`, {
+          replace: true,
+        });
+        return;
+      }
+      navigate("/my-quiz/profile");
     } catch (error) {
       if (error.response?.data) {
         toast.error("Verusche noch einmal!");

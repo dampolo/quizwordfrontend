@@ -1,0 +1,51 @@
+@use "../../../styles/basic";
+
+.paypal {
+  min-height: 100vh;
+  padding: 0.625rem clamp(1.25rem, 6.3vw, 3.5rem) 2rem;
+  background-color: basic.$qw-bg-quiz;
+  color: basic.$qw-color-heading;
+  font-size: 0.71875rem;
+  line-height: 1.6;
+
+  .paypal__container {
+    width: 100%;
+    max-width: 70rem;
+    margin-inline: auto;
+
+    .paypal__columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.435fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 1.75rem;
+
+      .paypal__summary {
+        padding: 0.9375rem 1.0625rem 1.1875rem;
+        border: 0.0625rem solid basic.$qw-border-color;
+        border-radius: 0.5625rem;
+        background-color: basic.$qw-fourth;
+        box-shadow: basic.$box-shadow;
+
+        .paypal__program {
+          display: inline-block;
+
+          &::first-letter {
+            text-transform: uppercase;
+          }
+        }
+
+        .paypal__buy {
+          max-width: none;
+          margin-top: 0.9375rem;
+          text-transform: uppercase;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 42rem) {
+  .paypal .paypal__container .paypal__columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

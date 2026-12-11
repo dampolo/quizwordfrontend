@@ -1,8 +1,8 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import "./price.scss";
-import PageTitle from "../../components/PageTitle/PageTitle";
-import BackButton from "../../components/BackButton/BackButton";
+import PageTitle from "../../../components/PageTitle/PageTitle";
+import BackButton from "../../../components/BackButton/BackButton";
 import usePurchase from "@quizword/shared/purchase/usePurchase";
 import { toast } from "react-toastify";
 import { useEffect, useRef, useState } from "react";

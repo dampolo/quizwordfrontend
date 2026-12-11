@@ -7,7 +7,7 @@ import BackButton from "../../../components/BackButton/BackButton";
 import PageTitle from "../../../components/PageTitle/PageTitle";
 import PreLoader from "../../../components/PreLoader/PreLoader";
 import { useAuth } from "../../../context/auth/useAuth";
-import "./payment.scss";
+import "./paypal.scss";
 
 const clientId = import.meta.env.VITE_PAYPAL_CLIENT_ID?.trim();
 const sdkUrl = import.meta.env.VITE_PAYPAL_LIVE === "true"
@@ -156,7 +156,7 @@ function PayPalCheckout({ program, discountCode }) {
   }
 
   return (
-    <button className="main-quiz-button checkout__buy" type="button" onClick={handlePay} disabled={busy}>
+    <button className="main-quiz-button paypal__buy" type="button" onClick={handlePay} disabled={busy}>
       {t(approvedOrderId ? "PAYPAL_RETRY_CAPTURE" : "PAYPAL_PAY")}
     </button>
   );
@@ -185,14 +185,14 @@ export default function PayPal() {
   }
 
   return (
-    <main className="checkout" aria-labelledby="paypal-title">
-      <div className="checkout__container">
+    <main className="paypal" aria-labelledby="paypal-title">
+      <div className="paypal__container">
         <PageTitle title="PayPal" />
         <BackButton to={checkoutUrl} className="back-button" label={t("PAYPAL_BACK")} />
-        <div className="checkout__columns">
-          <section className="checkout__summary">
+        <div className="paypal__columns">
+          <section className="paypal__summary">
             <h1 id="paypal-title">PayPal</h1>
-            <p>Quiz Word <span className="checkout__programm">{program}</span></p>
+            <p>Quiz Word <span className="paypal__program">{program}</span></p>
             <PayPalCheckout key={program} program={program} discountCode={state.discountCode} />
           </section>
         </div>

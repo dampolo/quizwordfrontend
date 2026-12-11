@@ -40,9 +40,9 @@ import WordAudioLoop from "./quiz/my-quiz/quizzes/WordAudioLoop/word-audio-loop"
 import WordAudioLoopReverse from "./quiz/my-quiz/quizzes/WordAudioLoopReverse/word-audio-loop-reverse";
 import Imprint from "./components/Imprint/imprint";
 import PrivacyPolicy from "./components/PrivacyPolicy/privacy-policy";
-import Price from "./website/Price/price";
+import Price from "./website/Price/Price/price";
 import Payment from "./website/Price/Payment/payment";
-import PayPal from "./website/Price/Payment/paypal";
+import PayPal from "./website/Price/PayPal/paypal";
 import HelpDesk from "./website/HelpDesk/help-desk";
 import EditLanguages from "./components/ChooseLanguage/EditLanguages";
 import ResetPassword from "./quiz/auth/ResetPassword/reset-password";

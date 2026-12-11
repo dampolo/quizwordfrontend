@@ -279,7 +279,9 @@
     "IMPRINT": "Impressum",
     "PRIVACY_POLICY": "Datenschutzerklärung",
     "FAQ": "FAQ",
-    "CONTACT": "Kontakt"
+    "CONTACT": "Kontakt",
+    "PRICE": "Prise"
+
   },
   "HEADER": {
     "HOW_IT_WORKS": "So funktioniert's",

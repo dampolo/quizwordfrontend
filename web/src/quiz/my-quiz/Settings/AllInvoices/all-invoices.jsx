@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import usePurchase from "@quizword/shared/purchase/usePurchase";
 import useApi from "../../../../context/api/useApi";
 import PageTitle from "../../../../components/PageTitle/PageTitle";
@@ -22,12 +22,13 @@ export default function AllInvoices() {
   const { getInvoices } = usePurchase();
   const api = useApi();
   const [invoices, setInvoices] = useState(null);
+  const fetchInvoices = useEffectEvent(() => getInvoices());
 
   useEffect(() => {
     let active = true;
 
     async function loadInvoices() {
-      const data = await getInvoices();
+      const data = await fetchInvoices();
       if (active) {
         setInvoices(data);
       }
@@ -38,7 +39,7 @@ export default function AllInvoices() {
     return () => {
       active = false;
     };
-  }, [getInvoices]);
+  }, [api]);
 
   return (
     <section className={styles.invoices}>

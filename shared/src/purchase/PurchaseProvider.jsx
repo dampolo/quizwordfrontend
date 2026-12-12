@@ -1,4 +1,3 @@
-import { useCallback } from "react";
 import useApi from "../api/useApi";
 import useApiFetch from "../api/useApiFetch";
 
@@ -97,7 +96,8 @@ export function PurchaseProvider({
     }
   }
 
-  const getInvoices = useCallback(async () => {
+
+  async function getInvoices() {
     try {
       const response = await apiFetch(`${api}invoices/`);
 
@@ -111,7 +111,7 @@ export function PurchaseProvider({
       console.error(error);
       onError("Failed to load invoices.");
     }
-  }, [api, apiFetch, onError]);
+  }
 
 
   return (

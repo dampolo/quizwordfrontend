@@ -3,6 +3,7 @@ import useApiFetch from "../api/useApiFetch";
 
 import PurchaseContext from "./PurchaseContext";
 
+/** Makes checkout, pricing, and invoice requests available through PurchaseContext. */
 export function PurchaseProvider({
   children,
   api: apiOverride,
@@ -15,6 +16,11 @@ export function PurchaseProvider({
   const defaultFetch = useApiFetch(request, api);
   const apiFetch = fetchOverride ?? defaultFetch;
 
+  /**
+   * Checks whether the customer can buy the selected plan.
+   * Returns null when allowed, an object containing the conflict code on HTTP 409,
+   * and throws an error for other failures.
+   */
   async function checkPurchase(aboChoice) {
     const response = await apiFetch(
       `${api}check-customer/${encodeURIComponent(aboChoice)}/`,
@@ -42,6 +48,8 @@ export function PurchaseProvider({
     throw error;
   }
 
+
+  /** Validates a voucher for the selected plan, returns the discount details, and throws on failure. */
   async function checkDiscountCode(payload) {
     try {
       const response = await apiFetch(`${api}discount-codes/validate_code/`, {
@@ -66,6 +74,8 @@ export function PurchaseProvider({
     }
   }
 
+
+  /** Creates or captures a PayPal order and returns the backend response. Throws on failure. */
   async function postPayPalOrder(action, body) {
     const response = await apiFetch(`${api}paypal/${action}/`, {
       method: "POST",
@@ -80,6 +90,11 @@ export function PurchaseProvider({
     return data;
   }
 
+
+  /**
+   * Loads the service catalog and its prices.
+   * Reports failures through onError and resolves to undefined.
+   */
   async function getServiceCatalog() {
     try {
       const response = await apiFetch(`${api}service-catalog/`);
@@ -97,6 +112,10 @@ export function PurchaseProvider({
   }
 
 
+  /**
+   * Loads the invoices available to the signed-in user.
+   * Reports failures through onError and resolves to undefined.
+   */
   async function getInvoices() {
     try {
       const response = await apiFetch(`${api}invoices/`);

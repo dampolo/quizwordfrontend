@@ -1,3 +1,4 @@
+import { useCallback } from "react";
 import useApi from "../api/useApi";
 import useApiFetch from "../api/useApiFetch";
 
@@ -16,7 +17,9 @@ export function PurchaseProvider({
   const apiFetch = fetchOverride ?? defaultFetch;
 
   async function checkPurchase(aboChoice) {
-    const response = await apiFetch(`${api}check-customer/${encodeURIComponent(aboChoice)}/`);
+    const response = await apiFetch(
+      `${api}check-customer/${encodeURIComponent(aboChoice)}/`,
+    );
 
     if (response.status === 200) {
       return null;
@@ -33,11 +36,12 @@ export function PurchaseProvider({
       return { code: data?.code };
     }
 
-    const error = new Error(data?.message ?? data?.detail ?? "Failed to check the purchase.");
+    const error = new Error(
+      data?.message ?? data?.detail ?? "Failed to check the purchase.",
+    );
     error.response = data;
     throw error;
   }
-
 
   async function checkDiscountCode(payload) {
     try {
@@ -63,7 +67,6 @@ export function PurchaseProvider({
     }
   }
 
-
   async function postPayPalOrder(action, body) {
     const response = await apiFetch(`${api}paypal/${action}/`, {
       method: "POST",
@@ -77,7 +80,6 @@ export function PurchaseProvider({
     }
     return data;
   }
-
 
   async function getServiceCatalog() {
     try {
@@ -95,9 +97,32 @@ export function PurchaseProvider({
     }
   }
 
+  const getInvoices = useCallback(async () => {
+    try {
+      const response = await apiFetch(`${api}invoices/`);
+
+      if (!response.ok) {
+        throw new Error("Failed to load invoices.");
+      }
+
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error(error);
+      onError("Failed to load invoices.");
+    }
+  }, [api, apiFetch, onError]);
+
+
   return (
     <PurchaseContext.Provider
-      value={{ checkPurchase, checkDiscountCode, getServiceCatalog, postPayPalOrder }}
+      value={{
+        checkPurchase,
+        checkDiscountCode,
+        getServiceCatalog,
+        postPayPalOrder,
+        getInvoices,
+      }}
     >
       {children}
     </PurchaseContext.Provider>

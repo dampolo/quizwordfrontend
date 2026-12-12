@@ -1,0 +1,106 @@
+@use "../../../../styles/basic.scss";
+
+.invoices {
+  width: 100%;
+  min-width: 0;
+  padding: 2rem;
+  background: basic.$qw-bg-quiz;
+  color: #222;
+
+  h1 {
+    margin-bottom: 1rem;
+    font-size: 2rem;
+    font-weight: 700;
+  }
+
+  .invoice-list {
+    background: basic.$qw-fourth;
+    border: 0.0625rem solid #ececec;
+    border-radius: basic.$qw-border-radius;
+    overflow: hidden;
+
+    .table-scroll {
+      overflow-x: auto;
+
+      &:focus-visible {
+        outline: 0.125rem solid basic.$qw-primary;
+        outline-offset: -0.125rem;
+      }
+    }
+
+    table {
+      width: 100%;
+      min-width: 57rem;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead {
+      background: #eef5ff;
+      color: #888;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+
+      th {
+        padding: 1rem 0.75rem;
+        font-weight: 600;
+      }
+    }
+
+    tbody {
+      tr {
+        border-top: 0.0625rem solid #efefef;
+
+        &:hover {
+          background: #fafcff;
+        }
+      }
+
+      th,
+      td {
+        padding: 1.2rem 0.75rem;
+      }
+
+      th {
+        color: #4738d6;
+        font-weight: 700;
+      }
+
+      time {
+        white-space: nowrap;
+      }
+    }
+
+    .capitalized {
+      text-transform: capitalize;
+    }
+
+    .finalized {
+      color: #10a56b;
+      font-weight: 700;
+    }
+
+    .download {
+      padding: 0.5rem;
+      border-radius: basic.$qw-border-radius;
+      color: basic.$qw-primary;
+      font-weight: 600;
+      white-space: nowrap;
+
+      &:hover,
+      &:focus-visible {
+        background: basic.$color-hover;
+      }
+    }
+
+    .list-message {
+      text-align: center;
+    }
+  }
+}
+
+@media (max-width: 81.25rem) {
+  .invoices {
+    padding: 1rem 0.5rem;
+  }
+}

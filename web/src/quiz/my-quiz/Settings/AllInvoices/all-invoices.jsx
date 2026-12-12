@@ -1,20 +1,131 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import usePurchase from "@quizword/shared/purchase/usePurchase";
+import useApi from "../../../../context/api/useApi";
+import PageTitle from "../../../../components/PageTitle/PageTitle";
+import PreLoader from "../../../../components/PreLoader/PreLoader";
+import styles from "./all-invoices.module.scss";
+
+const paymentMethods = {
+  paypal: "PayPal",
+  bank_transfer: "Bank Transfer",
+  payu: "PayU",
+  stripe: "Stripe",
+};
+
+const issueDateFormat = new Intl.DateTimeFormat("en-US", {
+  dateStyle: "medium",
+  timeStyle: "short",
+});
 
 
 export default function AllInvoices() {
   const { getInvoices } = usePurchase();
+  const api = useApi();
+  const [invoices, setInvoices] = useState(null);
 
   useEffect(() => {
+    let active = true;
+
     async function loadInvoices() {
-      const invoices = await getInvoices();
-      if (invoices !== undefined) {
-        console.log("Rechnungen:", invoices);
+      const data = await getInvoices();
+      if (active) {
+        setInvoices(data);
       }
     }
 
     loadInvoices();
+
+    return () => {
+      active = false;
+    };
   }, [getInvoices]);
 
-  return null;
+  return (
+    <section className={styles.invoices}>
+      <PageTitle title="Invoices" />
+      <h1 id="invoices-title">Invoices</h1>
+
+      <div className={styles["invoice-list"]}>
+        <div
+          className={styles["table-scroll"]}
+          role="region"
+          aria-labelledby="invoices-title"
+          tabIndex={0}
+        >
+          <table aria-labelledby="invoices-title">
+            <thead>
+              <tr>
+                <th scope="col">Invoice Number</th>
+                <th scope="col">Gross Amount</th>
+                <th scope="col">Payment Method</th>
+                <th scope="col">Abo Choice</th>
+                <th scope="col">Invoice Status</th>
+                <th scope="col">Is Finalized</th>
+                <th scope="col">Issue Date</th>
+                <th scope="col">PDF</th>
+              </tr>
+            </thead>
+            <tbody>
+              {invoices?.length ? (
+                invoices.map((invoice) => (
+                  <tr key={invoice.id}>
+                    <th scope="row">{invoice.invoice_number || "—"}</th>
+                    <td>{invoice.gross_amount}</td>
+                    <td>
+                      {paymentMethods[invoice.payment_method] ??
+                        (invoice.payment_method || "—")}
+                    </td>
+                    <td className={styles.capitalized}>
+                      {invoice.abo_choice || "—"}
+                    </td>
+                    <td className={styles.capitalized}>
+                      {invoice.invoice_status || "—"}
+                    </td>
+                    <td>
+                      {invoice.is_finalized ? (
+                        <span className={styles.finalized} role="img" aria-label="Yes">
+                          ✓
+                        </span>
+                      ) : (
+                        "No"
+                      )}
+                    </td>
+                    <td>
+                      {invoice.issue_date ? (
+                        <time dateTime={invoice.issue_date}>
+                          {issueDateFormat.format(new Date(invoice.issue_date))}
+                        </time>
+                      ) : (
+                        "—"
+                      )}
+                    </td>
+                    <td>
+                      <a
+                        className={styles.download}
+                        href={`${api}invoices/${encodeURIComponent(invoice.id)}/pdf/?download=true`}
+                      >
+                        Download PDF
+                      </a>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={8} className={styles["list-message"]}>
+                    {invoices === null ? (
+                      <PreLoader label="Loading invoices" />
+                    ) : invoices === undefined ? (
+                      "Failed to load invoices."
+                    ) : (
+                      "No invoices."
+                    )}
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  );
 }

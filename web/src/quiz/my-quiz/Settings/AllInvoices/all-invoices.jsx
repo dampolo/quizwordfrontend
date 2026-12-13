@@ -1,4 +1,4 @@
-import { useEffect, useEffectEvent, useState, L } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Link } from "react-router-dom";
 import usePurchase from "@quizword/shared/purchase/usePurchase";
 import useApi from "../../../../context/api/useApi";

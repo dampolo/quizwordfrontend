@@ -85,7 +85,9 @@ export function PurchaseProvider({
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.discount_code?.[0] ?? data.detail ?? data.error);
+      throw new Error(
+        data.discount_code?.[0] ?? data.detail ?? data.error ?? data.message,
+      );
     }
     return data;
   }

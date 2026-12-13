@@ -317,7 +317,7 @@
     "REDEEM": "Einlösen",
     "SUMMARY": "Bestellübersicht",
     "PRODUCT_DESCRIPTION": "Unbegrenzter Zugang • Alle Kurse & Quizze",
-    "COURSE_PRICE": "Kurspreis",
+    "COURSE_PRICE": "Paketpreis",
     "TAX": "MwSt ({{rate}})",
     "DISCOUNT": "Rabat ({{rate}})",
 

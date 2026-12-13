@@ -1,6 +1,11 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Navigate, useLocation, useSearchParams } from "react-router-dom";
+import {
+  Navigate,
+  useLocation,
+  useNavigate,
+  useSearchParams,
+} from "react-router-dom";
 import { toast } from "react-toastify";
 import {
   PayPalProvider,
@@ -24,9 +29,11 @@ function PayPalCheckout({ program, discountCode, resumedOrder }) {
   const { t } = useTranslation();
   const { postPayPalOrder } = usePurchase();
   const [busy, setBusy] = useState(false);
+  const navigate = useNavigate();
   const [approvedOrderId, setApprovedOrderId] = useState(
     resumedOrder?.status === "capture_required" ? resumedOrder.orderID : null,
   );
+  const pendingInvoiceNumber = useRef(null);
   const [replacementOrderId, setReplacementOrderId] = useState(null);
   const [invoiceNumber, setInvoiceNumber] = useState(null);
   const pending = useRef(false);
@@ -51,6 +58,10 @@ function PayPalCheckout({ program, discountCode, resumedOrder }) {
     /** Tells the customer that they canceled the PayPal payment. */
     onCancel() {
       toast.info(t("PAYMENT.PAYPAL_CANCELLED"));
+      navigate("/price/payment-cancelled", {
+        state: { invoiceNumber: pendingInvoiceNumber.current },
+        replace: true,
+      });
     },
     onError: reportPaymentError,
     presentationMode: "auto",
@@ -72,23 +83,25 @@ function PayPalCheckout({ program, discountCode, resumedOrder }) {
     if (existingOrderId) {
       return { orderId: existingOrderId };
     }
-    const { orderID } = await postPayPalOrder("create-order", {
+    const { orderID, invoice_number: createdInvoiceNumber } = await postPayPalOrder("create-order", {
       abo_choice: program,
       ...(discountCode ? { discount_code: discountCode } : {}),
     });
     if (!orderID) {
       throw new Error("Missing PayPal order ID");
     }
+    pendingInvoiceNumber.current = createdInvoiceNumber ?? null
     return { orderId: orderID };
   }
 
   /** Asks the backend to capture the approved order and shows the confirmed invoice ID. */
   async function captureOrder(orderId) {
     try {
-      const { status, invoice_number: invoice, orderID } = await postPayPalOrder(
-        "capture-order",
-        { orderID: orderId },
-      );
+      const {
+        status,
+        invoice_number: invoice,
+        orderID,
+      } = await postPayPalOrder("capture-order", { orderID: orderId });
       if (status === "approval_required" && orderID) {
         setReplacementOrderId(orderID);
         setApprovedOrderId(null);
@@ -132,11 +145,7 @@ function PayPalCheckout({ program, discountCode, resumedOrder }) {
 
   if (invoiceNumber != null) {
     return (
-      <Navigate
-        to="/price/payment-success"
-        replace
-        state={{ invoiceNumber }}
-      />
+      <Navigate to="/price/payment-success" replace state={{ invoiceNumber }} />
     );
   }
 
@@ -188,7 +197,11 @@ function PayPalPage({
         <BackButton
           to={checkoutUrl}
           className="back-button"
-          label={checkoutUrl === invoicesUrl ? "Zur Rechnungsübersicht" : t("PAYMENT.PAYPAL_BACK")}
+          label={
+            checkoutUrl === invoicesUrl
+              ? "Zur Rechnungsübersicht"
+              : t("PAYMENT.PAYPAL_BACK")
+          }
         />
         <div className="paypal__columns">
           <section className="paypal__summary">
@@ -238,7 +251,6 @@ function PayPalPage({
   );
 }
 
-
 /** Prepares checkout for the invoice identified in the URL. */
 function ResumeInvoiceCheckout({ invoiceId }) {
   const { t } = useTranslation();
@@ -254,13 +266,15 @@ function ResumeInvoiceCheckout({ invoiceId }) {
     }
   }, []);
 
-
   async function prepareOrder() {
     try {
-      const order = await postPayPalOrder("resume-order", { invoice_id: invoiceId });
+      const order = await postPayPalOrder("resume-order", {
+        invoice_id: invoiceId,
+      });
       const completed = order.status === "paid" && order.invoice_number != null;
       const ready =
-        ["approval_required", "capture_required"].includes(order.status) && order.orderID;
+        ["approval_required", "capture_required"].includes(order.status) &&
+        order.orderID;
       if (!completed && !ready) {
         throw new Error(t("PAYMENT.PAYPAL_ERROR"));
       }
@@ -270,7 +284,6 @@ function ResumeInvoiceCheckout({ invoiceId }) {
       setResumedOrder({ status: "error" });
     }
   }
-
 
   function retryPreparation() {
     setResumedOrder(null);
@@ -300,7 +313,6 @@ function ResumeInvoiceCheckout({ invoiceId }) {
     />
   );
 }
-
 
 /** Checks sign-in and selects the checkout for a new purchase or an existing invoice. */
 export default function PayPal() {

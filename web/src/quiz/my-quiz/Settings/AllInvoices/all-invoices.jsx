@@ -1,4 +1,5 @@
-import { useEffect, useEffectEvent, useState } from "react";
+import { useEffect, useEffectEvent, useState, L } from "react";
+import { Link } from "react-router-dom";
 import usePurchase from "@quizword/shared/purchase/usePurchase";
 import useApi from "../../../../context/api/useApi";
 import PageTitle from "../../../../components/PageTitle/PageTitle";
@@ -17,12 +18,19 @@ const issueDateFormat = new Intl.DateTimeFormat("en-US", {
   timeStyle: "short",
 });
 
-
 export default function AllInvoices() {
   const { getInvoices } = usePurchase();
   const api = useApi();
   const [invoices, setInvoices] = useState(null);
   const fetchInvoices = useEffectEvent(() => getInvoices());
+
+  function canPayInvoice(invoice) {
+  return (
+    invoice.invoice_type === "invoice" &&
+    invoice.payment_method === "paypal" &&
+    ["pending", "unpaid"].includes(invoice.invoice_status)
+  );
+}
 
   useEffect(() => {
     let active = true;
@@ -84,7 +92,11 @@ export default function AllInvoices() {
                     </td>
                     <td>
                       {invoice.is_finalized ? (
-                        <span className={styles.finalized} role="img" aria-label="Yes">
+                        <span
+                          className={styles.finalized}
+                          role="img"
+                          aria-label="Yes"
+                        >
                           ✓
                         </span>
                       ) : (
@@ -101,12 +113,19 @@ export default function AllInvoices() {
                       )}
                     </td>
                     <td>
-                      <a
-                        className={styles.download}
-                        href={`${api}invoices/${encodeURIComponent(invoice.id)}/pdf/?download=true`}
-                      >
-                        Download PDF
-                      </a>
+                      {canPayInvoice(invoice)
+                       ? (
+                        <Link to={`/price/paypal?invoiceId=${invoice.id}`}>
+                          Jetzt bezahlen
+                        </Link>
+                      ) : (
+                        <a
+                          className={styles.download}
+                          href={`${api}invoices/${encodeURIComponent(invoice.id)}/pdf/?download=true`}
+                        >
+                          Download PDF
+                        </a>
+                      )}
                     </td>
                   </tr>
                 ))
@@ -115,7 +134,7 @@ export default function AllInvoices() {
                   <td colSpan={8} className={styles["list-message"]}>
                     {invoices === null ? (
                       <div className={styles["preloader-container"]}>
-                      <PreLoader label="Loading invoices" />
+                        <PreLoader label="Loading invoices" />
                       </div>
                     ) : invoices === undefined ? (
                       "Failed to load invoices."

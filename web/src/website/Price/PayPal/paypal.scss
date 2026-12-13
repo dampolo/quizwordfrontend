@@ -63,6 +63,13 @@
   }
 }
 
+.show-preloader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 309px);
+}
+
 @media (max-width: 42rem) {
   .paypal .paypal__container .paypal__columns {
     grid-template-columns: minmax(0, 1fr);

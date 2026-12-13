@@ -291,7 +291,12 @@ function ResumeInvoiceCheckout({ invoiceId }) {
   }
 
   if (resumedOrder === null) {
-    return <PreLoader />;
+    return (
+      <div className="show-preloader">
+        <PreLoader />
+      </div>
+    )
+    
   }
   if (resumedOrder.status === "paid") {
     return (

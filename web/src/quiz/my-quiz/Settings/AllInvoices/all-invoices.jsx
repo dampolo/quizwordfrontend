@@ -113,7 +113,7 @@ export default function AllInvoices() {
                       )}
                     </td>
                     <td>
-                      {canPayInvoice(invoice)
+                      {!canPayInvoice(invoice)
                        ? (
                         <Link to={`/price/paypal?invoiceId=${invoice.id}`}>
                           Jetzt bezahlen

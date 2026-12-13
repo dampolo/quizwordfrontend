@@ -95,6 +95,10 @@
 
     .list-message {
       text-align: center;
+      .preloader-container {
+        display: flex;
+        justify-content: center;
+      }
     }
   }
 }

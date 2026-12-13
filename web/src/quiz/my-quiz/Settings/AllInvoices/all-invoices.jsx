@@ -44,7 +44,7 @@ export default function AllInvoices() {
   return (
     <section className={styles.invoices}>
       <PageTitle title="Invoices" />
-      <h1 id="invoices-title">Invoices</h1>
+      <h1 id="invoices-title">Rechnungen</h1>
 
       <div className={styles["invoice-list"]}>
         <div
@@ -114,7 +114,9 @@ export default function AllInvoices() {
                 <tr>
                   <td colSpan={8} className={styles["list-message"]}>
                     {invoices === null ? (
+                      <div className={styles["preloader-container"]}>
                       <PreLoader label="Loading invoices" />
+                      </div>
                     ) : invoices === undefined ? (
                       "Failed to load invoices."
                     ) : (

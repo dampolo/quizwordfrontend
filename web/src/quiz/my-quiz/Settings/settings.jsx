@@ -12,7 +12,7 @@ export default function Settings() {
         </p>
         <Link
           to="/my-quiz/settings/all-invoices"
-          className={`main-quiz-button ${styles["delete-btn"]}`}
+          className={`main-quiz-button ${styles["invoice-btn"]}`}
         >
           {" "}
           Rechnungen

@@ -15,7 +15,7 @@ export default function PaymentCancelled() {
 
         <div className={styles.description}>
           {invoiceNumber != null && (
-            <p role="status">{t("PAYMENT.PAYPAL_SUCCESS", { invoice: invoiceNumber })}</p>
+            <p role="status">{t("PAYMENT.PAYPAL_CANCELLED", { invoice: invoiceNumber })}</p>
           )}
           <Link className={styles.link} to="/my-quiz/settings/all-invoices">
             Deine Rechnung

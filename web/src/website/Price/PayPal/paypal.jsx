@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useLocation, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -17,14 +17,18 @@ import "./paypal.scss";
 const clientId = import.meta.env.VITE_PAYPAL_CLIENT_ID?.trim();
 const environment =
   import.meta.env.VITE_PAYPAL_LIVE === "true" ? "production" : "sandbox";
+const invoicesUrl = "/my-quiz/settings/all-invoices";
 
 /** Checks PayPal availability and manages payment for the selected plan. */
-function PayPalCheckout({ program, discountCode }) {
+function PayPalCheckout({ program, discountCode, resumedOrder }) {
   const { t } = useTranslation();
   const { postPayPalOrder } = usePurchase();
   const [busy, setBusy] = useState(false);
-  const [approvedOrderId, setApprovedOrderId] = useState(null);
-  const [invoiceId, setInvoiceId] = useState(null);
+  const [approvedOrderId, setApprovedOrderId] = useState(
+    resumedOrder?.status === "capture_required" ? resumedOrder.orderID : null,
+  );
+  const [replacementOrderId, setReplacementOrderId] = useState(null);
+  const [invoiceNumber, setInvoiceNumber] = useState(null);
   const pending = useRef(false);
   const {
     eligiblePaymentMethods,
@@ -55,15 +59,19 @@ function PayPalCheckout({ program, discountCode }) {
 
   // Notify the customer if the SDK cannot load or check payment availability.
   useEffect(() => {
-    if (sdkError) {
+    if (sdkError && !approvedOrderId) {
       toast.error(t("PAYMENT.PAYPAL_UNAVAILABLE"), {
         toastId: "paypal-sdk-unavailable",
       });
     }
-  }, [sdkError, t]);
+  }, [approvedOrderId, sdkError, t]);
 
-  /** Sends the plan and optional voucher to the backend and returns the order ID to PayPal. */
+  /** Returns the existing order ID or creates an order for a new purchase. */
   async function createOrder() {
+    const existingOrderId = replacementOrderId ?? resumedOrder?.orderID;
+    if (existingOrderId) {
+      return { orderId: existingOrderId };
+    }
     const { orderID } = await postPayPalOrder("create-order", {
       abo_choice: program,
       ...(discountCode ? { discount_code: discountCode } : {}),
@@ -77,14 +85,19 @@ function PayPalCheckout({ program, discountCode }) {
   /** Asks the backend to capture the approved order and shows the confirmed invoice ID. */
   async function captureOrder(orderId) {
     try {
-      const { status, invoice_number: invoice } = await postPayPalOrder(
+      const { status, invoice_number: invoice, orderID } = await postPayPalOrder(
         "capture-order",
         { orderID: orderId },
       );
+      if (status === "approval_required" && orderID) {
+        setReplacementOrderId(orderID);
+        setApprovedOrderId(null);
+        return;
+      }
       if (status !== "success" || invoice == null) {
         throw new Error("PayPal capture was not confirmed");
       }
-      setInvoiceId(invoice);
+      setInvoiceNumber(invoice);
     } catch {
       toast.error(t("PAYMENT.PAYPAL_CAPTURE_ERROR"));
     }
@@ -117,12 +130,12 @@ function PayPalCheckout({ program, discountCode }) {
     }
   }
 
-  if (invoiceId != null) {
+  if (invoiceNumber != null) {
     return (
       <Navigate
         to="/price/payment-success"
         replace
-        state={{ invoiceNumber: invoiceId }}
+        state={{ invoiceNumber }}
       />
     );
   }
@@ -153,32 +166,20 @@ function PayPalCheckout({ program, discountCode }) {
   );
 }
 
-/** Checks sign-in and checkout details, then renders the order summary and PayPal controls. */
-export default function PayPal() {
+/** Displays the PayPal summary for a new purchase or an existing invoice. */
+function PayPalPage({
+  checkoutUrl,
+  program,
+  grossAmount,
+  discountCode,
+  resumedOrder,
+  onRetry,
+}) {
   const { t, i18n } = useTranslation();
-  const { isAuthenticated, loading } = useAuth();
-  const [searchParams] = useSearchParams();
-  const { state } = useLocation();
-  const program = searchParams.get("program");
-  const checkoutUrl = `/price/payment?${new URLSearchParams({ program })}`;
-  const grossAmount = state?.grossAmount;
   const currency = new Intl.NumberFormat(i18n.resolvedLanguage, {
     style: "currency",
     currency: "EUR",
   });
-
-  if (loading) {
-    return <PreLoader />;
-  }
-  if (!isAuthenticated) {
-    return <Navigate to="/login" replace />;
-  }
-  if (!program) {
-    return <Navigate to="/price" replace />;
-  }
-  if (!state) {
-    return <Navigate to={checkoutUrl} replace />;
-  }
 
   return (
     <main className="paypal" aria-labelledby="paypal-title">
@@ -187,7 +188,7 @@ export default function PayPal() {
         <BackButton
           to={checkoutUrl}
           className="back-button"
-          label={t("PAYMENT.PAYPAL_BACK")}
+          label={checkoutUrl === invoicesUrl ? "Zur Rechnungsübersicht" : t("PAYMENT.PAYPAL_BACK")}
         />
         <div className="paypal__columns">
           <section className="paypal__summary">
@@ -206,16 +207,25 @@ export default function PayPal() {
                 </dd>
               </dl>
             </div>
-            {clientId ? (
+            {onRetry ? (
+              <button
+                className="main-quiz-button paypal__buy"
+                type="button"
+                onClick={onRetry}
+              >
+                {t("PAYMENT.PAYPAL_RETRY_CAPTURE")}
+              </button>
+            ) : clientId ? (
               <PayPalProvider
                 clientId={clientId}
                 environment={environment}
                 pageType="checkout"
               >
                 <PayPalCheckout
-                  key={program}
+                  key={resumedOrder?.orderID ?? program}
                   program={program}
-                  discountCode={state.discountCode}
+                  discountCode={discountCode}
+                  resumedOrder={resumedOrder}
                 />
               </PayPalProvider>
             ) : (
@@ -225,5 +235,104 @@ export default function PayPal() {
         </div>
       </div>
     </main>
+  );
+}
+
+
+/** Prepares checkout for the invoice identified in the URL. */
+function ResumeInvoiceCheckout({ invoiceId }) {
+  const { t } = useTranslation();
+  const { postPayPalOrder } = usePurchase();
+  const [resumedOrder, setResumedOrder] = useState(null);
+  const started = useRef(false);
+  const prepareOnMount = useEffectEvent(prepareOrder);
+
+  useEffect(() => {
+    if (!started.current) {
+      started.current = true;
+      prepareOnMount();
+    }
+  }, []);
+
+
+  async function prepareOrder() {
+    try {
+      const order = await postPayPalOrder("resume-order", { invoice_id: invoiceId });
+      const completed = order.status === "paid" && order.invoice_number != null;
+      const ready =
+        ["approval_required", "capture_required"].includes(order.status) && order.orderID;
+      if (!completed && !ready) {
+        throw new Error(t("PAYMENT.PAYPAL_ERROR"));
+      }
+      setResumedOrder(order);
+    } catch (error) {
+      toast.error(error?.message || t("PAYMENT.PAYPAL_ERROR"));
+      setResumedOrder({ status: "error" });
+    }
+  }
+
+
+  function retryPreparation() {
+    setResumedOrder(null);
+    prepareOrder();
+  }
+
+  if (resumedOrder === null) {
+    return <PreLoader />;
+  }
+  if (resumedOrder.status === "paid") {
+    return (
+      <Navigate
+        to="/price/payment-success"
+        replace
+        state={{ invoiceNumber: resumedOrder.invoice_number }}
+      />
+    );
+  }
+
+  return (
+    <PayPalPage
+      checkoutUrl={invoicesUrl}
+      program={resumedOrder.abo_choice}
+      grossAmount={resumedOrder.gross_amount}
+      resumedOrder={resumedOrder}
+      onRetry={resumedOrder.status === "error" ? retryPreparation : undefined}
+    />
+  );
+}
+
+
+/** Checks sign-in and selects the checkout for a new purchase or an existing invoice. */
+export default function PayPal() {
+  const { isAuthenticated, loading } = useAuth();
+  const [searchParams] = useSearchParams();
+  const { state } = useLocation();
+  const program = searchParams.get("program");
+  const invoiceId = searchParams.get("invoiceId");
+
+  if (loading) {
+    return <PreLoader />;
+  }
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
+  }
+  if (invoiceId !== null) {
+    return <ResumeInvoiceCheckout key={invoiceId} invoiceId={invoiceId} />;
+  }
+  if (!program) {
+    return <Navigate to="/price" replace />;
+  }
+  const checkoutUrl = `/price/payment?${new URLSearchParams({ program })}`;
+  if (!state) {
+    return <Navigate to={checkoutUrl} replace />;
+  }
+
+  return (
+    <PayPalPage
+      checkoutUrl={checkoutUrl}
+      program={program}
+      grossAmount={state.grossAmount}
+      discountCode={state.discountCode}
+    />
   );
 }

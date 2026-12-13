@@ -18,19 +18,21 @@ const issueDateFormat = new Intl.DateTimeFormat("en-US", {
   timeStyle: "short",
 });
 
-export default function AllInvoices() {
-  const { getInvoices } = usePurchase();
-  const api = useApi();
-  const [invoices, setInvoices] = useState(null);
-  const fetchInvoices = useEffectEvent(() => getInvoices());
 
-  function canPayInvoice(invoice) {
+function canPayInvoice(invoice) {
   return (
     invoice.invoice_type === "invoice" &&
     invoice.payment_method === "paypal" &&
     ["pending", "unpaid"].includes(invoice.invoice_status)
   );
 }
+
+
+export default function AllInvoices() {
+  const { getInvoices } = usePurchase();
+  const api = useApi();
+  const [invoices, setInvoices] = useState(null);
+  const fetchInvoices = useEffectEvent(() => getInvoices());
 
   useEffect(() => {
     let active = true;
@@ -71,7 +73,7 @@ export default function AllInvoices() {
                 <th scope="col">Invoice Status</th>
                 <th scope="col">Is Finalized</th>
                 <th scope="col">Issue Date</th>
-                <th scope="col">PDF</th>
+                <th scope="col">Action</th>
               </tr>
             </thead>
             <tbody>
@@ -113,9 +115,11 @@ export default function AllInvoices() {
                       )}
                     </td>
                     <td>
-                      {!canPayInvoice(invoice)
-                       ? (
-                        <Link to={`/price/paypal?invoiceId=${invoice.id}`}>
+                      {canPayInvoice(invoice) ? (
+                        <Link
+                          className={styles.download}
+                          to={`/price/paypal?${new URLSearchParams({ invoiceId: invoice.id })}`}
+                        >
                           Jetzt bezahlen
                         </Link>
                       ) : (

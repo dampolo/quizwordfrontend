@@ -18,7 +18,6 @@ const issueDateFormat = new Intl.DateTimeFormat("en-US", {
   timeStyle: "short",
 });
 
-
 function canPayInvoice(invoice) {
   return (
     invoice.invoice_type === "invoice" &&
@@ -26,7 +25,6 @@ function canPayInvoice(invoice) {
     ["pending", "unpaid"].includes(invoice.invoice_status)
   );
 }
-
 
 export default function AllInvoices() {
   const { getInvoices } = usePurchase();
@@ -50,6 +48,12 @@ export default function AllInvoices() {
       active = false;
     };
   }, [api]);
+
+  const refundedInvoiceIds = new Set(
+    invoices
+      ?.filter((invoice) => invoice.invoice_type === "credit_note")
+      .map((invoice) => invoice.related_invoice),
+  );
 
   return (
     <section className={styles.invoices}>
@@ -80,7 +84,16 @@ export default function AllInvoices() {
               {invoices?.length ? (
                 invoices.map((invoice) => (
                   <tr key={invoice.id}>
-                    <th scope="row">{invoice.invoice_number || "—"}</th>
+                    <th scope="row">
+                      {invoice.invoice_type === "credit_note" &&
+                        "Stornorechnung "}
+                      <a
+                        className={styles.invoice_number}
+                        href={`${api}invoices/${encodeURIComponent(invoice.id)}/pdf/`}
+                      >
+                        {invoice.invoice_number || "—"}
+                      </a>
+                    </th>
                     <td>{invoice.gross_amount}</td>
                     <td>
                       {paymentMethods[invoice.payment_method] ??
@@ -133,9 +146,10 @@ export default function AllInvoices() {
                         )}
                         {invoice.invoice_type === "invoice" &&
                           invoice.invoice_status === "paid" &&
+                          !refundedInvoiceIds.has(invoice.id) &&
                           invoice.invoice_number && (
                             <Link
-                              className={`${styles.download} ${styles.withdrawal}`}
+                              className={`${styles.withdrawal}`}
                               to="/widerruf"
                               state={{ invoiceNumber: invoice.invoice_number }}
                             >

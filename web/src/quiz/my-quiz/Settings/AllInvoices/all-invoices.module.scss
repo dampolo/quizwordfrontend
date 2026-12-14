@@ -61,9 +61,13 @@
         padding: 1.2rem 0.75rem;
       }
 
-      th {
-        color: #4738d6;
+      .invoice_number {
+        color: basic.$qw-primary;
         font-weight: 700;
+        &:hover,
+        &:focus-visible {
+          text-decoration: underline;
+        }
       }
 
       time {
@@ -84,7 +88,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.25rem;
-
+      .withdrawal,
       .download {
         padding: 0.5rem;
         border-radius: basic.$qw-border-radius;
@@ -94,18 +98,7 @@
 
         &:hover,
         &:focus-visible {
-          background: basic.$color-hover;
-        }
-
-        &.withdrawal {
-          background: basic.$qw-fifth;
           text-decoration: underline;
-          text-underline-offset: 0.2em;
-
-          &:hover,
-          &:focus-visible {
-            background: basic.$color-hover;
-          }
         }
       }
     }

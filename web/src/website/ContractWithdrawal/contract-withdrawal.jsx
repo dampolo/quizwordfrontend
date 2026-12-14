@@ -82,7 +82,9 @@ function WithdrawalForm({ invoiceNumber }) {
           <>
             <div className={styles.receipt} role="status">
               <p>
-                Dein Widerruf ist am{" "}
+                {receipt.already_received
+                  ? "Dein Widerruf ist bereits am "
+                  : "Dein Widerruf ist am "}
                 <time dateTime={receipt.received_at}>
                   {receiptDateFormat.format(new Date(receipt.received_at))}
                 </time>{" "}
@@ -90,7 +92,7 @@ function WithdrawalForm({ invoiceNumber }) {
               </p>
               <p>
                 {receipt.confirmation_sent
-                  ? "Wir haben dir die Eingangsbestätigung per E-Mail gesendet."
+                  ? "Die Eingangsbestätigung wurde per E-Mail gesendet."
                   : "Die Eingangsbestätigung konnte gerade nicht per E-Mail gesendet werden."}
               </p>
             </div>

@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 
 import PageTitle from "../../components/PageTitle/PageTitle";
 import useApi from "../../context/api/useApi";
+import { apiFetch } from "../../services/apiFetch";
 import styles from "./contract-withdrawal.module.scss";
 
 const receiptDateFormat = new Intl.DateTimeFormat("de-DE", {
@@ -12,22 +13,40 @@ const receiptDateFormat = new Intl.DateTimeFormat("de-DE", {
   timeZone: "Europe/Berlin",
 });
 
+const refundMessages = {
+  processing: "Die Vollerstattung wurde bei PayPal angestoßen. Sobald sie bestätigt ist, erhältst du die Stornorechnung per E-Mail.",
+  refunded: "Die Zahlung wurde bereits vollständig zurückerstattet. Die Stornorechnung findest du unter Rechnungen.",
+  retry: "Der Widerruf ist eingegangen. Ob PayPal die Rückerstattung angenommen hat, konnte gerade nicht bestätigt werden.",
+  review: "Der Widerruf ist eingegangen. Die Zahlung muss vor der Rückerstattung geprüft werden.",
+};
 
-function WithdrawalForm({ invoiceNumber }) {
+function WithdrawalForm({ invoiceId, invoiceNumber }) {
   const api = useApi();
+  const accountWithdrawal = invoiceId != null;
+  const endpoint = accountWithdrawal ? `invoices/${encodeURIComponent(invoiceId)}/withdrawal/` : "contract-withdrawals/";
   const lastSubmission = useRef(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [receipt, setReceipt] = useState(null);
+  const retryRefund = receipt?.refund_status === "retry";
 
   async function submitWithdrawal(body) {
     setIsSubmitting(true);
     try {
-      const response = await fetch(`${api}contract-withdrawals/`, {
+      const request = accountWithdrawal ? apiFetch : fetch;
+      const response = await request(`${api}${endpoint}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body,
       });
       if (!response.ok) {
+        if (response.status === 401) {
+          toast.error("Bitte melde dich erneut an und öffne den Widerruf über deine Rechnung.");
+          return;
+        }
+        if (response.status === 404) {
+          toast.error("Diese Rechnung ist für den Widerruf in deinem Konto nicht verfügbar.");
+          return;
+        }
         if (response.status === 409) {
           toast.error(
             "Der Widerruf konnte mit diesen Angaben nicht erfasst werden. Bitte prüfe deine Angaben oder wende dich an den Support.",
@@ -44,7 +63,7 @@ function WithdrawalForm({ invoiceNumber }) {
     } catch {
       toast.error(
         receipt
-          ? "Die Eingangsbestätigung konnte nicht erneut gesendet werden."
+          ? "Der erneute Versuch ist fehlgeschlagen. Bitte versuche es noch einmal."
           : "Der Widerruf konnte nicht übermittelt werden. Bitte versuche es erneut.",
       );
     } finally {
@@ -59,11 +78,13 @@ function WithdrawalForm({ invoiceNumber }) {
     const fields = {
       first_name: formData.get("first_name").trim(),
       last_name: formData.get("last_name").trim(),
-      email: formData.get("email").trim(),
-      invoice_number: formData.get("invoice_number").trim(),
     };
+    if (!accountWithdrawal) {
+      fields.email = formData.get("email").trim();
+      fields.invoice_number = formData.get("invoice_number").trim();
+    }
 
-    if (!fields.first_name || !fields.last_name || !fields.invoice_number) {
+    if (!fields.first_name || !fields.last_name || (!accountWithdrawal && !fields.invoice_number)) {
       toast.error("Bitte gib deinen Vor- und Nachnamen sowie die Rechnungsnummer ein.");
       return;
     }
@@ -95,14 +116,15 @@ function WithdrawalForm({ invoiceNumber }) {
                   ? "Die Eingangsbestätigung wurde per E-Mail gesendet."
                   : "Die Eingangsbestätigung konnte gerade nicht per E-Mail gesendet werden."}
               </p>
+              {receipt.refund_status && <p>{refundMessages[receipt.refund_status]}</p>}
             </div>
-            {!receipt.confirmation_sent && (
+            {(!receipt.confirmation_sent || retryRefund) && (
               <button
                 type="button"
                 disabled={isSubmitting}
                 onClick={() => submitWithdrawal(lastSubmission.current)}
               >
-                {isSubmitting ? "Wird gesendet …" : "Eingangsbestätigung erneut senden"}
+                {isSubmitting ? "Wird gesendet …" : retryRefund ? "Rückerstattung erneut anstoßen" : "Eingangsbestätigung erneut senden"}
               </button>
             )}
           </>
@@ -132,18 +154,23 @@ function WithdrawalForm({ invoiceNumber }) {
               name="invoice_number"
               defaultValue={invoiceNumber}
               maxLength={50}
+              readOnly={accountWithdrawal}
               required
             />
 
-            <label htmlFor="withdrawal-email">E-Mail-Adresse für die Eingangsbestätigung</label>
-            <input
-              id="withdrawal-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              maxLength={150}
-              required
-            />
+            {!accountWithdrawal && (
+              <>
+                <label htmlFor="withdrawal-email">E-Mail-Adresse für die Eingangsbestätigung</label>
+                <input
+                  id="withdrawal-email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={150}
+                  required
+                />
+              </>
+            )}
 
             <p>Ich widerrufe den Vertrag zur angegebenen Rechnungsnummer.</p>
             <button type="submit" className="main-quiz-button" disabled={isSubmitting}>
@@ -159,5 +186,5 @@ function WithdrawalForm({ invoiceNumber }) {
 
 export default function ContractWithdrawal() {
   const { key, state } = useLocation();
-  return <WithdrawalForm key={key} invoiceNumber={state?.invoiceNumber} />;
+  return <WithdrawalForm key={key} invoiceId={state?.invoiceId} invoiceNumber={state?.invoiceNumber} />;
 }

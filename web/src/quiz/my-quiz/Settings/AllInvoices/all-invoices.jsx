@@ -13,7 +13,7 @@ const paymentMethods = {
   stripe: "Stripe",
 };
 
-const issueDateFormat = new Intl.DateTimeFormat("en-US", {
+const issueDateFormat = new Intl.DateTimeFormat("de-DE", {
   dateStyle: "medium",
   timeStyle: "short",
 });
@@ -85,8 +85,10 @@ export default function AllInvoices() {
                 invoices.map((invoice) => (
                   <tr key={invoice.id}>
                     <th scope="row">
-                      {invoice.invoice_type === "credit_note" &&
-                        "Stornorechnung "}
+                      <div>
+                      {invoice.invoice_type === "credit_note" && `Gutschrift zu ${invoice.related_invoice}`}
+                      </div>
+                      
                       <a
                         className={styles.invoice_number}
                         href={`${api}invoices/${encodeURIComponent(invoice.id)}/pdf/`}
@@ -146,12 +148,17 @@ export default function AllInvoices() {
                         )}
                         {invoice.invoice_type === "invoice" &&
                           invoice.invoice_status === "paid" &&
-                          !refundedInvoiceIds.has(invoice.id) &&
-                          invoice.invoice_number && (
+                          invoice.invoice_number &&
+                          !refundedInvoiceIds.has(
+                            invoice.invoice_number,
+                          ) && (
                             <Link
                               className={`${styles.withdrawal}`}
                               to="/widerruf"
-                              state={{ invoiceNumber: invoice.invoice_number }}
+                              state={{
+                                invoiceId: invoice.id,
+                                invoiceNumber: invoice.invoice_number,
+                              }}
                             >
                               Vertrag widerrufen
                             </Link>

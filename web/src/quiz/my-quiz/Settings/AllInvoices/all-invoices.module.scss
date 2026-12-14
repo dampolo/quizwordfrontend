@@ -45,6 +45,10 @@
         padding: 1rem 0.75rem;
         font-weight: 600;
       }
+      .row {
+        display: flex;
+        flex-direction: column;
+      }
     }
 
     tbody {

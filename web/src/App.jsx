@@ -61,6 +61,8 @@ import { TranslationProvider } from "./context/translation/TranslationProvider";
 import MultipleChoiceQuiz from "./quiz/my-quiz/quizzes/MultipleChoiceQuiz/multiple-choice-quiz";
 import PaymentSuccess from "./website/Price/PaymentSuccess/payment-success";
 import PaymentCancelled from "./website/Price/PaymentCancelled/payment-cancelled";
+import ContractWithdrawal from "./website/ContractWithdrawal/contract-withdrawal";
+import TestComponent from "./quiz/my-quiz/quizzes/TestComponent/test-component";
 
 function App() {
   return (
@@ -78,6 +80,7 @@ function App() {
           <Route path="/price/paypal" element={<PayPal />} />
           <Route path="/price/payment-success" element={<PaymentSuccess />} />
           <Route path="/price/payment-cancelled" element={<PaymentCancelled />} />
+          <Route path="/widerruf" element={<ContractWithdrawal />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/help-desk" element={<HelpDesk />} />
           <Route path="/login-quiz" element={<LoginQuiz />} />
@@ -176,6 +179,8 @@ function App() {
               <Route path="settings" element={<Settings />} />
               <Route path="settings/all-invoices" element={<AllInvoices />} />
               <Route path="translation" element={<Translation />} />
+              <Route path="test-component" element={<TestComponent />} />
+
             </Route>
           </Route>
         </Route>

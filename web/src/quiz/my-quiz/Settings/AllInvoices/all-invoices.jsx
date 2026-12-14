@@ -115,21 +115,34 @@ export default function AllInvoices() {
                       )}
                     </td>
                     <td>
-                      {canPayInvoice(invoice) ? (
-                        <Link
-                          className={styles.download}
-                          to={`/price/paypal?${new URLSearchParams({ invoiceId: invoice.id })}`}
-                        >
-                          Jetzt bezahlen
-                        </Link>
-                      ) : (
-                        <a
-                          className={styles.download}
-                          href={`${api}invoices/${encodeURIComponent(invoice.id)}/pdf/?download=true`}
-                        >
-                          Download PDF
-                        </a>
-                      )}
+                      <div className={styles.actions}>
+                        {canPayInvoice(invoice) ? (
+                          <Link
+                            className={styles.download}
+                            to={`/price/paypal?${new URLSearchParams({ invoiceId: invoice.id })}`}
+                          >
+                            Jetzt bezahlen
+                          </Link>
+                        ) : (
+                          <a
+                            className={styles.download}
+                            href={`${api}invoices/${encodeURIComponent(invoice.id)}/pdf/?download=true`}
+                          >
+                            Download PDF
+                          </a>
+                        )}
+                        {invoice.invoice_type === "invoice" &&
+                          invoice.invoice_status === "paid" &&
+                          invoice.invoice_number && (
+                            <Link
+                              className={`${styles.download} ${styles.withdrawal}`}
+                              to="/widerruf"
+                              state={{ invoiceNumber: invoice.invoice_number }}
+                            >
+                              Vertrag widerrufen
+                            </Link>
+                          )}
+                      </div>
                     </td>
                   </tr>
                 ))

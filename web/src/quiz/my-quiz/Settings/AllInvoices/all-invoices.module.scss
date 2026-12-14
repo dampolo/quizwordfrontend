@@ -80,16 +80,33 @@
       font-weight: 700;
     }
 
-    .download {
-      padding: 0.5rem;
-      border-radius: basic.$qw-border-radius;
-      color: basic.$qw-primary;
-      font-weight: 600;
-      white-space: nowrap;
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
 
-      &:hover,
-      &:focus-visible {
-        background: basic.$color-hover;
+      .download {
+        padding: 0.5rem;
+        border-radius: basic.$qw-border-radius;
+        color: basic.$qw-primary;
+        font-weight: 600;
+        white-space: nowrap;
+
+        &:hover,
+        &:focus-visible {
+          background: basic.$color-hover;
+        }
+
+        &.withdrawal {
+          background: basic.$qw-fifth;
+          text-decoration: underline;
+          text-underline-offset: 0.2em;
+
+          &:hover,
+          &:focus-visible {
+            background: basic.$color-hover;
+          }
+        }
       }
     }
 

@@ -80,7 +80,7 @@ function App() {
           <Route path="/price/paypal" element={<PayPal />} />
           <Route path="/price/payment-success" element={<PaymentSuccess />} />
           <Route path="/price/payment-cancelled" element={<PaymentCancelled />} />
-          <Route path="/widerruf" element={<ContractWithdrawal />} />
+          <Route path="/contract-withdrawal" element={<ContractWithdrawal />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/help-desk" element={<HelpDesk />} />
           <Route path="/login-quiz" element={<LoginQuiz />} />

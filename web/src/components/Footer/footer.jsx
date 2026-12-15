@@ -58,7 +58,7 @@ function Footer({ language, onLanguageChange }) {
           <Link to="/price" className="footer__link">
             {t("FOOTER.PRICE")}
           </Link>
-          <Link to="/widerruf" className="footer__link">
+          <Link to="/contract-withdrawal" className="footer__link">
             Vertrag widerrufen
           </Link>
         </nav>

@@ -143,7 +143,7 @@ export default function AllInvoices() {
                             className={styles.download}
                             href={`${api}invoices/${encodeURIComponent(invoice.id)}/pdf/?download=true`}
                           >
-                            Download PDF
+                            Get PDF
                           </a>
                         )}
                         {invoice.invoice_type === "invoice" &&
@@ -154,7 +154,7 @@ export default function AllInvoices() {
                           ) && (
                             <Link
                               className={`${styles.withdrawal}`}
-                              to="/widerruf"
+                              to="/contract-withdrawal"
                               state={{
                                 invoiceId: invoice.id,
                                 invoiceNumber: invoice.invoice_number,

@@ -20,6 +20,8 @@ const refundMessages = {
   review: "Der Widerruf ist eingegangen. Die Zahlung muss vor der Rückerstattung geprüft werden.",
 };
 
+// Render the withdrawal form for the account or the public page.
+// invoiceId identifies the invoice in the account API. invoiceNumber pre-fills the displayed number.
 function WithdrawalForm({ invoiceId, invoiceNumber }) {
   const api = useApi();
   const accountWithdrawal = invoiceId != null;
@@ -29,6 +31,8 @@ function WithdrawalForm({ invoiceId, invoiceNumber }) {
   const [receipt, setReceipt] = useState(null);
   const retryRefund = receipt?.refund_status === "retry";
 
+  // Send the withdrawal or retry the same submission, then display the receipt returned by Django.
+  // body is the JSON string containing the validated form values.
   async function submitWithdrawal(body) {
     setIsSubmitting(true);
     try {
@@ -72,6 +76,7 @@ function WithdrawalForm({ invoiceId, invoiceNumber }) {
   }
 
 
+  // Read and validate the form before sending it. event is the browser's form submission event.
   function handleSubmit(event) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -184,6 +189,7 @@ function WithdrawalForm({ invoiceId, invoiceNumber }) {
 }
 
 
+// Open the form with the invoice details supplied by the React Router link, when available.
 export default function ContractWithdrawal() {
   const { key, state } = useLocation();
   return <WithdrawalForm key={key} invoiceId={state?.invoiceId} invoiceNumber={state?.invoiceNumber} />;

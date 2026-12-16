@@ -7,7 +7,6 @@ import DialogCustomer from "../DialogCustomer/dialog-customer";
 
 function HeaderCustomer() {
   const [isProfileVisible, setIsProfileVisible] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { profile } = useAuth();
 
   function showDialog() {
@@ -16,10 +15,6 @@ function HeaderCustomer() {
 
   function closeDialog() {
     setIsProfileVisible(false);
-  }
-
-  function openMenu() {
-    setIsMenuOpen((prev) => !prev);
   }
 
   return (
@@ -55,20 +50,6 @@ function HeaderCustomer() {
           setIsProfileVisible={setIsProfileVisible}
         />
       </div>
-
-      <button
-        onClick={openMenu}
-        className={`${styles["hamburger"]} hamburger hamburger--collapse ${
-          isMenuOpen ? "is-active" : ""
-        }`}
-        type="button"
-        aria-label={isMenuOpen ? "Schließe das Menu" : "Öffne das Menu"}
-        aria-expanded={isMenuOpen}
-      >
-        <span className="hamburger-box">
-          <span className="hamburger-inner"></span>
-        </span>
-      </button>
     </section>
   );
 }

@@ -17,6 +17,7 @@
     "@paypal/react-paypal-js": "^10.6.1",
     "@quizword/shared": "file:../shared",
     "dotenv": "^17.4.2",
+    "hamburgers": "^1.2.1",
     "i18next": "^26.3.6",
     "react": "19.2.3",
     "react-dom": "19.2.3",

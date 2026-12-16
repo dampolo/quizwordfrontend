@@ -9,36 +9,58 @@ function Header() {
   const [active, setActive] = useState("");
   const { t } = useTranslation();
 
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  function openMenu() {
+    setIsMenuOpen((wasOpen) => !wasOpen);
+  }
+
+
+  function closeMenu() {
+    setIsMenuOpen(false);
+  }
+
+
+  function selectLink(section) {
+    setActive(section);
+    closeMenu();
+  }
+
   return (
     <header className="navbar">
       <div className="navbar__container">
         {/* Logo */}
-        <Link to="/" className="navbar__logo">
+        <Link to="/" className="navbar__logo" onClick={closeMenu}>
           <Logo />
         </Link>
 
         {/* Navigation */}
-        <nav className="navbar__menu">
-          <HashLink smooth
+        <nav
+          id="public-navigation"
+          className={`navbar__menu${isMenuOpen ? " show-menu" : ""}`}
+        >
+          <HashLink
+            smooth
             to="/#how-it-works"
             className={
               active === "how-it-works"
                 ? "navbar__link navbar__link--active"
                 : "navbar__link"
             }
-            onClick={() => setActive("how-it-works")}
+            onClick={() => selectLink("how-it-works")}
           >
             {t("HEADER.HOW_IT_WORKS")}
           </HashLink>
 
-          <HashLink smooth
+          <HashLink
+            smooth
             to="/#how-to-use-it"
             className={
               active === "how-to-use-it"
                 ? "navbar__link navbar__link--active"
                 : "navbar__link"
             }
-            onClick={() => setActive("how-to-use-it")}
+            onClick={() => selectLink("how-to-use-it")}
           >
             {t("HEADER.HOW_TO_USE_IT")}
           </HashLink>
@@ -50,10 +72,9 @@ function Header() {
                 ? "navbar__link navbar__link--active"
                 : "navbar__link"
             }
-            onClick={() => setActive("success-stories")}
+            onClick={() => selectLink("success-stories")}
           >
             {t("HEADER.SUCCESS")}
-            
           </HashLink>
           <Link
             to="/price"
@@ -62,21 +83,33 @@ function Header() {
                 ? "navbar__link navbar__link--active"
                 : "navbar__link"
             }
-            onClick={() => setActive("price")}
+            onClick={() => selectLink("price")}
           >
             {t("HEADER.PRICE")}
           </Link>
-        </nav>
 
-        {/* <Actions */}
-        <div className="navbar__actions">
-          <Link className="navbar__login" to="/login">
+          {/* Actions */}
+          <Link className="navbar__login" to="/login" onClick={closeMenu}>
             Login
           </Link>
-          <Link className="navbar__button" to="/create-account">
+
+          <Link className="navbar__button" to="/create-account" onClick={closeMenu}>
             Get Started
           </Link>
-        </div>
+        </nav>
+
+        <button
+          onClick={openMenu}
+          className={`hamburger hamburger--spring${isMenuOpen ? " is-active pos-fix-hamburger" : ""}`}
+          type="button"
+          aria-label={isMenuOpen ? "Schließe das Menu" : "Öffne das Menu"}
+          aria-controls="public-navigation"
+          aria-expanded={isMenuOpen}
+        >
+          <span className="hamburger-box">
+            <span className="hamburger-inner" />
+          </span>
+        </button>
       </div>
     </header>
   );

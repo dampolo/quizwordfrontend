@@ -36,7 +36,7 @@ function Header() {
   }
 
   return (
-    <header className="navbar" onBlur={handleHeaderBlur}>
+    <header className={`navbar${isMenuOpen ? " pos-fix" : ""}`} onBlur={handleHeaderBlur}>
       <div className="navbar__container">
         {/* Logo */}
         <Link to="/" className="navbar__logo" onClick={closeMenu}>
@@ -45,7 +45,7 @@ function Header() {
 
         <button
           onClick={openMenu}
-          className={`hamburger hamburger--spring${isMenuOpen ? " is-active pos-fix-hamburger" : ""}`}
+          className={`hamburger hamburger--spring${isMenuOpen ? " is-active pos-fix" : ""}`}
           type="button"
           aria-label={isMenuOpen ? "Schließe das Menu" : "Öffne das Menu"}
           aria-controls="public-navigation"

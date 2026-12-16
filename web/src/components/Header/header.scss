@@ -11,6 +11,7 @@
   display: flex;
   width: 100%;
   background: basic.$qw-fifth;
+  padding: 1.25rem 0;
 
   &__container {
     box-sizing: border-box;
@@ -80,6 +81,9 @@
       border-radius: 999px;
       background: basic.$qw-primary;
     }
+    &:focus-visible {
+      outline: 0.125rem dotted basic.$qw-primary;
+    }
     &.navbar__link--active {
       color: basic.$qw-primary;
 
@@ -144,6 +148,10 @@
       width: 100%;
       padding-right: 0;
     }
+    &.pos-fix {
+      z-index: 4;
+      position: fixed;
+    }
 
     &__menu {
       position: fixed;
@@ -170,21 +178,22 @@
       display: flex;
       background: transparent;
 
+      &.pos-fix {
+        z-index: 4;
+        // position: fixed;
+      }
+
       &:focus-visible {
         outline: 0.125rem dotted basic.$qw-primary;
       }
-
-      &.pos-fix-hamburger {
-        z-index: 4;
-      }
       .hamburger-box {
         .hamburger-inner {
-          background-color: basic.$qw-primary;;
+          background-color: basic.$qw-primary;
           &::after {
-            background-color: basic.$qw-primary;;
+            background-color: basic.$qw-primary;
           }
           &::before {
-            background-color: basic.$qw-primary;;
+            background-color: basic.$qw-primary;
           }
         }
       }

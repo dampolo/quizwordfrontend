@@ -14,8 +14,8 @@ const receiptDateFormat = new Intl.DateTimeFormat("de-DE", {
 });
 
 const refundMessages = {
-  processing: "Die Vollerstattung wurde bei PayPal angestoßen. Sobald sie bestätigt ist, erhältst du die Stornorechnung per E-Mail.",
-  refunded: "Die Zahlung wurde bereits vollständig zurückerstattet. Die Stornorechnung findest du unter Rechnungen.",
+  processing: "Die Vollerstattung wurde bei PayPal angestoßen. Sobald sie bestätigt ist, erhältst du die Gutschrift per E-Mail.",
+  refunded: "Die Zahlung wurde bereits vollständig zurückerstattet. Deine Gutschrift findest du unter Rechnungen.",
   retry: "Der Widerruf ist eingegangen. Ob PayPal die Rückerstattung angenommen hat, konnte gerade nicht bestätigt werden.",
   review: "Der Widerruf ist eingegangen. Die Zahlung muss vor der Rückerstattung geprüft werden.",
 };
@@ -192,5 +192,7 @@ function WithdrawalForm({ invoiceId, invoiceNumber }) {
 // Open the form with the invoice details supplied by the React Router link, when available.
 export default function ContractWithdrawal() {
   const { key, state } = useLocation();
+  console.log(key, state);
+  
   return <WithdrawalForm key={key} invoiceId={state?.invoiceId} invoiceNumber={state?.invoiceNumber} />;
 }

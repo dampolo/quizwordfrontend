@@ -34,6 +34,19 @@ function Header() {
           <Logo />
         </Link>
 
+        <button
+          onClick={openMenu}
+          className={`hamburger hamburger--spring${isMenuOpen ? " is-active pos-fix-hamburger" : ""}`}
+          type="button"
+          aria-label={isMenuOpen ? "Schließe das Menu" : "Öffne das Menu"}
+          aria-controls="public-navigation"
+          aria-expanded={isMenuOpen}
+        >
+          <span className="hamburger-box">
+            <span className="hamburger-inner" />
+          </span>
+        </button>
+
         {/* Navigation */}
         <nav
           id="public-navigation"
@@ -97,19 +110,6 @@ function Header() {
             Get Started
           </Link>
         </nav>
-
-        <button
-          onClick={openMenu}
-          className={`hamburger hamburger--spring${isMenuOpen ? " is-active pos-fix-hamburger" : ""}`}
-          type="button"
-          aria-label={isMenuOpen ? "Schließe das Menu" : "Öffne das Menu"}
-          aria-controls="public-navigation"
-          aria-expanded={isMenuOpen}
-        >
-          <span className="hamburger-box">
-            <span className="hamburger-inner" />
-          </span>
-        </button>
       </div>
     </header>
   );

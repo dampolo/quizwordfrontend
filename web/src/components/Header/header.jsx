@@ -21,13 +21,22 @@ function Header() {
   }
 
 
+  function handleHeaderBlur(event) {
+    const nextTarget = event.relatedTarget;
+
+    if (isMenuOpen && nextTarget && !event.currentTarget.contains(nextTarget)) {
+      closeMenu();
+    }
+  }
+
+
   function selectLink(section) {
     setActive(section);
     closeMenu();
   }
 
   return (
-    <header className="navbar">
+    <header className="navbar" onBlur={handleHeaderBlur}>
       <div className="navbar__container">
         {/* Logo */}
         <Link to="/" className="navbar__logo" onClick={closeMenu}>

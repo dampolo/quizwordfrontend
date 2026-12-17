@@ -32,6 +32,9 @@ export default function AllInvoices() {
   const [invoices, setInvoices] = useState(null);
   const fetchInvoices = useEffectEvent(() => getInvoices());
 
+  const today = new Date();
+
+
   useEffect(() => {
     let active = true;
 
@@ -86,9 +89,10 @@ export default function AllInvoices() {
                   <tr key={invoice.id}>
                     <th scope="row">
                       <div>
-                      {invoice.invoice_type === "credit_note" && `Gutschrift zu ${invoice.related_invoice}`}
+                        {invoice.invoice_type === "credit_note" &&
+                          `Gutschrift zu ${invoice.related_invoice}`}
                       </div>
-                      
+
                       <a
                         className={styles.invoice_number}
                         href={`${api}invoices/${encodeURIComponent(invoice.id)}/pdf/`}
@@ -146,12 +150,11 @@ export default function AllInvoices() {
                             Get PDF
                           </a>
                         )}
-                        {invoice.invoice_type === "invoice" &&
+                        {invoice.withdrawal_deadline_at > today &&
+                          invoice.invoice_type === "invoice" &&
                           invoice.invoice_status === "paid" &&
                           invoice.invoice_number &&
-                          !refundedInvoiceIds.has(
-                            invoice.invoice_number,
-                          ) && (
+                          !refundedInvoiceIds.has(invoice.invoice_number) && (
                             <Link
                               className={`${styles.withdrawal}`}
                               to="/contract-withdrawal"

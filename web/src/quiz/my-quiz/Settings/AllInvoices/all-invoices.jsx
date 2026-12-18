@@ -150,7 +150,7 @@ export default function AllInvoices() {
                             Get PDF
                           </a>
                         )}
-                        {invoice.withdrawal_deadline_at > today &&
+                        {new Date(invoice.withdrawal_deadline_at) > today &&
                           invoice.invoice_type === "invoice" &&
                           invoice.invoice_status === "paid" &&
                           invoice.invoice_number &&

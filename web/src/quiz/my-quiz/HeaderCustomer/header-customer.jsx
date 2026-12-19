@@ -21,6 +21,9 @@ function HeaderCustomer() {
     <section className={styles["header-customer"]}>
       <a href="/" className={styles["logo"]}>
         <Logo />
+        <div className={styles["packets"]}>
+          <GetPackets profile={profile} />
+        </div>
       </a>
 
       {/* <img
@@ -55,3 +58,12 @@ function HeaderCustomer() {
 }
 
 export default HeaderCustomer;
+
+function GetPackets({ profile }) {
+  if (!profile?.packets?.length) return null;
+  if (profile?.packets.includes("pro")) {
+    return <span className={styles["packet-pro"]}>pro</span>;
+  } else if (profile?.packets.includes("premium")) {
+    return <span className={styles["packet-premium"]}>premium</span>;
+  }
+}

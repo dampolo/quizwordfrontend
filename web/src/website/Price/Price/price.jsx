@@ -14,8 +14,12 @@ function Price() {
   const [service, setService] = useState([]);
   const catalogRequest = useRef(null);
 
-  const amountPremium = service[0]?.amount;
-  const amountPro = service[1]?.amount;
+  const amountPremium = service.find(item => item.abo_choice === "premium")?.amount;
+  const amountPro = service.find(item => item.abo_choice === "pro")?.amount
+
+  const aboChoicePremium = service.find(item => item.abo_choice === "premium")?.abo_choice;
+  const aboChoicePro = service.find(item => item.abo_choice === "pro")?.abo_choice
+
 
   const formatter = new Intl.NumberFormat("de-DE", {
     minimumFractionDigits: 0,
@@ -141,7 +145,7 @@ function Price() {
                   className="pricing-icon"
                   style={{ "--pricing-icon": "url(/assets/flip-card.svg)" }}
                 />
-                {service[0]?.abo_choice}
+                {aboChoicePremium}
               </h2>
               <span className="plan-badge">{t("PRICING.PREMIUM.BADGE")}</span>
             </div>
@@ -220,7 +224,7 @@ function Price() {
                     "--pricing-icon": "url(/assets/multiple-choice.svg)",
                   }}
                 />
-                {service[1]?.abo_choice}
+                {aboChoicePro}
               </h2>
               <span className="plan-badge">{t("PRICING.PRO.BADGE")}</span>
             </div>

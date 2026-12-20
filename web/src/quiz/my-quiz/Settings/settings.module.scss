@@ -1,8 +1,7 @@
 @use "./../../../styles/basic.scss";
 
-.profile-user {
+.settings {
   display: flex;
-  justify-content: center;
   flex-direction: column;
   padding: 2rem;
   background: basic.$qw-bg-quiz;

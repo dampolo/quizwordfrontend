@@ -9,36 +9,22 @@ import styles from "./quiz-results.module.scss";
 import BackButton from "../../../../components/BackButton/BackButton";
 import { useEffect, useRef } from "react";
 
-const floatingDotShader = `
-  // Canvasbreite, Canvashöhe, Zeit in Sekunden und Pixelverhältnis.
-  @group(0) @binding(0) var<uniform> frame: vec4f;
+const triangleShader = `
+  @group(0) @binding(0) var<uniform> canvasSize: vec2f;
 
   @vertex fn vertexMain(@builtin(vertex_index) index: u32)
     -> @builtin(position) vec4f {
     let corners = array<vec2f, 3>(
-      vec2f(-1, -1), vec2f(3, -1), vec2f(-1, 1)
+      vec2f(-0.25, -0.25), vec2f(0.25, -0.25), vec2f(-0.25, 0.25)
     );
-    return vec4f(corners[index], 0, 1);
+    // Das Seitenverhältnis des Canvas soll das Dreieck nicht verzerren.
+    let shortestSide = min(canvasSize.x, canvasSize.y);
+    let scale = vec2f(shortestSide) / canvasSize;
+    return vec4f(corners[index] * scale, 0, 1);
   }
 
-  @fragment fn fragmentMain(@builtin(position) pixel: vec4f)
-    -> @location(0) vec4f {
-    let canvasCenter = frame.xy * 0.5;
-    let verticalOffset = sin(frame.z * 2.0) * frame.y * 0.12;
-    let dotCenter = canvasCenter + vec2f(0.0, verticalOffset);
-
-    if (distance(pixel.xy, dotCenter) <= 10.0 * frame.w) {
-      return vec4f(1.0, 0.0, 0.0, 1.0);
-    }
-
-    let offset = abs(pixel.xy - canvasCenter);
-    let halfSize = vec2f(90.0, 45.0) * frame.w;
-
-    if (offset.x > halfSize.x || offset.y > halfSize.y) {
-      discard;
-    }
-
-    return vec4f(0.58, 0.73, 0.97, 1.0);
+  @fragment fn fragmentMain() -> @location(0) vec4f {
+    return vec4f(1.0, 0.55, 0.15, 1.0);
   }
 `;
 
@@ -90,7 +76,7 @@ function QuizResults() {
       device = gpuDevice;
 
       const format = gpu.getPreferredCanvasFormat();
-      const shader = device.createShaderModule({ code: floatingDotShader });
+      const shader = device.createShaderModule({ code: triangleShader });
       const pipeline = await device.createRenderPipelineAsync({
         layout: "auto",
         vertex: { module: shader, entryPoint: "vertexMain" },
@@ -104,29 +90,18 @@ function QuizResults() {
 
       context.configure({ device, format });
 
-      const frameData = new Float32Array(4);
-      const frameBuffer = device.createBuffer({
-        size: frameData.byteLength,
+      const canvasSize = new Float32Array(2);
+      const sizeBuffer = device.createBuffer({
+        size: canvasSize.byteLength,
         usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
       });
       const bindGroup = device.createBindGroup({
         layout: pipeline.getBindGroupLayout(0),
-        entries: [{ binding: 0, resource: { buffer: frameBuffer } }],
+        entries: [{ binding: 0, resource: { buffer: sizeBuffer } }],
       });
 
-      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
-      const startedAt = performance.now();
-      let animationFrame = 0;
-
-      function requestDraw() {
-        if (!animationFrame) animationFrame = requestAnimationFrame(draw);
-      }
-
-      function draw(now) {
-        animationFrame = 0;
-        frameData[2] = motionPreference.matches ? 0 : (now - startedAt) / 1000;
-        device.queue.writeBuffer(frameBuffer, 0, frameData);
-
+      function draw() {
+        device.queue.writeBuffer(sizeBuffer, 0, canvasSize);
         const encoder = device.createCommandEncoder();
         const pass = encoder.beginRenderPass({
           colorAttachments: [
@@ -144,8 +119,6 @@ function QuizResults() {
         pass.draw(3);
         pass.end();
         device.queue.submit([encoder.finish()]);
-
-        if (!motionPreference.matches) requestDraw();
       }
 
       const resizeObserver = new ResizeObserver(([entry]) => {
@@ -156,21 +129,15 @@ function QuizResults() {
         );
         canvas.width = Math.max(1, Math.round(width * pixelRatio));
         canvas.height = Math.max(1, Math.round(height * pixelRatio));
-        frameData[0] = canvas.width;
-        frameData[1] = canvas.height;
-        frameData[3] = pixelRatio;
-        requestDraw();
+        canvasSize[0] = canvas.width;
+        canvasSize[1] = canvas.height;
+        draw();
       });
 
-      stopDrawing = () => {
-        cancelAnimationFrame(animationFrame);
-        resizeObserver.disconnect();
-        motionPreference.removeEventListener("change", requestDraw);
-      };
+      stopDrawing = () => resizeObserver.disconnect();
 
       device.lost.then(stopDrawing);
       resizeObserver.observe(canvas);
-      motionPreference.addEventListener("change", requestDraw);
     }
 
     paint().catch((error) => {

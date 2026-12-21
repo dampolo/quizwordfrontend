@@ -11,22 +11,33 @@ import { useEffect, useRef } from "react";
 
 const triangleShader = `
   @group(0) @binding(0) var<uniform> canvasSize: vec2f;
+  
+  @vertex fn vertexMain(
+    @builtin(vertex_index) index: u32,
+    @builtin(instance_index) triangleIndex: u32
+      ) -> @builtin(position) vec4f {
+        let corners = array<vec2f, 3>(
+          vec2f(-0.25, -0.25),
+          vec2f( 0.25, -0.25),
+          vec2f(-0.25,  0.25)
+        );
 
-  @vertex fn vertexMain(@builtin(vertex_index) index: u32)
-    -> @builtin(position) vec4f {
-    let corners = array<vec2f, 3>(
-      vec2f(-0.25, -0.25), vec2f(0.25, -0.25), vec2f(-0.25, 0.25)
-    );
-    // Das Seitenverhältnis des Canvas soll das Dreieck nicht verzerren.
-    let shortestSide = min(canvasSize.x, canvasSize.y);
-    let scale = vec2f(shortestSide) / canvasSize;
-    return vec4f(corners[index] * scale, 0, 1);
-  }
+        let shortestSide = min(canvasSize.x, canvasSize.y);
+        let scale = vec2f(shortestSide) / canvasSize;
 
-  @fragment fn fragmentMain() -> @location(0) vec4f {
-    return vec4f(1.0, 0.55, 0.15, 1.0);
-  }
-`;
+        let offsets = array<vec2f, 2>(
+          vec2f( 0.35,  0.20), // erstes Dreieck: rechts oben
+          vec2f(-0.10, 0.20)  // zweites Dreieck: links unten
+        );
+
+        let position = corners[index] * scale * 2.0 + offsets[triangleIndex];
+        return vec4f(position, 0, 1);
+      }
+
+      @fragment fn fragmentMain() -> @location(0) vec4f {
+        return vec4f(1.0, 0.55, 0.15, 1.0);
+    }
+  `;
 
 function QuizResults() {
   const { id } = useParams();
@@ -107,7 +118,7 @@ function QuizResults() {
           colorAttachments: [
             {
               view: context.getCurrentTexture().createView(),
-              clearValue: { r: 0.80, g: 0.95, b: 0.82, a: 1 },
+              clearValue: { r: 0.8, g: 0.95, b: 0.82, a: 1 },
               loadOp: "clear",
               storeOp: "store",
             },
@@ -116,7 +127,7 @@ function QuizResults() {
 
         pass.setPipeline(pipeline);
         pass.setBindGroup(0, bindGroup);
-        pass.draw(3);
+        pass.draw(3, 2);
         pass.end();
         device.queue.submit([encoder.finish()]);
       }

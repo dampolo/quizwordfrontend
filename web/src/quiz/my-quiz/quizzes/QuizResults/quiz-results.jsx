@@ -43,16 +43,13 @@ const triangleShader = `
 
           
         let offset = offsets[triangleIndex];
-        var corner = corners[index] * scale * 2.0;
-        if (triangleIndex == 0u) {
-          corner.x *= cos(frame.z * 1.0);
+        var corner = corners[index] * 2.0;
+        if (triangleIndex == 0u || triangleIndex == 1u) {
+          let angle = select(frame.z, -frame.z, triangleIndex == 0u);
+          let depth = -corner.x * sin(angle);
+          corner = vec2f(corner.x * cos(angle), corner.y) / (1.0 + depth * 0.75);
         }
-        if (triangleIndex == 1u) {
-            let angle = -frame.z;
-            let depth = -corner.x * sin(angle);
-            corner = vec2f(corner.x * cos(angle), corner.y) / (1.0 + depth);
-        }
-        let position = vec4f(corner + offset.xy, offset.z, 1.0);
+        let position = vec4f(corner * scale + offset.xy, offset.z, 1.0);
         return VertexOutput(position, triangleIndex);
       }
 

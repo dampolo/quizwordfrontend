@@ -45,7 +45,7 @@ const triangleShader = `
         let offset = offsets[triangleIndex];
         var corner = corners[index] * scale * 2.0;
         if (triangleIndex == 0u) {
-          corner.x *= cos(frame.z * 2.0);
+          corner.x *= cos(frame.z * 1.0);
         }
         let position = vec4f(corner + offset.xy, offset.z, 1.0);
         return VertexOutput(position, triangleIndex);
@@ -54,7 +54,7 @@ const triangleShader = `
       @fragment fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
       let colors = array<vec4f, 4>(
         vec4f(1, 0, 0, 1.0), // Dreieck: red
-        vec4f(0, 1, 0.95, 1.0), // Dreieck: Green
+        vec4f(0, 1, 0, 1.0), // Dreieck: Green
         vec4f(0, 0, 1, 1.0),  // Dreieck: Blau
         vec4f(1.0, 1.0, 0, 1.0)  // Dreieck: Yellow
 

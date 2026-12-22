@@ -36,8 +36,8 @@ const triangleShader = `
         let offsets = array<vec3f, 4>(
           vec3f(-0.30, 0, 0.4),  // Dreieck: red
           vec3f(0.10, 0, 0.3),  // Dreieck: Green
-          vec3f(0.15, 0, 0.2),  // Dreieck: Blau
-          vec3f(0.20, 0, 0.1)   // Dreieck: Yellow
+          vec3f(0.40, 0, 0.2),  // Dreieck: Blau
+          vec3f(0.50, 0, 0.1)   // Dreieck: Yellow
 
         );
 
@@ -46,6 +46,11 @@ const triangleShader = `
         var corner = corners[index] * scale * 2.0;
         if (triangleIndex == 0u) {
           corner.x *= cos(frame.z * 1.0);
+        }
+        if (triangleIndex == 1u) {
+            let angle = -frame.z;
+            let depth = -corner.x * sin(angle);
+            corner = vec2f(corner.x * cos(angle), corner.y) / (1.0 + depth);
         }
         let position = vec4f(corner + offset.xy, offset.z, 1.0);
         return VertexOutput(position, triangleIndex);
@@ -141,7 +146,9 @@ function QuizResults() {
         entries: [{ binding: 0, resource: { buffer: frameBuffer } }],
       });
 
-      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const motionPreference = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
       const startedAt = performance.now();
       let depthTexture;
       let animationFrame;

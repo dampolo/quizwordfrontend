@@ -25,9 +25,11 @@ const triangleShader = `
         let shortestSide = min(canvasSize.x, canvasSize.y);
         let scale = vec2f(shortestSide) / canvasSize;
 
-        let offsets = array<vec2f, 2>(
+        let offsets = array<vec2f, 3>(
           vec2f( 0.35,  0.20), // erstes Dreieck: rechts oben
-          vec2f(-0.10, 0.20)  // zweites Dreieck: links unten
+          vec2f(-0.10, 0.20),  // zweites Dreieck: links unten
+          vec2f(-0.35, -0.20)  // zweites Dreieck: links unten
+
         );
 
         let position = corners[index] * scale * 2.0 + offsets[triangleIndex];
@@ -127,7 +129,7 @@ function QuizResults() {
 
         pass.setPipeline(pipeline);
         pass.setBindGroup(0, bindGroup);
-        pass.draw(3, 2);
+        pass.draw(3, 3);
         pass.end();
         device.queue.submit([encoder.finish()]);
       }

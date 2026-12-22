@@ -21,19 +21,22 @@ const triangleShader = `
     @builtin(vertex_index) index: u32,
     @builtin(instance_index) triangleIndex: u32
       ) -> VertexOutput {
-        let corners = array<vec2f, 3>(
-          vec2f(-0.25, -0.25),
-          vec2f( 0.25, -0.25),
-          vec2f(-0.25,  0.25)
+        let corners = array<vec2f, 4>(
+          vec2f(-0.25, -0.25), // Dreieck: red
+          vec2f( 0.25, -0.25), // Dreieck: Green
+          vec2f(-0.25,  0.25), // Dreieck: Blau
+          vec2f(-0.40,  0.40)  // Dreieck: Yellow
+
         );
 
         let shortestSide = min(canvasSize.x, canvasSize.y);
         let scale = vec2f(shortestSide) / canvasSize;
 
-        let offsets = array<vec2f, 3>(
-          vec2f( 0.35,  0.20), // erstes Dreieck: rechts oben
-          vec2f(-0.10, 0.20),  // zweites Dreieck: links unten
-          vec2f(-0.35, -0.20)  // zweites Dreieck: links unten
+        let offsets = array<vec2f, 4>(
+          vec2f( -0.40, -0.20), // Dreieck: red
+          vec2f(-0.45, -0.20),  // Dreieck: Green
+          vec2f(-0.55, -0.20),  // Dreieck: Blau
+          vec2f(-0.60, -0.20)   // Dreieck: Yellow
 
         );
 
@@ -42,10 +45,12 @@ const triangleShader = `
       }
 
       @fragment fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
-      let colors = array<vec4f, 3>(
-        vec4f(1.0, 0.55, 0.15, 1.0), // erstes Dreieck: Orange
-        vec4f(0.20, 0.45, 0.95, 1.0), // zweites Dreieck: Blau
-        vec4f(0.65, 0.25, 0.85, 1.0)  // drittes Dreieck: Lila
+      let colors = array<vec4f, 4>(
+        vec4f(1, 0, 0, 1.0), // Dreieck: red
+        vec4f(0, 1, 0.95, 1.0), // Dreieck: Green
+        vec4f(0, 0, 1, 1.0),  // Dreieck: Blau
+        vec4f(1.0, 1.0, 0, 1.0)  // Dreieck: Yellow
+
       );
 
       return colors[input.triangleIndex];
@@ -140,7 +145,7 @@ function QuizResults() {
 
         pass.setPipeline(pipeline);
         pass.setBindGroup(0, bindGroup);
-        pass.draw(3, 3);
+        pass.draw(3, 4);
         pass.end();
         device.queue.submit([encoder.finish()]);
       }

@@ -79,33 +79,20 @@ function QuizResults() {
 
       context.configure({ device, format });
 
-      const frameData = new Float32Array(4);
-      const frameBuffer = device.createBuffer({
-        size: frameData.byteLength,
+      const canvasSize = new Float32Array(2);
+      const sizeBuffer = device.createBuffer({
+        size: canvasSize.byteLength,
         usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
       });
       const bindGroup = device.createBindGroup({
         layout: pipeline.getBindGroupLayout(0),
-        entries: [{ binding: 0, resource: { buffer: frameBuffer } }],
+        entries: [{ binding: 0, resource: { buffer: sizeBuffer } }],
       });
 
-      const motionPreference = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      );
-      const startedAt = performance.now();
       let depthTexture;
-      let animationFrame;
 
-      function requestDraw() {
-        if (depthTexture && animationFrame === undefined) {
-          animationFrame = requestAnimationFrame(draw);
-        }
-      }
-
-      function draw(now) {
-        animationFrame = undefined;
-        frameData[2] = motionPreference.matches ? 0 : (now - startedAt) / 1000;
-        device.queue.writeBuffer(frameBuffer, 0, frameData);
+      function draw() {
+        device.queue.writeBuffer(sizeBuffer, 0, canvasSize);
         const encoder = device.createCommandEncoder();
         const pass = encoder.beginRenderPass({
           depthStencilAttachment: {
@@ -129,8 +116,6 @@ function QuizResults() {
         pass.draw(3, 4);
         pass.end();
         device.queue.submit([encoder.finish()]);
-
-        if (!motionPreference.matches) requestDraw();
       }
 
       const resizeObserver = new ResizeObserver(([entry]) => {
@@ -141,8 +126,8 @@ function QuizResults() {
         );
         canvas.width = Math.max(1, Math.round(width * pixelRatio));
         canvas.height = Math.max(1, Math.round(height * pixelRatio));
-        frameData[0] = canvas.width;
-        frameData[1] = canvas.height;
+        canvasSize[0] = canvas.width;
+        canvasSize[1] = canvas.height;
 
         depthTexture?.destroy();
         depthTexture = device.createTexture({
@@ -150,23 +135,17 @@ function QuizResults() {
           format: "depth24plus",
           usage: GPUTextureUsage.RENDER_ATTACHMENT,
         });
-        requestDraw();
+        draw();
       });
 
       stopDrawing = () => {
-        if (animationFrame !== undefined) {
-          cancelAnimationFrame(animationFrame);
-          animationFrame = undefined;
-        }
         resizeObserver.disconnect();
-        motionPreference.removeEventListener("change", requestDraw);
         depthTexture?.destroy();
         depthTexture = undefined;
       };
 
       device.lost.then(stopDrawing);
       resizeObserver.observe(canvas);
-      motionPreference.addEventListener("change", requestDraw);
     }
 
     paint().catch((error) => {

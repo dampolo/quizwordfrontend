@@ -32,16 +32,19 @@ const triangleShader = `
         let shortestSide = min(canvasSize.x, canvasSize.y);
         let scale = vec2f(shortestSide) / canvasSize;
 
-        let offsets = array<vec2f, 4>(
-          vec2f( -0.40, -0.20), // Dreieck: red
-          vec2f(-0.45, -0.20),  // Dreieck: Green
-          vec2f(-0.55, -0.20),  // Dreieck: Blau
-          vec2f(-0.60, -0.20)   // Dreieck: Yellow
+        let offsets = array<vec3f, 4>(
+          vec3f(0.05, 0, 0.4),  // Dreieck: red
+          vec3f(0.10, 0, 0.3),  // Dreieck: Green
+          vec3f(0.15, 0, 0.2),  // Dreieck: Blau
+          vec3f(0.20, 0, 0.1)   // Dreieck: Yellow
 
         );
 
-        let position = corners[index] * scale * 2.0 + offsets[triangleIndex];
-        return VertexOutput(vec4f(position, 0, 1), triangleIndex);
+          
+        let offset = offsets[triangleIndex];
+        let xy = corners[index] * scale * 2.0 + offset.xy;
+        let position = vec4f(xy, offset.z, 1.0);
+        return VertexOutput(position, triangleIndex);
       }
 
       @fragment fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
@@ -108,6 +111,11 @@ function QuizResults() {
       const shader = device.createShaderModule({ code: triangleShader });
       const pipeline = await device.createRenderPipelineAsync({
         layout: "auto",
+        depthStencil: {
+          format: "depth24plus",
+          depthWriteEnabled: true,
+          depthCompare: "less",
+        },
         vertex: { module: shader, entryPoint: "vertexMain" },
         fragment: {
           module: shader,
@@ -129,10 +137,24 @@ function QuizResults() {
         entries: [{ binding: 0, resource: { buffer: sizeBuffer } }],
       });
 
+      let depthTexture;
+
       function draw() {
+        depthTexture?.destroy();
+        depthTexture = device.createTexture({
+          size: [canvas.width, canvas.height],
+          format: "depth24plus",
+          usage: GPUTextureUsage.RENDER_ATTACHMENT,
+        });
         device.queue.writeBuffer(sizeBuffer, 0, canvasSize);
         const encoder = device.createCommandEncoder();
         const pass = encoder.beginRenderPass({
+          depthStencilAttachment: {
+            view: depthTexture.createView(),
+            depthClearValue: 1.0,
+            depthLoadOp: "clear",
+            depthStoreOp: "discard",
+          },
           colorAttachments: [
             {
               view: context.getCurrentTexture().createView(),

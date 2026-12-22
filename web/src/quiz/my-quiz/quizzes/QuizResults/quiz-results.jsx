@@ -10,7 +10,8 @@ import BackButton from "../../../../components/BackButton/BackButton";
 import { useEffect, useRef } from "react";
 
 const triangleShader = `
-  @group(0) @binding(0) var<uniform> canvasSize: vec2f;
+  // Canvasbreite, Canvashöhe und Zeit in Sekunden.
+  @group(0) @binding(0) var<uniform> frame: vec4f;
 
   struct VertexOutput {
   @builtin(position) position: vec4f,
@@ -29,11 +30,11 @@ const triangleShader = `
 
         );
 
-        let shortestSide = min(canvasSize.x, canvasSize.y);
-        let scale = vec2f(shortestSide) / canvasSize;
+        let shortestSide = min(frame.x, frame.y);
+        let scale = vec2f(shortestSide) / frame.xy;
 
         let offsets = array<vec3f, 4>(
-          vec3f(0.05, 0, 0.4),  // Dreieck: red
+          vec3f(-0.30, 0, 0.4),  // Dreieck: red
           vec3f(0.10, 0, 0.3),  // Dreieck: Green
           vec3f(0.15, 0, 0.2),  // Dreieck: Blau
           vec3f(0.20, 0, 0.1)   // Dreieck: Yellow
@@ -42,8 +43,11 @@ const triangleShader = `
 
           
         let offset = offsets[triangleIndex];
-        let xy = corners[index] * scale * 2.0 + offset.xy;
-        let position = vec4f(xy, offset.z, 1.0);
+        var corner = corners[index] * scale * 2.0;
+        if (triangleIndex == 0u) {
+          corner.x *= cos(frame.z * 2.0);
+        }
+        let position = vec4f(corner + offset.xy, offset.z, 1.0);
         return VertexOutput(position, triangleIndex);
       }
 
@@ -127,26 +131,31 @@ function QuizResults() {
 
       context.configure({ device, format });
 
-      const canvasSize = new Float32Array(2);
-      const sizeBuffer = device.createBuffer({
-        size: canvasSize.byteLength,
+      const frameData = new Float32Array(4);
+      const frameBuffer = device.createBuffer({
+        size: frameData.byteLength,
         usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST,
       });
       const bindGroup = device.createBindGroup({
         layout: pipeline.getBindGroupLayout(0),
-        entries: [{ binding: 0, resource: { buffer: sizeBuffer } }],
+        entries: [{ binding: 0, resource: { buffer: frameBuffer } }],
       });
 
+      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const startedAt = performance.now();
       let depthTexture;
+      let animationFrame;
 
-      function draw() {
-        depthTexture?.destroy();
-        depthTexture = device.createTexture({
-          size: [canvas.width, canvas.height],
-          format: "depth24plus",
-          usage: GPUTextureUsage.RENDER_ATTACHMENT,
-        });
-        device.queue.writeBuffer(sizeBuffer, 0, canvasSize);
+      function requestDraw() {
+        if (depthTexture && animationFrame === undefined) {
+          animationFrame = requestAnimationFrame(draw);
+        }
+      }
+
+      function draw(now) {
+        animationFrame = undefined;
+        frameData[2] = motionPreference.matches ? 0 : (now - startedAt) / 1000;
+        device.queue.writeBuffer(frameBuffer, 0, frameData);
         const encoder = device.createCommandEncoder();
         const pass = encoder.beginRenderPass({
           depthStencilAttachment: {
@@ -170,6 +179,8 @@ function QuizResults() {
         pass.draw(3, 4);
         pass.end();
         device.queue.submit([encoder.finish()]);
+
+        if (!motionPreference.matches) requestDraw();
       }
 
       const resizeObserver = new ResizeObserver(([entry]) => {
@@ -180,15 +191,32 @@ function QuizResults() {
         );
         canvas.width = Math.max(1, Math.round(width * pixelRatio));
         canvas.height = Math.max(1, Math.round(height * pixelRatio));
-        canvasSize[0] = canvas.width;
-        canvasSize[1] = canvas.height;
-        draw();
+        frameData[0] = canvas.width;
+        frameData[1] = canvas.height;
+
+        depthTexture?.destroy();
+        depthTexture = device.createTexture({
+          size: [canvas.width, canvas.height],
+          format: "depth24plus",
+          usage: GPUTextureUsage.RENDER_ATTACHMENT,
+        });
+        requestDraw();
       });
 
-      stopDrawing = () => resizeObserver.disconnect();
+      stopDrawing = () => {
+        if (animationFrame !== undefined) {
+          cancelAnimationFrame(animationFrame);
+          animationFrame = undefined;
+        }
+        resizeObserver.disconnect();
+        motionPreference.removeEventListener("change", requestDraw);
+        depthTexture?.destroy();
+        depthTexture = undefined;
+      };
 
       device.lost.then(stopDrawing);
       resizeObserver.observe(canvas);
+      motionPreference.addEventListener("change", requestDraw);
     }
 
     paint().catch((error) => {

@@ -11,11 +11,16 @@ import { useEffect, useRef } from "react";
 
 const triangleShader = `
   @group(0) @binding(0) var<uniform> canvasSize: vec2f;
+
+  struct VertexOutput {
+  @builtin(position) position: vec4f,
+  @location(0) @interpolate(flat) triangleIndex: u32,
+}
   
   @vertex fn vertexMain(
     @builtin(vertex_index) index: u32,
     @builtin(instance_index) triangleIndex: u32
-      ) -> @builtin(position) vec4f {
+      ) -> VertexOutput {
         let corners = array<vec2f, 3>(
           vec2f(-0.25, -0.25),
           vec2f( 0.25, -0.25),
@@ -33,12 +38,18 @@ const triangleShader = `
         );
 
         let position = corners[index] * scale * 2.0 + offsets[triangleIndex];
-        return vec4f(position, 0, 1);
+        return VertexOutput(vec4f(position, 0, 1), triangleIndex);
       }
 
-      @fragment fn fragmentMain() -> @location(0) vec4f {
-        return vec4f(1.0, 0.55, 0.15, 1.0);
-    }
+      @fragment fn fragmentMain(input: VertexOutput) -> @location(0) vec4f {
+      let colors = array<vec4f, 3>(
+        vec4f(1.0, 0.55, 0.15, 1.0), // erstes Dreieck: Orange
+        vec4f(0.20, 0.45, 0.95, 1.0), // zweites Dreieck: Blau
+        vec4f(0.65, 0.25, 0.85, 1.0)  // drittes Dreieck: Lila
+      );
+
+      return colors[input.triangleIndex];
+}
   `;
 
 function QuizResults() {

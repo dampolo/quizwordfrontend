@@ -22,7 +22,7 @@ import { translateStyles } from "./translate.styles";
 function getCode(language) {
   const code = (language?.language_code || language?.code || "").trim();
   const baseCode = code.toLowerCase().split(/[-_]/)[0];
-  return ["de", "en", "es", "fr"].includes(baseCode) ? baseCode : code;
+  return ["de", "en", "es", "fr", "pl"].includes(baseCode) ? baseCode : code;
 }
 
 

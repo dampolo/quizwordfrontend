@@ -21,9 +21,9 @@ function Translation() {
   );
   const getCode = (language) => {
     const code = (language?.language_code || language?.code || "").trim();
-    // The translation endpoint accepts de/en/es; speech uses regional codes.
+    // The translation endpoint uses base language codes; speech uses regional codes.
     const baseCode = code.toLowerCase().split(/[-_]/)[0];
-    return ["de", "en", "es", "fr"].includes(baseCode) ? baseCode : code;
+    return ["de", "en", "es", "fr", "pl"].includes(baseCode) ? baseCode : code;
   };
 
   const [selectedSource, setSource] = useState(() =>

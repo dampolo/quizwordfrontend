@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { languageNames } from "@quizword/shared/i18n";
 import "./footer.scss";
 
 import { Link } from "react-router-dom";
@@ -10,7 +11,7 @@ function Footer({ language, onLanguageChange }) {
   async function handleShare() {
     const shareData = {
       title: "Quiz Word",
-      text: "Schau dir Quiz Word an!",
+      text: t("MOBILE.SHARE_TEXT"),
       url: "https://quiz-word.com",
     };
 
@@ -19,7 +20,7 @@ function Footer({ language, onLanguageChange }) {
         await navigator.share(shareData);
       } else {
         await navigator.clipboard.writeText(shareData.url);
-        alert("Link wurde kopiert!");
+        alert(t("MOBILE.LINK_COPIED"));
       }
     } catch (error) {
       console.error("Sharing failed:", error);
@@ -59,14 +60,17 @@ function Footer({ language, onLanguageChange }) {
 
         {onLanguageChange && (
           <label>
-            {language === "de" ? "Sprache" : "Language"}
+            {t("MOBILE.LANGUAGE")}
 
             <select
               value={language}
               onChange={(event) => onLanguageChange(event.target.value)}
             >
-              <option value="de">Deutsch</option>
-              <option value="en">English</option>
+              {Object.entries(languageNames).map(([code, name]) => (
+                <option key={code} value={code} lang={code}>
+                  {name}
+                </option>
+              ))}
             </select>
           </label>
         )}
@@ -78,11 +82,11 @@ function Footer({ language, onLanguageChange }) {
             onClick={handleShare}
             className="footer__social"
           >
-            <img width={24} height={24} src="/assets/share.svg" alt="Share" />
+            <img width={24} height={24} src="/assets/share.svg" alt={t("MOBILE.SHARE")} />
           </button>
 
           <a href="mailto:support@quiz-word.com" className="footer__social">
-            <img width={24} height={24} src="/assets/mail.svg" alt="E-Mail" />
+            <img width={24} height={24} src="/assets/mail.svg" alt={t("MOBILE.EMAIL")} />
           </a>
         </div>
       </div>

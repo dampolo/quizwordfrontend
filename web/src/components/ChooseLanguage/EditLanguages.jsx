@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import "./ChooseLanguages.scss";
@@ -8,6 +9,7 @@ import BackButton from "../BackButton/BackButton";
 import { toast } from "react-toastify";
 
 function EditLanguages() {
+  const { t } = useTranslation();
   const { languages, getUserLanguages, postLanguages } = useVocabulary();
 
   const navigate = useNavigate();
@@ -57,7 +59,7 @@ function EditLanguages() {
     try {
       await postLanguages(payload);
 
-      toast.success(`Die Sprachen wurde geändert !`);
+      toast.success(t("CHOOSE_LANGUAGES.SAVED"));
       if (redirect) {
         navigate("/my-quiz/profile/");
       } else {
@@ -66,7 +68,9 @@ function EditLanguages() {
       getUserLanguages();
     } catch (err) {
       const message =
-        err.response?.translations?.[0] || err.response?.detail?.[0] || "Error";
+        err.response?.translations?.[0] ||
+        err.response?.detail?.[0] ||
+        t("CHOOSE_LANGUAGES.SAVE_ERROR");
 
       toast.error(message);
     }
@@ -75,7 +79,11 @@ function EditLanguages() {
   return (
     <section className="main-auth">
       <div className="main-content-customer choose-languages">
-        <BackButton className="arrow-profile" to="/my-quiz/profile/" />
+        <BackButton
+          className="arrow-profile"
+          to="/my-quiz/profile/"
+          label={t("CHOOSE_LANGUAGES.BACK_TO_PROFILE")}
+        />
 
         <LanguageForm
           languages={languages}
@@ -84,7 +92,7 @@ function EditLanguages() {
           onNativeChange={handleNativeLanguageChange}
           onLearningChange={handleCheckboxChange}
           onSubmit={handleSubmit}
-          buttonText="Speichern"
+          buttonText={t("BUTTONS.SAVE")}
         />
       </div>
     </section>

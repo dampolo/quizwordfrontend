@@ -127,6 +127,15 @@
     "QUIZZES": "Quizy",
     "TRANSLATOR": "Tłumacz"
   },
+  "CHOOSE_LANGUAGES": {
+    "TITLE": "Wybierz swoje języki",
+    "NATIVE_LANGUAGE": "Wybierz swój język ojczysty:",
+    "LEARNING_LANGUAGES": "Wybierz języki, których chcesz się uczyć:",
+    "CONFIRM": "Potwierdź",
+    "SAVED": "Twój wybór języków został zapisany.",
+    "SAVE_ERROR": "Nie udało się zapisać wybranych języków.",
+    "BACK_TO_PROFILE": "Wróć do profilu"
+  },
   "VOCABULARY_CATEGORIES": {
     "ADD_CATEGORY": "+ Kategoria",
     "ALL": "Wszystkie",

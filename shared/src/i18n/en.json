@@ -125,6 +125,15 @@
     "QUIZZES": "Quizzes",
     "TRANSLATOR": "Translator"
   },
+  "CHOOSE_LANGUAGES": {
+    "TITLE": "Choose your languages",
+    "NATIVE_LANGUAGE": "Choose your native language:",
+    "LEARNING_LANGUAGES": "Choose the languages you want to learn:",
+    "CONFIRM": "Confirm",
+    "SAVED": "Your language preferences have been saved.",
+    "SAVE_ERROR": "We couldn't save your language preferences.",
+    "BACK_TO_PROFILE": "Back to your profile"
+  },
   "VOCABULARY_CATEGORIES": {
     "ADD_CATEGORY": "+ Category",
     "ALL": "All",

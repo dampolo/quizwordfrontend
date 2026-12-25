@@ -99,9 +99,7 @@ it("submits a valid email once with the correct payload", async () => {
 
   expect(postResendVerification).toHaveBeenCalledTimes(1);
   expect(postResendVerification).toHaveBeenCalledWith({ email: "user@example.com" });
-  expect(setConfirmationMessage).toHaveBeenCalledWith(
-    "Falls für diese E-Mail-Adresse ein unbestätigtes Konto besteht, haben wir einen neuen Bestätigungslink gesendet.",
-  );
+  expect(setConfirmationMessage).toHaveBeenCalledWith("CONFIRMATION.VERIFICATION_LINK_SENT");
   expect(navigate).toHaveBeenCalledWith("/confirmation?redirect=true");
 });
 

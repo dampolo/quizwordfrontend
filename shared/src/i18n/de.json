@@ -337,6 +337,18 @@
     "SUBMIT": "E-Mail senden",
     "CONFIRMATION": "Schau in deinem Postfach nach der E-Mail zum Zurücksetzen deines Passworts."
   },
+  "CONFIRMATION": {
+    "TITLE": "Bestätigung",
+    "EMAIL_VERIFIED": "Deine E-Mail-Adresse wurde erfolgreich bestätigt.",
+    "EMAIL_VERIFICATION_ERROR": "Die E-Mail-Adresse konnte nicht bestätigt werden. Bitte versuche es erneut.",
+    "INVALID_LINK_TITLE": "Ungültiger Link",
+    "INVALID_LINK_DESCRIPTION": "Dieser Link ist ungültig oder abgelaufen.",
+    "VERIFICATION_LINK_SENT": "Falls für diese E-Mail-Adresse ein unbestätigtes Konto besteht, haben wir einen neuen Bestätigungslink gesendet.",
+    "PASSWORD_CHANGED": "Dein Passwort wurde erfolgreich geändert.",
+    "EMAIL_CHANGED": "Deine E-Mail-Adresse wurde erfolgreich geändert.",
+    "ACCOUNT_DELETED": "Dein Konto wurde erfolgreich gelöscht.",
+    "CONTACT_SENT": "Danke für deine Nachricht!"
+  },
   "VERIFY_EMAIL_REQUIRED": {
     "TITLE": "E-Mail bestätigen",
     "DESCRIPTION": "Bitte bestätige deine E-Mail-Adresse. Den Bestätigungslink findest du in deinem Postfach.",

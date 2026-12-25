@@ -97,7 +97,7 @@ function Contact() {
       await postSupport(payload);
       setLoading(false);
 
-      setConfirmationMessage("Danke für deine Nachricht!");
+      setConfirmationMessage("CONFIRMATION.CONTACT_SENT");
       navigate("/confirmation?redirect=false");
     } catch (error) {
       const message = error.response?.data;

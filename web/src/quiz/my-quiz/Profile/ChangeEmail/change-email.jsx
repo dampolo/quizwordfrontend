@@ -38,7 +38,7 @@ function ChangeEmail() {
 
     try {
       await postChangeEmail(payload);
-      setConfirmationMessage("Dein E-Mail wurde erfolgreich geändert.");
+      setConfirmationMessage("CONFIRMATION.EMAIL_CHANGED");
       navigate("/confirmation");
       await logout()
     } catch (err) {

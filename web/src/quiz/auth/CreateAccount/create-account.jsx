@@ -48,7 +48,7 @@ function CreateAccount() {
   async function submitAccount(values) {
     try {
       await createAccount(values);
-      setConfirmationMessage(t("CREATE_ACCOUNT.CONFIRMATION"));
+      setConfirmationMessage("CREATE_ACCOUNT.CONFIRMATION");
       navigate("/confirmation");
     } catch (err) {
       const message =

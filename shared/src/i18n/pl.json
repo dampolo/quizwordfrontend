@@ -347,6 +347,18 @@
     "SUBMIT": "Wyślij e-mail",
     "CONFIRMATION": "Sprawdź skrzynkę pocztową. Znajdziesz tam wiadomość z linkiem do zresetowania hasła."
   },
+  "CONFIRMATION": {
+    "TITLE": "Potwierdzenie",
+    "EMAIL_VERIFIED": "Twój adres e-mail został potwierdzony.",
+    "EMAIL_VERIFICATION_ERROR": "Nie udało się potwierdzić adresu e-mail. Spróbuj ponownie.",
+    "INVALID_LINK_TITLE": "Nieprawidłowy link",
+    "INVALID_LINK_DESCRIPTION": "Ten link jest nieprawidłowy lub wygasł.",
+    "VERIFICATION_LINK_SENT": "Jeśli do tego adresu e-mail jest przypisane niepotwierdzone konto, wysłaliśmy nowy link potwierdzający.",
+    "PASSWORD_CHANGED": "Twoje hasło zostało zmienione.",
+    "EMAIL_CHANGED": "Twój adres e-mail został zmieniony.",
+    "ACCOUNT_DELETED": "Twoje konto zostało usunięte.",
+    "CONTACT_SENT": "Dziękujemy za wiadomość!"
+  },
   "VERIFY_EMAIL_REQUIRED": {
     "TITLE": "Potwierdź adres e-mail",
     "DESCRIPTION": "Potwierdź swój adres e-mail. Link potwierdzający znajdziesz w skrzynce pocztowej.",

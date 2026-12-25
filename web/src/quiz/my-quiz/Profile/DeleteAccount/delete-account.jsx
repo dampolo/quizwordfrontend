@@ -39,7 +39,7 @@ function DeleteAccount() {
 
     try {
       await deleteAccount(payload);
-      setConfirmationMessage("Dein Konto wurde erfolgreich gelöscht.");
+      setConfirmationMessage("CONFIRMATION.ACCOUNT_DELETED");
       logout();
       navigate("/confirmation?redirect=true");
     } catch (err) {

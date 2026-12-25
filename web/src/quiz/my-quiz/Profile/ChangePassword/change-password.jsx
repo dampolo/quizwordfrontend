@@ -67,7 +67,7 @@ function ChangePassword() {
     try {
       const data = await postChangePassword(payload);
 
-      setConfirmationMessage("Dein Password wurde erfolgreich geändert.");
+      setConfirmationMessage("CONFIRMATION.PASSWORD_CHANGED");
       toast.success(data.detail);
       logout();
       navigate("/confirmation?redirect=true");

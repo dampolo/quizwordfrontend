@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import InvalidLink from "../../quiz/auth/InvalidLink/invalid-link";
 import BackButton from "../BackButton/BackButton";
@@ -7,55 +8,70 @@ import styles from "./confirmation.module.scss";
 import { useAuth } from "../../context/auth/useAuth";
 
 function Confirmation() {
-  const [invalidLink, setInvalidLink] = useState(false);
-  const { confirmationMessage, verifyEmail, setConfirmationMessage, checkAuth } =
-    useAuth();
+  const { t } = useTranslation();
+  const [verificationResult, setVerificationResult] = useState(null);
+  const { confirmationMessage, verifyEmail, checkAuth } = useAuth();
   const { uidb64, token } = useParams();
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get("redirect") === "true";
 
+  const verify = useEffectEvent(async (uidb64, token) => {
+    await verifyEmail(uidb64, token);
+    await checkAuth();
+  });
+
+  const showVerificationError = useEffectEvent((key) => {
+    toast.error(t(key));
+  });
+
   useEffect(() => {
+    if (!uidb64 || !token) return;
+
     let active = true;
-    setInvalidLink(false);
-    if (uidb64 && token) {
-      async function verify() {
-        try {
-          await verifyEmail(uidb64, token);
-          await checkAuth();
-          if (!active) return;
-          setConfirmationMessage("Dein E-Mail wurde erfolgreich bestätigt.");
-        } catch (error) {
-          if (!active) return;
-          if (error.status === 400) {
-            setInvalidLink(true);
-            toast.error("Dieser Link ist ungültig oder abgelaufen.");
-          } else {
-            toast.error(
-              "Die E-Mail konnte nicht bestätigt werden. Bitte versuche es erneut.",
-            );
-          }
+    verify(uidb64, token).then(
+      () => {
+        if (active) {
+          setVerificationResult({ uidb64, token, status: "verified" });
         }
-      }
-      verify();
-    }
+      },
+      (error) => {
+        if (!active) return;
+        if (error.status === 400) {
+          setVerificationResult({ uidb64, token, status: "invalid" });
+          showVerificationError("CONFIRMATION.INVALID_LINK_DESCRIPTION");
+        } else {
+          showVerificationError("CONFIRMATION.EMAIL_VERIFICATION_ERROR");
+        }
+      },
+    );
     return () => {
       active = false;
     };
   }, [uidb64, token]);
 
-  if (invalidLink) return <InvalidLink />;
+  const status =
+    verificationResult && verificationResult.uidb64 === uidb64 && verificationResult.token === token
+      ? verificationResult.status
+      : undefined;
+
+  if (status === "invalid") return <InvalidLink />;
+
+  let message = confirmationMessage;
+  if (uidb64 && token) {
+    message = status === "verified" ? "CONFIRMATION.EMAIL_VERIFIED" : "";
+  }
 
   return (
     <main className={styles["confirmation"]}>
       <section className={styles["content"]}>
-        {!redirect ? <></> : <BackButton to={"/login"} />}
+        {redirect && <BackButton to="/login" label={t("CREATE_ACCOUNT.BACK_TO_LOGIN")} />}
 
         <div className={styles["title"]}>
-          <h1 className={styles["heading"]}>Bestätigung</h1>
+          <h1 className={styles["heading"]}>{t("CONFIRMATION.TITLE")}</h1>
         </div>
 
         <div className={styles["description"]}>
-          <p>{confirmationMessage}</p>
+          {message && <p>{t(message, { defaultValue: message })}</p>}
 
           {redirect ? (
             <>
@@ -65,7 +81,7 @@ function Confirmation() {
             </>
           ) : (
             <Link className={styles["link"]} to="/login">
-              Anmelden
+              {t("LOGIN.SUBMIT")}
             </Link>
           )}
         </div>

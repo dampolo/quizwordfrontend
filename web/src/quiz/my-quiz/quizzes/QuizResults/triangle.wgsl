@@ -10,12 +10,10 @@
     @builtin(vertex_index) index: u32,
     @builtin(instance_index) triangleIndex: u32
       ) -> VertexOutput {
-        let corners = array<vec2f, 4>(
-          vec2f(-0.25, -0.25), // Triangle: red
-          vec2f( 0.25, -0.25), // Triangle: Green
-          vec2f(-0.25,  0.25), // Triangle: Blau
-          vec2f(-0.40,  0.40)  // Triangle: Yellow
-
+        let corners = array<vec2f, 3>(
+          vec2f(-0.25, -0.25),
+          vec2f( 0.25, -0.25),
+          vec2f(-0.25,  0.25)
         );
 
         let shortestSide = min(canvasSize.x, canvasSize.y);

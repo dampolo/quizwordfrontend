@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 
 import styles from "./edit-profile.module.scss";
@@ -12,6 +13,7 @@ function InfoRow({
   value,
   name,
   type = "text",
+  options,
   onChange,
   isReadOnly = false,
   error,
@@ -54,9 +56,9 @@ function InfoRow({
             onChange={onChange}
             className={styles["input-select"]}
           >
-            <option value="Herr">Herr</option>
-            <option value="Frau">Frau</option>
-            <option value="Divers">Divers</option>
+            {options.map(({ value, label }) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
           </select>
         ) : (
           <input
@@ -75,6 +77,7 @@ function InfoRow({
 }
 
 function EditProfile() {
+  const { t, i18n } = useTranslation();
   const { profile, updateProfile } = useAuth();
   const [errors, setErrors] = useState({});
   const navigate = useNavigate();
@@ -130,13 +133,13 @@ function EditProfile() {
     try {
       setErrors({});
       await updateProfile(form);
-      toast.success("Dein Profil wurde aktualisiert!");
+      toast.success(t("EDIT_PROFILE.SAVED"));
       navigate(
         `/my-quiz/profile`,
       );
     } catch (error) {
+      toast.error(t("EDIT_PROFILE.SAVE_ERROR"));
       if (error.response?.data) {
-        toast.error("Verusche noch einmal!");
         setErrors(error.response.data);
       } else {
         console.error(error);
@@ -147,89 +150,94 @@ function EditProfile() {
   if (!profile) {
     return (
       <div className="show-container ">
-        <PreLoader />
+        <PreLoader label={t("LOGIN.LOADING")} />
       </div>
     );
   }
 
   return (
     <div className={styles["edit-profile"]}>
-      <h1 className={styles["title"]}>Edit Profil</h1>
+      <h1 className={styles["title"]}>{t("EDIT_PROFILE.TITLE")}</h1>
 
       <form className={styles["edit-profile__card"]} onSubmit={handleSubmit}>
-        <BackButton to="/my-quiz/profile/" />
+        <BackButton to="/my-quiz/profile/" label={t("MOBILE.GO_BACK")} />
         <InfoRow
-          label="Customer Number:"
+          label={t("PROFILE.CUSTOMER_NUMBER")}
           value={profile.customer_number}
           isReadOnly
         />
 
-        <InfoRow 
-          label="User name:" 
-          value={profile.username} 
-          isReadOnly 
+        <InfoRow
+          label={t("PROFILE.USERNAME")}
+          value={profile.username}
+          isReadOnly
         />
 
         <InfoRow
-          label="Title:"
+          label={t("PROFILE.SALUTATION")}
           name="title"
           type="select"
+          options={[
+            { value: "Herr", label: t("EDIT_PROFILE.SALUTATIONS.MR") },
+            { value: "Frau", label: t("EDIT_PROFILE.SALUTATIONS.MS") },
+            { value: "Divers", label: t("EDIT_PROFILE.SALUTATIONS.OTHER") },
+          ]}
           value={form.title}
           onChange={handleChange}
         />
 
         <InfoRow
-          label="First Name:"
+          label={t("PROFILE.FIRST_NAME")}
           name="first_name"
           value={form.first_name}
           onChange={handleChange}
         />
 
         <InfoRow
-          label="Last Name:"
+          label={t("PROFILE.LAST_NAME")}
           name="last_name"
           value={form.last_name}
           onChange={handleChange}
         />
 
         <InfoRow
-          label="Phone:"
+          label={t("PROFILE.PHONE")}
           name="phone"
           value={form.phone}
           onChange={handleChange}
         />
 
         <InfoRow
-          label="Street:"
+          label={t("PROFILE.STREET")}
           name="street"
           value={form.street}
           onChange={handleChange}
         />
 
         <InfoRow
-          label="Street Number:"
+          label={t("PROFILE.STREET_NUMBER")}
           name="street_number"
           value={form.street_number}
           onChange={handleChange}
         />
 
         <InfoRow
-          label="City:"
+          label={t("PROFILE.CITY")}
           name="city"
           value={form.city}
           onChange={handleChange}
         />
 
         <InfoRow
-          label="Postal Code:"
+          label={t("PROFILE.POSTAL_CODE")}
           name="postcode"
           value={form.postcode}
           onChange={handleChange}
-          error={errors.postcode?.[0]}
+          error={errors.postcode?.[0] && t("EDIT_PROFILE.INVALID_POSTCODE")}
         />
 
         <InfoRow
-          label="Subscription"
+          label={t("PROFILE.SUBSCRIPTION")}
           name="has_subscription"
           type="checkbox"
           value={form.has_subscription}
@@ -237,10 +245,13 @@ function EditProfile() {
         />
 
         <div className={styles["edit-profile__row"]}>
-          <label className={styles["edit-profile__label"]}>Description:</label>
+          <label htmlFor="description" className={styles["edit-profile__label"]}>
+            {t("PROFILE.DESCRIPTION")}
+          </label>
 
           <textarea
             className={styles["edit-profile__textarea"]}
+            id="description"
             name="description"
             value={form.description}
             onChange={handleChange}
@@ -249,7 +260,7 @@ function EditProfile() {
         </div>
 
         <InfoRow
-          label="Active"
+          label={t("PROFILE.ACTIVE")}
           name="is_active"
           type="checkbox"
           value={form.is_active}
@@ -257,20 +268,20 @@ function EditProfile() {
         />
 
         <InfoRow
-          label="Created:"
+          label={t("PROFILE.CREATED")}
           value={
             profile.created_at
-              ? new Date(profile.created_at).toLocaleDateString()
+              ? new Date(profile.created_at).toLocaleDateString(i18n.resolvedLanguage)
               : "-"
           }
           isReadOnly
         />      
         <div className="action-buttons">
           <Link to="/my-quiz/profile" className="main-quiz-button-cancel">
-            Zurück
+            {t("MOBILE.GO_BACK")}
           </Link>
           <button type="submit" className="main-quiz-button">
-            Speichern
+            {t("BUTTONS.SAVE")}
           </button>
         </div>
       </form>

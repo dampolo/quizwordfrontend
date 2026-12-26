@@ -164,6 +164,17 @@
     "DELETE_ACCOUNT": "Delete account",
     "DELETE_ACCOUNT_DESCRIPTION": "Deleting your account will remove all your words, quizzes and categories. This action cannot be undone."
   },
+  "EDIT_PROFILE": {
+    "TITLE": "Edit profile",
+    "SALUTATIONS": {
+      "MR": "Mr",
+      "MS": "Ms",
+      "OTHER": "Other"
+    },
+    "SAVED": "Your profile has been updated.",
+    "SAVE_ERROR": "We couldn't save your profile. Please try again.",
+    "INVALID_POSTCODE": "Enter at least one letter or digit and use no more than 20 characters. Spaces and hyphens are allowed."
+  },
   "VOCABULARY_CATEGORIES": {
     "ADD_CATEGORY": "+ Category",
     "ALL": "All",

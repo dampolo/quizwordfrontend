@@ -164,6 +164,17 @@
     "DELETE_ACCOUNT": "Konto löschen",
     "DELETE_ACCOUNT_DESCRIPTION": "Wenn du dein Konto löschst, werden alle deine Wörter, Quizze und Kategorien entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
   },
+  "EDIT_PROFILE": {
+    "TITLE": "Profil bearbeiten",
+    "SALUTATIONS": {
+      "MR": "Herr",
+      "MS": "Frau",
+      "OTHER": "Divers"
+    },
+    "SAVED": "Dein Profil wurde aktualisiert.",
+    "SAVE_ERROR": "Dein Profil konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "INVALID_POSTCODE": "Verwende mindestens einen Buchstaben oder eine Ziffer und höchstens 20 Zeichen. Leerzeichen und Bindestriche sind erlaubt."
+  },
   "VOCABULARY_CATEGORIES": {
     "ADD_CATEGORY": "+ Kategorie",
     "ALL": "Alle",

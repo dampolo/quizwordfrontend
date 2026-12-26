@@ -177,6 +177,11 @@
     "SAVE_ERROR": "Nie udało się zapisać profilu. Spróbuj ponownie.",
     "INVALID_POSTCODE": "Wpisz co najmniej jedną literę lub cyfrę i użyj maksymalnie 20 znaków. Możesz używać spacji i łączników."
   },
+  "CHANGE_EMAIL": {
+    "DESCRIPTION": "Wpisz nowy adres e-mail, którego chcesz używać do logowania.",
+    "NEW_EMAIL": "Twój nowy adres e-mail",
+    "ERROR": "Nie udało się zmienić adresu e-mail."
+  },
   "DELETE_ACCOUNT": {
     "PASSWORD_PROMPT": "Wpisz hasło, aby usunąć konto.",
     "IRREVERSIBLE": "Tej operacji nie można cofnąć.",

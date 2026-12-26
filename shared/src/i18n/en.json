@@ -175,6 +175,11 @@
     "SAVE_ERROR": "We couldn't save your profile. Please try again.",
     "INVALID_POSTCODE": "Enter at least one letter or digit and use no more than 20 characters. Spaces and hyphens are allowed."
   },
+  "CHANGE_EMAIL": {
+    "DESCRIPTION": "Enter the new email address you want to use to sign in.",
+    "NEW_EMAIL": "Your new email address",
+    "ERROR": "We couldn't change your email address."
+  },
   "DELETE_ACCOUNT": {
     "PASSWORD_PROMPT": "Enter your password to delete your account.",
     "IRREVERSIBLE": "This action cannot be undone.",

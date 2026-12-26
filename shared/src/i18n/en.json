@@ -175,6 +175,12 @@
     "SAVE_ERROR": "We couldn't save your profile. Please try again.",
     "INVALID_POSTCODE": "Enter at least one letter or digit and use no more than 20 characters. Spaces and hyphens are allowed."
   },
+  "DELETE_ACCOUNT": {
+    "PASSWORD_PROMPT": "Enter your password to delete your account.",
+    "IRREVERSIBLE": "This action cannot be undone.",
+    "ERROR": "We couldn't delete your account. Please try again.",
+    "SUPERUSER_ERROR": "A superuser account cannot be deleted."
+  },
   "VOCABULARY_CATEGORIES": {
     "ADD_CATEGORY": "+ Category",
     "ALL": "All",

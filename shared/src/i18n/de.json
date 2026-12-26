@@ -175,6 +175,12 @@
     "SAVE_ERROR": "Dein Profil konnte nicht gespeichert werden. Bitte versuche es erneut.",
     "INVALID_POSTCODE": "Verwende mindestens einen Buchstaben oder eine Ziffer und höchstens 20 Zeichen. Leerzeichen und Bindestriche sind erlaubt."
   },
+  "DELETE_ACCOUNT": {
+    "PASSWORD_PROMPT": "Gib dein Passwort ein, um dein Konto zu löschen.",
+    "IRREVERSIBLE": "Diese Aktion kann nicht rückgängig gemacht werden.",
+    "ERROR": "Dein Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
+    "SUPERUSER_ERROR": "Ein Superuser-Konto kann nicht gelöscht werden."
+  },
   "VOCABULARY_CATEGORIES": {
     "ADD_CATEGORY": "+ Kategorie",
     "ALL": "Alle",

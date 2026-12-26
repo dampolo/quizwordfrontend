@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import styles from "./delete-account.module.scss";
@@ -8,11 +9,12 @@ import BackButton from "../../../../components/BackButton/BackButton";
 import PreLoader from "../../../../components/PreLoader/PreLoader";
 
 function DeleteAccount() {
+  const { t } = useTranslation();
   const initialValues = { password: "" };
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [formValues, setFormValues] = useState(initialValues);
   const [formErrors, setFormErrors] = useState({});
-  const { setConfirmationMessage, deleteAccount, logout } = useAuth();
+  const { profile, setConfirmationMessage, deleteAccount, logout } = useAuth();
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
@@ -43,14 +45,15 @@ function DeleteAccount() {
       logout();
       navigate("/confirmation?redirect=true");
     } catch (err) {
-      const message =
-        err.password?.[0] ||
-        err.detail?.[0]
+      let errorKey = "DELETE_ACCOUNT.ERROR";
+      if (err?.password) {
+        errorKey = "LOGIN.INVALID_PASSWORD";
+        setFormErrors({ password: errorKey });
+      } else if (profile?.is_superuser && err?.detail) {
+        errorKey = "DELETE_ACCOUNT.SUPERUSER_ERROR";
+      }
 
-      toast.error(message);
-      setFormErrors({
-        message: message,
-      });
+      toast.error(t(errorKey));
     }
     setLoading(false);
   }
@@ -62,7 +65,7 @@ function DeleteAccount() {
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%+\-/*?&])[A-Za-z\d@$!%+\-/*?&]{10,}$/;
 
     if (!values.password || !regexPassword.test(values.password)) {
-      errors.password = "Dein Passwort ist nicht korrekt.";
+      errors.password = "LOGIN.INVALID_PASSWORD";
     }
 
     return errors;
@@ -70,28 +73,33 @@ function DeleteAccount() {
 
   return (
     <section className={styles["delete-account"]}>
-      <BackButton className="arrow-profile" to="/my-quiz/profile/" />
+      <BackButton
+        className="arrow-profile"
+        to="/my-quiz/profile/"
+        label={t("CHOOSE_LANGUAGES.BACK_TO_PROFILE")}
+      />
 
       <div className={styles["form-title"]}>
-        <h1 className={styles["form-title-name"]}>Lösche dein Konto</h1>
+        <h1 className={styles["form-title-name"]}>{t("PROFILE.DELETE_ACCOUNT")}</h1>
       </div>
 
       <p className={styles["description"]}>
-        Um dein Konto zu löschen, gib bitte dein Password ein.
+        {t("DELETE_ACCOUNT.PASSWORD_PROMPT")}
       </p>
       <p className={styles["description"]}>
-        Diese Aktion kann nicht rückgängig gemacht werden.
+        {t("DELETE_ACCOUNT.IRREVERSIBLE")}
       </p>
 
       <form onSubmit={handleDeleteAccount}>
         <div className={styles["input-container"]}>
-          <label htmlFor="password">Passwort</label>
+          <label htmlFor="password">{t("LOGIN.PASSWORD")}</label>
           <input
             autoComplete="current-password"
             className={styles["input-field"]}
             type={isPasswordVisible ? "text" : "password"}
+            id="password"
             name="password"
-            placeholder="Passwort"
+            placeholder={t("LOGIN.PASSWORD")}
             value={formValues.password}
             onChange={handleChange}
           />
@@ -99,6 +107,7 @@ function DeleteAccount() {
           <button
             type="button"
             className={styles["eye-button"]}
+            aria-label={t(isPasswordVisible ? "LOGIN.HIDE_PASSWORD" : "LOGIN.SHOW_PASSWORD")}
             onClick={() => setIsPasswordVisible((prev) => !prev)}
           >
             <img
@@ -108,7 +117,7 @@ function DeleteAccount() {
               src={
                 isPasswordVisible ? "/assets/eye.svg" : "/assets/eye-off.svg"
               }
-              alt={isPasswordVisible ? "verstecken" : "zeigen"}
+              alt=""
             />
           </button>
 
@@ -123,11 +132,11 @@ function DeleteAccount() {
           </div>
 
           <div className={`warn-txt ${styles["warn-txt-hight"]}`}>
-            {formErrors.password}
+            {formErrors.password && t(formErrors.password)}
           </div>
         </div>
 
-        {loading ? <PreLoader /> : <></>}
+        {loading && <PreLoader label={t("LOGIN.LOADING")} />}
 
         <div className={styles["btn-container"]}>
           <button
@@ -135,7 +144,7 @@ function DeleteAccount() {
             className={`main-quiz-button ${styles["delete-btn"]}`}
             disabled={loading}
           >
-            Löschen
+            {t("PROFILE.DELETE_ACCOUNT")}
           </button>
         </div>
       </form>

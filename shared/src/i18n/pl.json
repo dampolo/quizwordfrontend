@@ -182,6 +182,12 @@
     "NEW_EMAIL": "Twój nowy adres e-mail",
     "ERROR": "Nie udało się zmienić adresu e-mail."
   },
+  "CHANGE_PASSWORD": {
+    "CURRENT_PASSWORD": "Obecne hasło",
+    "NEW_PASSWORD": "Nowe hasło",
+    "REPEAT_NEW_PASSWORD": "Powtórz nowe hasło",
+    "ERROR": "Nie udało się zmienić hasła."
+  },
   "DELETE_ACCOUNT": {
     "PASSWORD_PROMPT": "Wpisz hasło, aby usunąć konto.",
     "IRREVERSIBLE": "Tej operacji nie można cofnąć.",

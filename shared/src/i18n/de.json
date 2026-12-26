@@ -180,6 +180,12 @@
     "NEW_EMAIL": "Deine neue E-Mail-Adresse",
     "ERROR": "Deine E-Mail-Adresse konnte nicht geändert werden."
   },
+  "CHANGE_PASSWORD": {
+    "CURRENT_PASSWORD": "Aktuelles Passwort",
+    "NEW_PASSWORD": "Neues Passwort",
+    "REPEAT_NEW_PASSWORD": "Neues Passwort wiederholen",
+    "ERROR": "Dein Passwort konnte nicht geändert werden."
+  },
   "DELETE_ACCOUNT": {
     "PASSWORD_PROMPT": "Gib dein Passwort ein, um dein Konto zu löschen.",
     "IRREVERSIBLE": "Diese Aktion kann nicht rückgängig gemacht werden.",

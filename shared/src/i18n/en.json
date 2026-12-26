@@ -180,6 +180,12 @@
     "NEW_EMAIL": "Your new email address",
     "ERROR": "We couldn't change your email address."
   },
+  "CHANGE_PASSWORD": {
+    "CURRENT_PASSWORD": "Current password",
+    "NEW_PASSWORD": "New password",
+    "REPEAT_NEW_PASSWORD": "Repeat new password",
+    "ERROR": "We couldn't change your password."
+  },
   "DELETE_ACCOUNT": {
     "PASSWORD_PROMPT": "Enter your password to delete your account.",
     "IRREVERSIBLE": "This action cannot be undone.",

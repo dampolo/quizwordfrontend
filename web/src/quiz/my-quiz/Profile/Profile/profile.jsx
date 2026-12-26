@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../../context/auth/useAuth";
 import useVocabulary from "../../../../context/vocabulary/useVocabulary";
 import styles from "./profile.module.scss";
@@ -6,6 +7,17 @@ import EditButton from "../../../../components/EditButton/EditButton";
 import BackButton from "../../../../components/BackButton/BackButton";
 import PreLoader from "../../../../components/PreLoader/PreLoader";
 import { useEffect } from "react";
+
+function getLanguageName(language, languageNames) {
+  const code = language?.language_code?.trim().replaceAll("_", "-");
+  if (!code) return language?.language_name;
+
+  try {
+    return languageNames.of(code) ?? language.language_name;
+  } catch {
+    return language.language_name;
+  }
+}
 
 function InfoRow({ label, value, type }) {
   function renderValue() {
@@ -29,8 +41,10 @@ function InfoRow({ label, value, type }) {
 }
 
 function Profile() {
+  const { t, i18n } = useTranslation();
   const { user, profile, getProfile } = useAuth();
   const { userLanguages, nativeLanguage } = useVocabulary();
+  const locale = i18n.resolvedLanguage;
 
   useEffect(() => {
     getProfile();
@@ -39,36 +53,42 @@ function Profile() {
   if (!profile) {
     return (
       <div className="show-container ">
-        <PreLoader />
+        <PreLoader label={t("LOGIN.LOADING")} />
       </div>
     );
   }
+
+  const languageNames = new Intl.DisplayNames(locale, {
+    type: "language",
+    fallback: "none",
+  });
 
   return (
     <div className={styles["profile-user"]}>
       {user && user.is_email_verified === false && (
         <>
-          <p>
-            Bitte bestätige deine E-Mail-Adresse. Den Bestätigungslink findest
-            du in deinem Postfach.
-          </p>
+          <p>{t("VERIFY_EMAIL_REQUIRED.DESCRIPTION")}</p>
           <Link className={styles["link"]} to="/resend-new-link">
-            Neuen Bestätigungslink anfordern
+            {t("VERIFY_EMAIL_REQUIRED.RESEND_LINK")}
           </Link>
         </>
       )}
-      <BackButton to="/my-quiz/all-words/" />
-      <h1 className={styles["title"]}>Profile</h1>
+      <BackButton to="/my-quiz/all-words/" label={t("MOBILE.GO_BACK")} />
+      <h1 className={styles["title"]}>{t("PROFILE.TITLE")}</h1>
 
       {/* IMAGE */}
-      <h2 className={styles["features-title"]}>Foto:</h2>
+      <h2 className={styles["features-title"]}>{t("PROFILE.PHOTO")}</h2>
       <div className={styles["profile-user__card"]}>
         <img
           className={styles["profile-user__avatar"]}
           width={100}
           height={100}
           src={profile?.image || "/assets/profile.svg"}
-          alt={`Profilbild von ${profile?.username || "Benutzer"}`}
+          alt={
+            profile.username
+              ? t("PROFILE.PHOTO_ALT", { username: profile.username })
+              : t("PROFILE.PHOTO")
+          }
         />
         <EditButton
           to="/my-quiz/change-profile-image"
@@ -77,37 +97,37 @@ function Profile() {
       </div>
       {/* IMAGE Ende */}
 
-      <h2 className={styles["features-title"]}>Deine Daten:</h2>
+      <h2 className={styles["features-title"]}>{t("PROFILE.PERSONAL_DETAILS")}</h2>
       <div className={styles["profile-user__card"]}>
-        <InfoRow label="Customer Number:" value={profile.customer_number} />
+        <InfoRow label={t("PROFILE.CUSTOMER_NUMBER")} value={profile.customer_number} />
 
-        <InfoRow label="Title:" value={profile.title} />
+        <InfoRow label={t("PROFILE.SALUTATION")} value={profile.title} />
 
-        <InfoRow label="First Name:" value={profile.first_name} />
+        <InfoRow label={t("PROFILE.FIRST_NAME")} value={profile.first_name} />
 
-        <InfoRow label="Last Name:" value={profile.last_name} />
+        <InfoRow label={t("PROFILE.LAST_NAME")} value={profile.last_name} />
 
-        <InfoRow label="Phone:" value={profile.phone} />
+        <InfoRow label={t("PROFILE.PHONE")} value={profile.phone} />
 
-        <InfoRow label="Street:" value={profile.street} />
+        <InfoRow label={t("PROFILE.STREET")} value={profile.street} />
 
-        <InfoRow label="Street number:" value={profile.street_number} />
+        <InfoRow label={t("PROFILE.STREET_NUMBER")} value={profile.street_number} />
 
-        <InfoRow label="City:" value={profile.city} />
+        <InfoRow label={t("PROFILE.CITY")} value={profile.city} />
 
-        <InfoRow label="Postal Code:" value={profile.postcode} />
+        <InfoRow label={t("PROFILE.POSTAL_CODE")} value={profile.postcode} />
 
-        <InfoRow label="Subscription:" value={profile.has_subscription} />
+        <InfoRow label={t("PROFILE.SUBSCRIPTION")} value={profile.has_subscription} />
 
-        <InfoRow label="Description:" value={profile.description} />
+        <InfoRow label={t("PROFILE.DESCRIPTION")} value={profile.description} />
 
-        <InfoRow label="Active:" value={profile.is_active} />
+        <InfoRow label={t("PROFILE.ACTIVE")} value={profile.is_active} />
 
         <InfoRow
-          label="Created:"
+          label={t("PROFILE.CREATED")}
           value={
             profile.created_at
-              ? new Date(profile.created_at).toLocaleDateString()
+              ? new Date(profile.created_at).toLocaleDateString(locale)
               : "-"
           }
         />
@@ -117,52 +137,56 @@ function Profile() {
         />
       </div>
 
-      <h2 className={styles["features-title"]}>Username ändern:</h2>
+      <h2 className={styles["features-title"]}>{t("PROFILE.CHANGE_USERNAME")}</h2>
       <div className={styles["profile-user__card"]}>
-        <InfoRow label="Username:" value={profile.username} />
+        <InfoRow label={t("PROFILE.USERNAME")} value={profile.username} />
         <EditButton
           to="/my-quiz/change-username"
           className={styles["edit-button"]}
         />
       </div>
 
-      <h2 className={styles["features-title"]}>E-Mail-Adresse ändern:</h2>
+      <h2 className={styles["features-title"]}>{t("PROFILE.CHANGE_EMAIL")}</h2>
       <div className={styles["profile-user__card"]}>
-        <InfoRow label="E-Mail:" value={profile.email} />
+        <InfoRow label={`${t("LOGIN.EMAIL")}:`} value={profile.email} />
         <EditButton
           to="/my-quiz/change-email"
           className={styles["edit-button"]}
         />
       </div>
 
-      <h2 className={styles["features-title"]}>Passwort ändern:</h2>
+      <h2 className={styles["features-title"]}>{t("PROFILE.CHANGE_PASSWORD")}</h2>
       <div className={styles["profile-user__card"]}>
-        <InfoRow label="Passwort:" value={profile.password} type="password" />
+        <InfoRow
+          label={`${t("LOGIN.PASSWORD")}:`}
+          value={profile.password}
+          type="password"
+        />
         <EditButton
           to="/my-quiz/change-password"
           className={styles["edit-button"]}
         />
       </div>
 
-      <h2 className={styles["features-title"]}>Deine Sprachen</h2>
+      <h2 className={styles["features-title"]}>{t("PROFILE.LANGUAGES")}</h2>
       <div className={styles["profile-user__card"]}>
         <div className={styles["profile-user__row"]}>
           <span className={styles["profile-user__label"]}>
-            Deine Muttersprache:
+            {t("PROFILE.NATIVE_LANGUAGE")}
           </span>
           <span className={styles["profile-user__value"]}>
-            {nativeLanguage?.language_name}
+            {getLanguageName(nativeLanguage, languageNames)}
           </span>
         </div>
 
         <div className={styles["profile-user__row"]}>
           <span className={styles["profile-user__label"]}>
-            Deine Lernsprachen:
+            {t("PROFILE.LEARNING_LANGUAGES")}
           </span>
           <ul>
             {userLanguages.map((lang) => (
               <li className={styles["profile-user__value"]} key={lang.id}>
-                {lang.language_name}
+                {getLanguageName(lang, languageNames)}
               </li>
             ))}
           </ul>
@@ -175,26 +199,21 @@ function Profile() {
 
       {user?.auth_provider === "email" && (
         <>
-          <h2 className={styles["features-title"]}>Anmeldung</h2>
+          <h2 className={styles["features-title"]}>{t("PROFILE.SIGN_IN")}</h2>
           <div className={styles["profile-user__card"]}>
-            <p>Du bist mit deinem E-Mail {profile.email} angemeldet.</p>
+            <p>{t("PROFILE.SIGNED_IN_WITH_EMAIL", { email: profile.email })}</p>
           </div>
         </>
       )}
 
-      <h2 className={styles["features-title"]}>Lösche dein Konto:</h2>
+      <h2 className={styles["features-title"]}>{t("PROFILE.DELETE_ACCOUNT")}</h2>
       <div className={styles["profile-user__card"]}>
-        <p>
-          Wenn du dein Konto löschst, werden alle deine Wörter, Quizze,
-          Kategorien entfernt. Diese Aktion kann nicht rückgängig gemacht
-          werden.
-        </p>
+        <p>{t("PROFILE.DELETE_ACCOUNT_DESCRIPTION")}</p>
         <Link
           to="/my-quiz/delete-account"
           className={`main-quiz-button ${styles["delete-btn"]}`}
         >
-          {" "}
-          Lösche dein Konto
+          {t("PROFILE.DELETE_ACCOUNT")}
         </Link>
       </div>
     </div>

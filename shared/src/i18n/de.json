@@ -175,6 +175,14 @@
     "SAVE_ERROR": "Dein Profil konnte nicht gespeichert werden. Bitte versuche es erneut.",
     "INVALID_POSTCODE": "Verwende mindestens einen Buchstaben oder eine Ziffer und höchstens 20 Zeichen. Leerzeichen und Bindestriche sind erlaubt."
   },
+  "CHANGE_USERNAME": {
+    "DESCRIPTION": "Gib einen neuen Benutzernamen ein.",
+    "NEW_USERNAME": "Dein neuer Benutzername",
+    "PLACEHOLDER": "Benutzername",
+    "FORMAT_ERROR": "Der Benutzername muss 4 bis 10 Zeichen lang sein und darf keine Leerzeichen enthalten.",
+    "SAVED": "Dein Benutzername wurde geändert.",
+    "ERROR": "Dein Benutzername konnte nicht geändert werden."
+  },
   "CHANGE_EMAIL": {
     "DESCRIPTION": "Gib die neue E-Mail-Adresse ein, die du künftig für die Anmeldung verwenden möchtest.",
     "NEW_EMAIL": "Deine neue E-Mail-Adresse",

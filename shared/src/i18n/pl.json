@@ -177,6 +177,14 @@
     "SAVE_ERROR": "Nie udało się zapisać profilu. Spróbuj ponownie.",
     "INVALID_POSTCODE": "Wpisz co najmniej jedną literę lub cyfrę i użyj maksymalnie 20 znaków. Możesz używać spacji i łączników."
   },
+  "CHANGE_USERNAME": {
+    "DESCRIPTION": "Wpisz nową nazwę użytkownika.",
+    "NEW_USERNAME": "Twoja nowa nazwa użytkownika",
+    "PLACEHOLDER": "Nazwa użytkownika",
+    "FORMAT_ERROR": "Nazwa użytkownika musi mieć od 4 do 10 znaków i nie może zawierać spacji.",
+    "SAVED": "Twoja nazwa użytkownika została zmieniona.",
+    "ERROR": "Nie udało się zmienić nazwy użytkownika."
+  },
   "CHANGE_EMAIL": {
     "DESCRIPTION": "Wpisz nowy adres e-mail, którego chcesz używać do logowania.",
     "NEW_EMAIL": "Twój nowy adres e-mail",

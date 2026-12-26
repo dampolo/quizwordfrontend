@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 
@@ -8,6 +9,7 @@ import BackButton from "../../../../components/BackButton/BackButton";
 import PreLoader from "../../../../components/PreLoader/PreLoader";
 
 function ChangeUsername() {
+  const { t } = useTranslation();
   const initialValues = { username: "" };
   const [formValues, setFormValues] = useState(initialValues);
   const [formErrors, setFormErrors] = useState({});
@@ -40,11 +42,11 @@ function ChangeUsername() {
 
     try {
       await patchChangeUsername(payload);
-      toast.success("Username wurde geändert!");
+      toast.success(t("CHANGE_USERNAME.SAVED"));
 
       navigate("/my-quiz/profile");
     } catch (err) {
-      const message = err.response?.username?.[0] || "Username Fehler";
+      const message = err.response?.username?.[0] || t("CHANGE_USERNAME.ERROR");
 
       toast.error(message);
       setFormErrors({ username: message });
@@ -57,8 +59,7 @@ function ChangeUsername() {
 
     const regexUsername = /^\S{4,10}$/;
     if (!values.username || !regexUsername.test(values.username)) {
-      errors.username =
-        "Mindestens 4, maximal 10 Zeichen und keine Leerzeichen.";
+      errors.username = t("CHANGE_USERNAME.FORMAT_ERROR");
     }
 
     return errors;
@@ -66,24 +67,28 @@ function ChangeUsername() {
 
   return (
     <section className={styles["change-username"]}>
-      <BackButton className="arrow-profile" to="/my-quiz/profile/" />
+      <BackButton
+        className="arrow-profile"
+        to="/my-quiz/profile/"
+        label={t("CHOOSE_LANGUAGES.BACK_TO_PROFILE")}
+      />
 
       <div className={styles["form-title"]}>
-        <h1 className={styles["form-title-name"]}>Username ändern</h1>
+        <h1 className={styles["form-title-name"]}>{t("PROFILE.CHANGE_USERNAME")}</h1>
       </div>
 
       <p className={styles["description"]}>
-        Hier kannst einen neuen Benutzernamen eingeben.
+        {t("CHANGE_USERNAME.DESCRIPTION")}
       </p>
 
       <form onSubmit={changeUsername} noValidate>
         <div className={styles["input-container"]}>
-          <label htmlFor="username">Dein neuer Benutzername</label>
+          <label htmlFor="username">{t("CHANGE_USERNAME.NEW_USERNAME")}</label>
           <input
             className={styles["input-field"]}
             type="text"
             name="username"
-            placeholder="username"
+            placeholder={t("CHANGE_USERNAME.PLACEHOLDER")}
             autoComplete="username"
             value={formValues.username}
             onChange={handleChange}
@@ -102,7 +107,7 @@ function ChangeUsername() {
           <div className="warn-txt">{formErrors.username}</div>
         </div>
 
-        {loading ? <PreLoader /> : <></>}
+        {loading ? <PreLoader label={t("LOGIN.LOADING")} /> : <></>}
 
         <div className={styles["btn-container"]}>
           <button
@@ -112,7 +117,7 @@ function ChangeUsername() {
               formValues.username.length < 4 || formValues.username.length > 10 || /\s/.test(formValues.username)
             }
           >
-            Ändern
+            {t("BUTTONS.CHANGE")}
           </button>
         </div>
       </form>

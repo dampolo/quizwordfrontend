@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import styles from "./change-email.module.scss";
@@ -8,12 +9,19 @@ import BackButton from "../../../../components/BackButton/BackButton";
 import PreLoader from "../../../../components/PreLoader/PreLoader";
 
 function ChangeEmail() {
+  const { t } = useTranslation();
   const initialValues = { email: "", password: "" };
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [formValues, setFormValues] = useState(initialValues);
   const [formErrors, setFormErrors] = useState({});
   const { postChangeEmail, loading, setConfirmationMessage, logout } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const language = searchParams.get("language");
+  const languageParam = language ? `language=${encodeURIComponent(language)}` : "";
+  const profileUrl = languageParam
+    ? `/my-quiz/profile?${languageParam}`
+    : "/my-quiz/profile";
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -38,15 +46,15 @@ function ChangeEmail() {
 
     try {
       await postChangeEmail(payload);
-      setConfirmationMessage("Dein E-Mail wurde erfolgreich geändert.");
-      navigate("/confirmation");
+      setConfirmationMessage("CONFIRMATION.EMAIL_CHANGED");
+      navigate(`/confirmation?returnToProfile=true${languageParam ? `&${languageParam}` : ""}`);
       await logout()
     } catch (err) {
       const message =
         err.response?.new_email?.[0] ||
         err.response?.password?.[0] ||
         err.response?.detail?.[0] ||
-        "Login Fehler";
+        t("CHANGE_EMAIL.ERROR");
 
       toast.error(message);
       setFormErrors({
@@ -64,11 +72,11 @@ function ChangeEmail() {
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%+\-/*?&])[A-Za-z\d@$!%+\-/*?&]{10,}$/;
 
     if (!values.new_email || !regexEmail.test(values.new_email)) {
-      errors.email = "Dein E-Mail ist unvollständig/inkorrekt.";
+      errors.email = t("LOGIN.INVALID_EMAIL");
     }
 
     if (!values.password || !regexPassword.test(values.password)) {
-      errors.password = "Dein Passwort ist nicht korrekt.";
+      errors.password = t("LOGIN.INVALID_PASSWORD");
     }
 
     return errors;
@@ -76,25 +84,28 @@ function ChangeEmail() {
 
   return (
     <section className={styles["change-email-customer"]}>
-      <BackButton className="arrow-profile" to="/my-quiz/profile/" />
+      <BackButton
+        className="arrow-profile"
+        to={profileUrl}
+        label={t("CHOOSE_LANGUAGES.BACK_TO_PROFILE")}
+      />
 
       <div className={styles["form-title"]}>
-        <h1 className={styles["form-title-name"]}>E-Mail-Adresse ändern</h1>
+        <h1 className={styles["form-title-name"]}>{t("PROFILE.CHANGE_EMAIL")}</h1>
       </div>
 
       <p className={styles["description"]}>
-        Gib die neue E-Mail-Adresse ein, die du ab jetzt für die Anmeldung
-        verwenden möchtest.
+        {t("CHANGE_EMAIL.DESCRIPTION")}
       </p>
 
       <form onSubmit={changeEmail}>
         <div className={styles["input-container"]}>
-          <label htmlFor="new_email">Deine neue E-Mail-Adresse</label>
+          <label htmlFor="new_email">{t("CHANGE_EMAIL.NEW_EMAIL")}</label>
           <input
             className={styles["input-field"]}
             type="new_email"
             name="new_email"
-            placeholder="beispielname@email.com"
+            placeholder={t("LOGIN.EMAIL_PLACEHOLDER")}
             autoComplete="new_email"
             value={formValues.new_email}
             onChange={handleChange}
@@ -114,13 +125,13 @@ function ChangeEmail() {
         </div>
 
         <div className={styles["input-container"]}>
-          <label htmlFor="password">Passwort</label>
+          <label htmlFor="password">{t("LOGIN.PASSWORD")}</label>
           <input
             autoComplete="current-password"
             className={styles["input-field"]}
             type={isPasswordVisible ? "text" : "password"}
             name="password"
-            placeholder="Passwort"
+            placeholder={t("LOGIN.PASSWORD")}
             value={formValues.password}
             onChange={handleChange}
           />
@@ -137,7 +148,7 @@ function ChangeEmail() {
               src={
                 isPasswordVisible ? "/assets/eye.svg" : "/assets/eye-off.svg"
               }
-              alt={isPasswordVisible ? "verstecken" : "zeigen"}
+              alt={t(isPasswordVisible ? "LOGIN.HIDE_PASSWORD" : "LOGIN.SHOW_PASSWORD")}
             />
           </button>
 
@@ -156,11 +167,11 @@ function ChangeEmail() {
           </div>
         </div>
 
-        {loading ? <PreLoader /> : <></>}
+        {loading ? <PreLoader label={t("LOGIN.LOADING")} /> : <></>}
 
         <div className={styles["btn-container"]}>
           <button className="main-quiz-button" type="submit" disabled={loading}>
-            Ändern
+            {t("BUTTONS.CHANGE")}
           </button>
         </div>
       </form>

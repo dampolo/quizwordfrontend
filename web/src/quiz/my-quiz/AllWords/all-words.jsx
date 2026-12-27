@@ -620,7 +620,7 @@ function AllWords() {
               className={`${styles["main-quiz-button-cancel"]} ${styles["cancel-btn"]}`}
               onClick={removeFilter}
             >
-              {t("BUTTONS.REMOVE")}
+              {t("BUTTONS.DELETE")}
             </button>
             <button
               type="button"

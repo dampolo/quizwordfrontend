@@ -108,9 +108,7 @@ it("submits a valid email and shows the confirmation in the selected language", 
 
   expect(forgotPassword).toHaveBeenCalledTimes(1);
   expect(forgotPassword).toHaveBeenCalledWith({ email: "user@example.com" });
-  expect(setConfirmationMessage).toHaveBeenCalledWith(
-    "Schau in deinem Postfach nach der E-Mail zum Zurücksetzen deines Passworts.",
-  );
+  expect(setConfirmationMessage).toHaveBeenCalledWith("FORGOT_PASSWORD.CONFIRMATION");
   expect(navigate).toHaveBeenCalledWith("/confirmation?redirect=true");
 });
 

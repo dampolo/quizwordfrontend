@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import styles from "./change-password.module.scss";
 import { useAuth } from "../../../../context/auth/useAuth";
@@ -8,7 +9,14 @@ import BackButton from "../../../../components/BackButton/BackButton";
 import PreLoader from "../../../../components/PreLoader/PreLoader";
 
 function ChangePassword() {
+  const { t } = useTranslation();
   const { postChangePassword, setConfirmationMessage, logout } = useAuth();
+  const [searchParams] = useSearchParams();
+  const language = searchParams.get("language");
+  const languageParam = language ? `language=${encodeURIComponent(language)}` : "";
+  const profileUrl = languageParam
+    ? `/my-quiz/profile?${languageParam}`
+    : "/my-quiz/profile";
 
   const initialValues = {
     old_password: "",
@@ -65,16 +73,16 @@ function ChangePassword() {
       repeated_new_password: formValues.repeated_new_password,
     };
     try {
-      const data = await postChangePassword(payload);
+      await postChangePassword(payload);
 
-      setConfirmationMessage("Dein Password wurde erfolgreich geändert.");
-      toast.success(data.detail);
+      setConfirmationMessage("CONFIRMATION.PASSWORD_CHANGED");
+      toast.success(t("CONFIRMATION.PASSWORD_CHANGED"));
       logout();
-      navigate("/confirmation?redirect=true");
+      navigate(`/confirmation?returnToProfile=true${languageParam ? `&${languageParam}` : ""}`);
       setFormValues(initialValues);
     } catch (error) {
       const message =
-        error.response?.repeated_new_password?.[0] || "Fehler bei der Änderung";
+        error.response?.repeated_new_password?.[0] || t("CHANGE_PASSWORD.ERROR");
 
       toast.error(message);
       setFormErrors({
@@ -91,15 +99,14 @@ function ChangePassword() {
     const errors = {};
 
     if (touched.new_password && !regexPassword.test(values.new_password)) {
-      errors.new_password =
-        "Mindestens 10 Zeichen erforderlich: ein Klein- u. ein Großbuchstabe, eine Zahl und ein Sonderzeichen.";
+      errors.new_password = t("CREATE_ACCOUNT.PASSWORD_REQUIREMENTS");
     }
 
     if (
       touched.repeated_new_password &&
       values.new_password !== values.repeated_new_password
     ) {
-      errors.notMatch = "Passwörter stimmen nicht überein.";
+      errors.notMatch = t("CREATE_ACCOUNT.PASSWORD_MISMATCH");
     }
 
     return errors;
@@ -107,22 +114,26 @@ function ChangePassword() {
 
   return (
     <section className={styles["change-password-customer"]}>
-      <BackButton className="arrow-profile" to="/my-quiz/profile/" />
+      <BackButton
+        className="arrow-profile"
+        to={profileUrl}
+        label={t("CHOOSE_LANGUAGES.BACK_TO_PROFILE")}
+      />
 
       <div className={styles["form-title"]}>
-        <h1 className={styles["form-title-name"]}>Passwort ändern</h1>
+        <h1 className={styles["form-title-name"]}>{t("PROFILE.CHANGE_PASSWORD")}</h1>
       </div>
 
       <form onSubmit={submit}>
         <div className={styles["input-container"]}>
-          <label htmlFor="old_password">Altes Passwort</label>
+          <label htmlFor="old_password">{t("CHANGE_PASSWORD.CURRENT_PASSWORD")}</label>
 
           <input
             name="old_password"
             id="old_password"
             className={styles["input-field"]}
             type={isPasswordOldVisible ? "text" : "password"}
-            placeholder="Neues Passwort"
+            placeholder={t("CHANGE_PASSWORD.CURRENT_PASSWORD")}
             value={formValues.old_password}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -141,7 +152,7 @@ function ChangePassword() {
               src={
                 isPasswordOldVisible ? "/assets/eye.svg" : "/assets/eye-off.svg"
               }
-              alt={isPasswordOldVisible ? "verstecken" : "zeigen"}
+              alt={t(isPasswordOldVisible ? "LOGIN.HIDE_PASSWORD" : "LOGIN.SHOW_PASSWORD")}
             />
           </button>
 
@@ -159,14 +170,14 @@ function ChangePassword() {
         </div>
 
         <div className={styles["input-container"]}>
-          <label htmlFor="new_password">Neues Passwort</label>
+          <label htmlFor="new_password">{t("CHANGE_PASSWORD.NEW_PASSWORD")}</label>
 
           <input
             name="new_password"
             id="new_password"
             className={styles["input-field"]}
             type={isPasswordTopVisible ? "text" : "password"}
-            placeholder="Neues Passwort"
+            placeholder={t("CHANGE_PASSWORD.NEW_PASSWORD")}
             value={formValues.new_password}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -185,7 +196,7 @@ function ChangePassword() {
               src={
                 isPasswordTopVisible ? "/assets/eye.svg" : "/assets/eye-off.svg"
               }
-              alt={isPasswordTopVisible ? "verstecken" : "zeigen"}
+              alt={t(isPasswordTopVisible ? "LOGIN.HIDE_PASSWORD" : "LOGIN.SHOW_PASSWORD")}
             />
           </button>
 
@@ -204,7 +215,7 @@ function ChangePassword() {
 
         <div className={styles["input-container"]}>
           <label htmlFor="repeated_new_password">
-            Wiederhole neues Passwort
+            {t("CHANGE_PASSWORD.REPEAT_NEW_PASSWORD")}
           </label>
 
           <input
@@ -212,7 +223,7 @@ function ChangePassword() {
             id="repeated_new_password"
             className={styles["input-field"]}
             type={isPasswordBottomVisible ? "text" : "password"}
-            placeholder="Wiederhole neues Passwort"
+            placeholder={t("CHANGE_PASSWORD.REPEAT_NEW_PASSWORD")}
             value={formValues.repeated_new_password}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -233,7 +244,7 @@ function ChangePassword() {
                   ? "/assets/eye.svg"
                   : "/assets/eye-off.svg"
               }
-              alt={isPasswordBottomVisible ? "verstecken" : "zeigen"}
+              alt={t(isPasswordBottomVisible ? "LOGIN.HIDE_PASSWORD" : "LOGIN.SHOW_PASSWORD")}
             />
           </button>
 
@@ -250,7 +261,7 @@ function ChangePassword() {
 
         <div className="warn-txt">{formErrors.notMatch}</div>
 
-        {loading ? <PreLoader /> : <></>}
+        {loading ? <PreLoader label={t("LOGIN.LOADING")} /> : <></>}
 
         <div className={styles["btn-container"]}>
           <button
@@ -258,7 +269,7 @@ function ChangePassword() {
             className="main-quiz-button"
             disabled={!isFormValid || loading}
           >
-            Passwort ändern
+            {t("PROFILE.CHANGE_PASSWORD")}
           </button>
         </div>
       </form>

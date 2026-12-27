@@ -1,6 +1,11 @@
 import useVocabulary from "../../../context/vocabulary/useVocabulary";
 import { useState, useEffect, useEffectEvent } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useLocation,
+  useSearchParams,
+} from "react-router-dom";
 import FormDialog from "../../../components/FormDialog/FormDialog";
 import BackButton from "../../../components/BackButton/BackButton";
 import PreLoader from "../../../components/PreLoader/PreLoader";
@@ -33,6 +38,10 @@ export default function AddNewWord() {
   const [createdCategory, setCreatedCategory] = useState(null);
   const [moreSource, setMoreSource] = useState(false);
   const [moreTarget, setMoreTarget] = useState(false);
+  const [searchParams] = useSearchParams();
+  const language = new URLSearchParams(searchParams);
+  language.get("language");
+  const returnTo = `/my-quiz/all-words?${language}`
 
   const { t } = useTranslation();
 
@@ -71,17 +80,16 @@ export default function AddNewWord() {
 
     try {
       const data = await createConcept(getConceptPayload());
-      
+
       // Confirmation needed
       if (data.requires_confirmation) {
-        
         openDialog({
-          title: "Weitere Bedeutung hinzufügen?",
-          description: "Für dieses Wort existiert bereits eine Übersetzung.",
+          title: t("ADD_NEW_WORD.MEANING_TITLE"),
+          description: t("ADD_NEW_WORD.MEANING_DESCRIPTION"),
           nativeWord: data.confirmation.native_word,
           targetWord: data.confirmation.existing_translations[0].word,
-          confirmText: "Hinzufügen",
-          cancelText: "Abbrechen",
+          confirmText: t("BUTTONS.ADD"),
+          cancelText: t("BUTTONS.CANCEL"),
           confirmButtonClass: "main-quiz-button",
           cancelButtonClass: "main-quiz-button-cancel",
 
@@ -98,16 +106,14 @@ export default function AddNewWord() {
       }
 
       // Successfully created
-      toast.success(
-        `Wort "${formData.translations[1].word}" wurde hinzugefügt!`,
-      );
+      toast.success(t("ADD_NEW_WORD.SAVED", { word: formData.translations[1].word }));
 
       finishSave(addAnother);
     } catch (err) {
       const message =
         err.response?.translations?.[0] ||
         err.response?.detail ||
-        "Etwas ist schiefgelaufen.";
+        t("ADD_NEW_WORD.SAVE_ERROR");
       toast.error(message);
     }
   }
@@ -138,19 +144,16 @@ export default function AddNewWord() {
         allow_new_meaning: true,
       };
 
-      
       await createConcept(newFormData);
 
-      toast.success(
-        `Wort "${formData.translations[1].word}" wurde hinzugefügt!`,
-      );
+      toast.success(t("ADD_NEW_WORD.SAVED", { word: formData.translations[1].word }));
 
       finishSave(addAnother);
     } catch (err) {
       toast.error(
         err.response?.translations?.[0] ||
           err.response?.detail ||
-          "Etwas ist schiefgelaufen.",
+          t("ADD_NEW_WORD.SAVE_ERROR"),
       );
     }
   }
@@ -199,12 +202,12 @@ export default function AddNewWord() {
       }
       await getFiltredCategories(formData.translations[1].language);
       setCategoryDialogOpen(false);
-      toast.success(`Kategorie "${categoryName}" wurde hinzugefügt!`);
+      toast.success(t("ADD_NEW_CATEGORY.CREATED", { categoryName }));
     } catch (error) {
       const detail = error.response?.category_name ?? error.response?.detail;
       const message =
         (Array.isArray(detail) ? detail[0] : detail) ||
-        "Die Kategorie konnte nicht erstellt werden.";
+        t("ADD_NEW_CATEGORY.CREATE_ERROR");
       setCategoryMessage(message);
       toast.error(message);
     } finally {
@@ -260,18 +263,18 @@ export default function AddNewWord() {
   if (loading) {
     return (
       <div className="show-container ">
-        <PreLoader />
+        <PreLoader label={t("LOGIN.LOADING")} />
       </div>
     );
   }
 
   return (
     <section className={styles["add-word-page"]}>
-      <BackButton to="/my-quiz/all-words/" />
+      <BackButton to={returnTo} label={t("MOBILE.GO_BACK")} />
       <header className={styles["page-header"]}>
         <div>
-          <h1>Neues Wort hinzufügen</h1>
-          <p>Erweitere deinen Wortschatz mit Kontext und Eselsbrücken.</p>
+          <h1>{t("ADD_NEW_WORD.TITLE")}</h1>
+          <p>{t("ADD_NEW_WORD.DESCRIPTION")}</p>
         </div>
       </header>
 
@@ -281,7 +284,7 @@ export default function AddNewWord() {
             className={`${styles["form-group"]} ${styles["category-group"]}`}
           >
             <label htmlFor="word-category">
-              Kategorie <span></span>
+              {t("YOUR_VOCABULARY.CATEGORY")} <span></span>
             </label>
 
             <select
@@ -290,14 +293,14 @@ export default function AddNewWord() {
               value={formData.category}
               onChange={(e) => handleChange(1, e)}
             >
-              <option value="">Wähle Kategorie</option>
+              <option value="">{t("ADD_NEW_WORD.SELECT_CATEGORY")}</option>
               {categoryOptions.map((category) => (
                 <option key={category.category_id} value={category.category_id}>
                   {category.category_name}
                 </option>
               ))}
               <option value="__add_category__" disabled={categorySubmitting}>
-                + Kategorie hinzufügen
+                + {t("ADD_NEW_CATEGORY.TITLE")}
               </option>
             </select>
           </div>
@@ -315,30 +318,30 @@ export default function AddNewWord() {
             >
               <div className={styles["panel-title"]}>
                 <span></span>
-                <strong>Ausgangswort</strong>
+                <strong>{t("ADD_NEW_WORD.SOURCE_WORD")}</strong>
               </div>
 
               {/* source word container */}
               <div className={styles["source_word-contianer"]}>
                 <div className={styles["source_word-input"]}>
                   <label htmlFor="source_word">
-                    Begriff <span>*</span>
+                    {t("ADD_NEW_WORD.TERM")} <span>*</span>
                   </label>
                   <input
                     name="word"
                     value={formData.translations[0].word}
                     onChange={(e) => handleChange(0, e)}
-                    placeholder="e.g. Resilience"
+                    placeholder={t("ADD_NEW_WORD.SOURCE_WORD_PLACEHOLDER")}
                     autoComplete="off"
                     required
                   />
                 </div>
 
                 <div className={styles["source_word-lang"]}>
-                  <label htmlFor="language">Sprache:</label>
+                  <label htmlFor="language">{t("ADD_NEW_WORD.LANGUAGE")}:</label>
 
                   <select value={nativeLanguage?.id || ""} disabled>
-                    <option value="">Wähle Sprache</option>
+                    <option value="">{t("TRANSLATOR.SELECT_LANGUAGE")}</option>
 
                     {nativeLanguage && (
                       <option value={nativeLanguage.id}>
@@ -354,23 +357,23 @@ export default function AddNewWord() {
                 htmlFor="source_tip"
                 className={moreTarget ? "" : styles["target_tip"]}
               >
-                Tipp (Optional)
+                {t("ADD_NEW_WORD.TIP")}
               </label>
               <input
                 type="text"
                 name="tip"
                 value={formData.translations[0].tip}
                 onChange={(e) => handleChange(0, e)}
-                placeholder="Stell dir eine Feder vor, die zurückspringt"
+                placeholder={t("ADD_NEW_WORD.TIP_PLACEHOLDER")}
                 autoComplete="off"
               />
 
-              <label htmlFor="source_sentence">Beispielsatz (Optional)</label>
+              <label htmlFor="source_sentence">{t("ADD_NEW_WORD.EXAMPLE_SENTENCE")}</label>
               <textarea
                 name="sentence"
                 value={formData.translations[0].sentence}
                 onChange={(e) => handleChange(0, e)}
-                placeholder="Ihre Widerstandsfähigkeit nach dem Rückschlag war bewundernswert."
+                placeholder={t("ADD_NEW_WORD.EXAMPLE_SENTENCE_PLACEHOLDER")}
               />
             </div>
 
@@ -381,7 +384,7 @@ export default function AddNewWord() {
                   type="button"
                   onClick={() => setMoreSource((prev) => !prev)}
                 >
-                  mehr
+                  {t("ADD_NEW_WORD.MORE")}
                 </button>
               ) : (
                 <button
@@ -389,7 +392,7 @@ export default function AddNewWord() {
                   type="button"
                   onClick={() => setMoreSource((prev) => !prev)}
                 >
-                  weniger
+                  {t("ADD_NEW_WORD.LESS")}
                 </button>
               )}
             </div>
@@ -409,26 +412,26 @@ export default function AddNewWord() {
             >
               <div className={styles["panel-title"]}>
                 <span></span>
-                <strong>Zielwort</strong>
+                <strong>{t("ADD_NEW_WORD.TARGET_WORD")}</strong>
               </div>
               <div className={styles["target_word-contianer"]}>
                 <div className={styles["target_word-input"]}>
                   <label htmlFor="target_word">
-                    Begriff <span>*</span>
+                    {t("ADD_NEW_WORD.TERM")} <span>*</span>
                   </label>
                   <input
                     type="text"
                     name="word"
                     value={formData.translations[1].word || ""}
                     onChange={(e) => handleChange(1, e)}
-                    placeholder="e.g. Resiliencia"
+                    placeholder={t("ADD_NEW_WORD.TARGET_WORD_PLACEHOLDER")}
                     autoComplete="off"
                     required
                   />
                 </div>
 
                 <div className={styles["target_word-lang"]}>
-                  <label htmlFor="language">Sprache:</label>
+                  <label htmlFor="language">{t("ADD_NEW_WORD.LANGUAGE")}:</label>
 
                   <select
                     name="language"
@@ -436,7 +439,7 @@ export default function AddNewWord() {
                     onChange={(e) => handleChange(1, e)}
                     required
                   >
-                    <option value="">Wähle</option>
+                    <option value="">{t("TRANSLATOR.SELECT_LANGUAGE")}</option>
                     {userLanguages.map((lang) => (
                       <option key={lang.id} value={lang.id}>
                         {lang.language_name}
@@ -449,23 +452,23 @@ export default function AddNewWord() {
                 htmlFor="target_tip"
                 className={moreTarget ? "" : styles["target_tip"]}
               >
-                Tipp (Optional)
+                {t("ADD_NEW_WORD.TIP")}
               </label>
               <input
                 type="text"
                 name="tip"
                 value={formData.translations[1].tip}
                 onChange={(e) => handleChange(1, e)}
-                placeholder="Stell dir eine Feder vor, die zurückspringt"
+                placeholder={t("ADD_NEW_WORD.TIP_PLACEHOLDER")}
                 autoComplete="off"
               />
 
-              <label htmlFor="target_sentence">Beispielsatz (Optional)</label>
+              <label htmlFor="target_sentence">{t("ADD_NEW_WORD.EXAMPLE_SENTENCE")}</label>
               <textarea
                 name="sentence"
                 value={formData.translations[1].sentence}
                 onChange={(e) => handleChange(1, e)}
-                placeholder="Ihre Widerstandsfähigkeit nach dem Rückschlag war bewundernswert."
+                placeholder={t("ADD_NEW_WORD.EXAMPLE_SENTENCE_PLACEHOLDER")}
               />
             </div>
             <div className={styles["button-container"]}>
@@ -475,7 +478,7 @@ export default function AddNewWord() {
                   type="button"
                   onClick={() => setMoreTarget((prev) => !prev)}
                 >
-                  mehr
+                  {t("ADD_NEW_WORD.MORE")}
                 </button>
               ) : (
                 <button
@@ -483,7 +486,7 @@ export default function AddNewWord() {
                   type="button"
                   onClick={() => setMoreTarget((prev) => !prev)}
                 >
-                  weniger
+                  {t("ADD_NEW_WORD.LESS")}
                 </button>
               )}
             </div>
@@ -493,17 +496,16 @@ export default function AddNewWord() {
         <div className={styles["pro-tip"]}>
           <span>💡</span>
           <div>
-            <strong>Profi-Tipp</strong>
-            <p>
-              Ein Beispielsatz hilft unserer KI dabei, bessere
-              Karteikartenvarianten für deine nächste Lerneinheit zu erstellen.
-            </p>
+            <strong>{t("ADD_NEW_WORD.PRO_TIP")}</strong>
+            <p>{t("ADD_NEW_WORD.PRO_TIP_TEXT")}</p>
           </div>
         </div>
 
         <hr />
 
-        <div className={`${styles["action-buttons"]} ${styles["word-action-buttons"]}`}>
+        <div
+          className={`${styles["action-buttons"]} ${styles["word-action-buttons"]}`}
+        >
           <Link
             to="/my-quiz/all-words"
             className={`${styles["main-quiz-button-cancel"]} ${styles["cancel-btn"]}`}
@@ -516,7 +518,11 @@ export default function AddNewWord() {
           >
             {t("BUTTONS.SAVE")}
           </button>
-          <Tooltip title="Speicher und neues Wort hinzüfugen" placement="top" arrow>
+          <Tooltip
+            title={t("ADD_NEW_WORD.SAVE_AND_ADD_ANOTHER")}
+            placement="top"
+            arrow
+          >
             <button
               type="submit"
               value="add-another"
@@ -531,10 +537,10 @@ export default function AddNewWord() {
         open={categoryDialogOpen}
         onClose={() => setCategoryDialogOpen(false)}
         onSubmit={handleCreateCategory}
-        dialogTitle="Neue Kategorie hinzufügen"
-        dialogDescription="Gib einen Namen für die Kategorie in deiner gewählten Zielsprache ein."
+        dialogTitle={t("ADD_NEW_CATEGORY_BUTTON.TITLE_2")}
+        dialogDescription={t("ADD_NEW_WORD.CATEGORY_DIALOG_DESCRIPTION")}
         inputName="category_name"
-        inputLabel="Kategoriename"
+        inputLabel={t("ADD_NEW_CATEGORY.CATEGORY_NAME")}
         formId="create-word-category-form"
         submitting={categorySubmitting}
         preserveInputOnSubmit

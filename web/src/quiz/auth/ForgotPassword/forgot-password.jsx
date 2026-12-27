@@ -30,7 +30,7 @@ function ForgotPassword() {
 
     try {
       await forgotPassword(formValues);
-      setConfirmationMessage(t("FORGOT_PASSWORD.CONFIRMATION"));
+      setConfirmationMessage("FORGOT_PASSWORD.CONFIRMATION");
       navigate("/confirmation?redirect=true");
       setFormValues(initialValues);
     } catch (error) {

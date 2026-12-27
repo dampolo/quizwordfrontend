@@ -125,6 +125,82 @@
     "QUIZZES": "Quizze",
     "TRANSLATOR": "Übersetzer"
   },
+  "CHOOSE_LANGUAGES": {
+    "TITLE": "Wähle deine Sprachen",
+    "NATIVE_LANGUAGE": "Wähle deine Muttersprache:",
+    "LEARNING_LANGUAGES": "Wähle die Sprachen, die du lernen möchtest:",
+    "CONFIRM": "Bestätigen",
+    "SAVED": "Deine Sprachauswahl wurde gespeichert.",
+    "SAVE_ERROR": "Deine Sprachauswahl konnte nicht gespeichert werden.",
+    "BACK_TO_PROFILE": "Zurück zum Profil"
+  },
+  "PROFILE": {
+    "TITLE": "Profil",
+    "PHOTO": "Profilbild",
+    "PHOTO_ALT": "Profilbild von {{username}}",
+    "PERSONAL_DETAILS": "Deine Daten",
+    "CUSTOMER_NUMBER": "Kundennummer:",
+    "SALUTATION": "Anrede:",
+    "FIRST_NAME": "Vorname:",
+    "LAST_NAME": "Nachname:",
+    "PHONE": "Telefon:",
+    "STREET": "Straße:",
+    "STREET_NUMBER": "Hausnummer:",
+    "CITY": "Ort:",
+    "COUNTRY": "Land:",
+    "POSTAL_CODE": "Postleitzahl:",
+    "SUBSCRIPTION": "Abonnement:",
+    "DESCRIPTION": "Beschreibung:",
+    "ACTIVE": "Aktiv:",
+    "CREATED": "Erstellt am:",
+    "CHANGE_USERNAME": "Benutzernamen ändern",
+    "USERNAME": "Benutzername:",
+    "CHANGE_EMAIL": "E-Mail-Adresse ändern",
+    "CHANGE_PASSWORD": "Passwort ändern",
+    "LANGUAGES": "Deine Sprachen",
+    "NATIVE_LANGUAGE": "Deine Muttersprache:",
+    "LEARNING_LANGUAGES": "Deine Lernsprachen:",
+    "SIGN_IN": "Anmeldung",
+    "SIGNED_IN_WITH_EMAIL": "Du bist mit der E-Mail-Adresse {{email}} angemeldet.",
+    "DELETE_ACCOUNT": "Konto löschen",
+    "DELETE_ACCOUNT_DESCRIPTION": "Wenn du dein Konto löschst, werden alle deine Wörter, Quizze und Kategorien entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
+  },
+  "EDIT_PROFILE": {
+    "TITLE": "Profil bearbeiten",
+    "SALUTATIONS": {
+      "MR": "Herr",
+      "MS": "Frau",
+      "OTHER": "Divers"
+    },
+    "SAVED": "Dein Profil wurde aktualisiert.",
+    "SAVE_ERROR": "Dein Profil konnte nicht gespeichert werden. Bitte versuche es erneut.",
+    "INVALID_POSTCODE": "Verwende mindestens einen Buchstaben oder eine Ziffer und höchstens 20 Zeichen. Leerzeichen und Bindestriche sind erlaubt."
+  },
+  "CHANGE_USERNAME": {
+    "DESCRIPTION": "Gib einen neuen Benutzernamen ein.",
+    "NEW_USERNAME": "Dein neuer Benutzername",
+    "PLACEHOLDER": "Benutzername",
+    "FORMAT_ERROR": "Der Benutzername muss 4 bis 10 Zeichen lang sein und darf keine Leerzeichen enthalten.",
+    "SAVED": "Dein Benutzername wurde geändert.",
+    "ERROR": "Dein Benutzername konnte nicht geändert werden."
+  },
+  "CHANGE_EMAIL": {
+    "DESCRIPTION": "Gib die neue E-Mail-Adresse ein, die du künftig für die Anmeldung verwenden möchtest.",
+    "NEW_EMAIL": "Deine neue E-Mail-Adresse",
+    "ERROR": "Deine E-Mail-Adresse konnte nicht geändert werden."
+  },
+  "CHANGE_PASSWORD": {
+    "CURRENT_PASSWORD": "Aktuelles Passwort",
+    "NEW_PASSWORD": "Neues Passwort",
+    "REPEAT_NEW_PASSWORD": "Neues Passwort wiederholen",
+    "ERROR": "Dein Passwort konnte nicht geändert werden."
+  },
+  "DELETE_ACCOUNT": {
+    "PASSWORD_PROMPT": "Gib dein Passwort ein, um dein Konto zu löschen.",
+    "IRREVERSIBLE": "Diese Aktion kann nicht rückgängig gemacht werden.",
+    "ERROR": "Dein Konto konnte nicht gelöscht werden. Bitte versuche es erneut.",
+    "SUPERUSER_ERROR": "Ein Superuser-Konto kann nicht gelöscht werden."
+  },
   "VOCABULARY_CATEGORIES": {
     "ADD_CATEGORY": "+ Kategorie",
     "ALL": "Alle",
@@ -145,7 +221,9 @@
     "LANGUAGE": "Sprache",
     "DESCRIPTION": "Organisiere deine Vokabeln nach Themen oder Bereichen.",
     "CATEGORY_NAME": "Kategoriename:",
-    "CATEGORY_HINT": "Kurze, aussagekräftige Namen eignen sich am besten für die Navigation."
+    "CATEGORY_HINT": "Kurze, aussagekräftige Namen eignen sich am besten für die Navigation.",
+    "CREATED": "Kategorie „{{categoryName}}“ wurde hinzugefügt!",
+    "CREATE_ERROR": "Die Kategorie konnte nicht erstellt werden."
   },
   "EDIT_CATEGORY": {
     "TITLE": "Neue Kategorie",
@@ -222,7 +300,29 @@
     "EXAMPLE_SENTENCE": "Beispielsatz (Optional)",
     "EXAMPLE_SENTENCE_PLACEHOLDER": "Ihre Widerstandsfähigkeit nach dem Rückschlag war bewundernswert.",
     "PRO_TIP": "Profi-Tipp",
-    "PRO_TIP_TEXT": "Ein Beispielsatz hilft unserer KI dabei, bessere Karteikartenvarianten für deine nächste Lerneinheit zu erstellen."
+    "PRO_TIP_TEXT": "Ein Beispielsatz hilft unserer KI dabei, bessere Karteikartenvarianten für deine nächste Lerneinheit zu erstellen.",
+    "SOURCE_WORD_PLACEHOLDER": "z. B. Widerstandsfähigkeit",
+    "TARGET_WORD_PLACEHOLDER": "z. B. resiliencia",
+    "SELECT_CATEGORY": "Wähle eine Kategorie",
+    "CATEGORY_DIALOG_DESCRIPTION": "Gib einen Namen für die Kategorie in deiner gewählten Zielsprache ein.",
+    "MORE": "Mehr",
+    "LESS": "Weniger",
+    "MEANING_TITLE": "Weitere Bedeutung hinzufügen?",
+    "MEANING_DESCRIPTION": "Für dieses Wort existiert bereits eine Übersetzung.",
+    "SAVED": "Wort „{{word}}“ wurde hinzugefügt!",
+    "SAVE_ERROR": "Das Wort konnte nicht hinzugefügt werden.",
+    "SAVE_AND_ADD_ANOTHER": "Speichern und ein weiteres Wort hinzufügen"
+  },
+  "EDIT_WORD": {
+    "DESCRIPTION": "Hier kannst du dein Wort und seine Übersetzung bearbeiten.",
+    "TARGET_TIP_PLACEHOLDER": "Das Ende klingt wie das englische Wort „silence“",
+    "SAVED": "Wort „{{word}}“ wurde geändert!",
+    "SAVE_ERROR": "Das Wort konnte nicht geändert werden.",
+    "LOAD_ERROR": "Das Wort konnte nicht geladen werden.",
+    "DELETE_TITLE": "Wort löschen?",
+    "DELETE_DESCRIPTION": "Möchtest du dieses Wort wirklich löschen?",
+    "DELETE_ACTION": "Wort löschen",
+    "DELETED": "Wort „{{word}}“ wurde gelöscht!"
   },
   "ACTIVE_QUIZZES": {
     "ALL": "Alle",
@@ -374,7 +474,8 @@
     "CANCEL": "Abbrechen",
     "SAVE": "Speichern",
     "CHANGE": "Ändern",
-    "REMOVE": "Entfernen"
+    "ADD": "Hinzufügen",
+    "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
     "WORD": "WORT",
@@ -419,6 +520,18 @@
     "CANCEL": "Abbrechen",
     "SUBMIT": "E-Mail senden",
     "CONFIRMATION": "Schau in deinem Postfach nach der E-Mail zum Zurücksetzen deines Passworts."
+  },
+  "CONFIRMATION": {
+    "TITLE": "Bestätigung",
+    "EMAIL_VERIFIED": "Deine E-Mail-Adresse wurde erfolgreich bestätigt.",
+    "EMAIL_VERIFICATION_ERROR": "Die E-Mail-Adresse konnte nicht bestätigt werden. Bitte versuche es erneut.",
+    "INVALID_LINK_TITLE": "Ungültiger Link",
+    "INVALID_LINK_DESCRIPTION": "Dieser Link ist ungültig oder abgelaufen.",
+    "VERIFICATION_LINK_SENT": "Falls für diese E-Mail-Adresse ein unbestätigtes Konto besteht, haben wir einen neuen Bestätigungslink gesendet.",
+    "PASSWORD_CHANGED": "Dein Passwort wurde erfolgreich geändert.",
+    "EMAIL_CHANGED": "Deine E-Mail-Adresse wurde erfolgreich geändert.",
+    "ACCOUNT_DELETED": "Dein Konto wurde erfolgreich gelöscht.",
+    "CONTACT_SENT": "Danke für deine Nachricht!"
   },
   "VERIFY_EMAIL_REQUIRED": {
     "TITLE": "E-Mail bestätigen",

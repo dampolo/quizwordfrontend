@@ -178,9 +178,7 @@ it.each(["StrongPass123!", "StrongPass123#"])("creates an account with %s and na
     repeated_password: passwordValue, checked: true,
   });
   await waitFor(() => {
-    expect(setConfirmationMessage).toHaveBeenCalledWith(
-      "Your account has been created. Confirm your email address to log in."
-    );
+    expect(setConfirmationMessage).toHaveBeenCalledWith("CREATE_ACCOUNT.CONFIRMATION");
     expect(navigate).toHaveBeenCalledWith("/confirmation");
   });
   expect(toast.error).not.toHaveBeenCalled();

@@ -1,9 +1,12 @@
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useSearchParams } from "react-router-dom";
 import AuthContext from "../../../context/auth/AuthContext";
 import "./dialog-customer.scss";
 import { useContext } from "react";
 
 function DialogCustomer({ setIsProfileVisible }) {
+  const [searchParams] = useSearchParams();
+  const language = searchParams.get("language");
+
   const navigate = useNavigate();
   const { logout } = useContext(AuthContext);
 
@@ -11,7 +14,11 @@ function DialogCustomer({ setIsProfileVisible }) {
     e.preventDefault();
     e.stopPropagation();
     setIsProfileVisible(false);
-    navigate("/my-quiz/profile/");
+    navigate(
+      language
+        ? `/my-quiz/profile?language=${encodeURIComponent(language)}`
+        : "/my-quiz/profile",
+    );
   }
 
   async function logOut() {

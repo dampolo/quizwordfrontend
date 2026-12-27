@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 import "./ChooseLanguages.scss";
@@ -6,6 +7,7 @@ import useVocabulary from "../../context/vocabulary/useVocabulary";
 import LanguageForm from "./LanguageForm";
 
 function ChooseLanguages() {
+  const { t } = useTranslation();
   const { languages, postLanguages, getUserLanguages } = useVocabulary();
   const navigate = useNavigate();
 
@@ -57,7 +59,7 @@ function ChooseLanguages() {
           onNativeChange={handleNativeLanguageChange}
           onLearningChange={handleCheckboxChange}
           onSubmit={handleSubmit}
-          buttonText="Bestätigen"
+          buttonText={t("CHOOSE_LANGUAGES.CONFIRM")}
         />
       </div>
     </section>

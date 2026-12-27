@@ -125,6 +125,82 @@
     "QUIZZES": "Quizzes",
     "TRANSLATOR": "Translator"
   },
+  "CHOOSE_LANGUAGES": {
+    "TITLE": "Choose your languages",
+    "NATIVE_LANGUAGE": "Choose your native language:",
+    "LEARNING_LANGUAGES": "Choose the languages you want to learn:",
+    "CONFIRM": "Confirm",
+    "SAVED": "Your language preferences have been saved.",
+    "SAVE_ERROR": "We couldn't save your language preferences.",
+    "BACK_TO_PROFILE": "Back to your profile"
+  },
+  "PROFILE": {
+    "TITLE": "Profile",
+    "PHOTO": "Profile photo",
+    "PHOTO_ALT": "Profile photo of {{username}}",
+    "PERSONAL_DETAILS": "Your details",
+    "CUSTOMER_NUMBER": "Customer number:",
+    "SALUTATION": "Title:",
+    "FIRST_NAME": "First name:",
+    "LAST_NAME": "Last name:",
+    "PHONE": "Phone:",
+    "STREET": "Street:",
+    "STREET_NUMBER": "Street number:",
+    "CITY": "City:",
+    "COUNTRY": "Country:",
+    "POSTAL_CODE": "Postal code:",
+    "SUBSCRIPTION": "Subscription:",
+    "DESCRIPTION": "Description:",
+    "ACTIVE": "Active:",
+    "CREATED": "Created on:",
+    "CHANGE_USERNAME": "Change username",
+    "USERNAME": "Username:",
+    "CHANGE_EMAIL": "Change email address",
+    "CHANGE_PASSWORD": "Change password",
+    "LANGUAGES": "Your languages",
+    "NATIVE_LANGUAGE": "Your native language:",
+    "LEARNING_LANGUAGES": "Languages you’re learning:",
+    "SIGN_IN": "Sign-in",
+    "SIGNED_IN_WITH_EMAIL": "You’re signed in with the email address {{email}}.",
+    "DELETE_ACCOUNT": "Delete account",
+    "DELETE_ACCOUNT_DESCRIPTION": "Deleting your account will remove all your words, quizzes and categories. This action cannot be undone."
+  },
+  "EDIT_PROFILE": {
+    "TITLE": "Edit profile",
+    "SALUTATIONS": {
+      "MR": "Mr",
+      "MS": "Ms",
+      "OTHER": "Other"
+    },
+    "SAVED": "Your profile has been updated.",
+    "SAVE_ERROR": "We couldn't save your profile. Please try again.",
+    "INVALID_POSTCODE": "Enter at least one letter or digit and use no more than 20 characters. Spaces and hyphens are allowed."
+  },
+  "CHANGE_USERNAME": {
+    "DESCRIPTION": "Enter a new username.",
+    "NEW_USERNAME": "Your new username",
+    "PLACEHOLDER": "Username",
+    "FORMAT_ERROR": "Your username must be 4 to 10 characters long and contain no spaces.",
+    "SAVED": "Your username has been changed.",
+    "ERROR": "We couldn't change your username."
+  },
+  "CHANGE_EMAIL": {
+    "DESCRIPTION": "Enter the new email address you want to use to sign in.",
+    "NEW_EMAIL": "Your new email address",
+    "ERROR": "We couldn't change your email address."
+  },
+  "CHANGE_PASSWORD": {
+    "CURRENT_PASSWORD": "Current password",
+    "NEW_PASSWORD": "New password",
+    "REPEAT_NEW_PASSWORD": "Repeat new password",
+    "ERROR": "We couldn't change your password."
+  },
+  "DELETE_ACCOUNT": {
+    "PASSWORD_PROMPT": "Enter your password to delete your account.",
+    "IRREVERSIBLE": "This action cannot be undone.",
+    "ERROR": "We couldn't delete your account. Please try again.",
+    "SUPERUSER_ERROR": "A superuser account cannot be deleted."
+  },
   "VOCABULARY_CATEGORIES": {
     "ADD_CATEGORY": "+ Category",
     "ALL": "All",
@@ -145,7 +221,9 @@
     "LANGUAGE": "Language",
     "DESCRIPTION": "Organize your vocabulary by topics or themes.",
     "CATEGORY_NAME": "Category Name: ",
-    "CATEGORY_HINT": "Short, descriptive names work best for navigation."
+    "CATEGORY_HINT": "Short, descriptive names work best for navigation.",
+    "CREATED": "Category “{{categoryName}}” was added!",
+    "CREATE_ERROR": "The category could not be created."
   },
   "EDIT_CATEGORY": {
     "TITLE": "Edit Category",
@@ -222,7 +300,29 @@
     "EXAMPLE_SENTENCE": "Example Sentence (Optional)",
     "EXAMPLE_SENTENCE_PLACEHOLDER": "Her resilience after the setback was admirable.",
     "PRO_TIP": "Pro Tip",
-    "PRO_TIP_TEXT": "Adding an example sentence helps our AI generate better flashcard variations for your next study session."
+    "PRO_TIP_TEXT": "Adding an example sentence helps our AI generate better flashcard variations for your next study session.",
+    "SOURCE_WORD_PLACEHOLDER": "e.g. resilience",
+    "TARGET_WORD_PLACEHOLDER": "e.g. resiliencia",
+    "SELECT_CATEGORY": "Choose a category",
+    "CATEGORY_DIALOG_DESCRIPTION": "Enter a name for the category in your chosen target language.",
+    "MORE": "More",
+    "LESS": "Less",
+    "MEANING_TITLE": "Add another meaning?",
+    "MEANING_DESCRIPTION": "This word already has a translation.",
+    "SAVED": "Word “{{word}}” was added!",
+    "SAVE_ERROR": "The word could not be added.",
+    "SAVE_AND_ADD_ANOTHER": "Save and add another word"
+  },
+  "EDIT_WORD": {
+    "DESCRIPTION": "Here you can edit your word and its translation.",
+    "TARGET_TIP_PLACEHOLDER": "Sounds like “silence” at the end",
+    "SAVED": "Word “{{word}}” was updated!",
+    "SAVE_ERROR": "The word could not be updated.",
+    "LOAD_ERROR": "The word could not be loaded.",
+    "DELETE_TITLE": "Delete word?",
+    "DELETE_DESCRIPTION": "Are you sure you want to delete this word?",
+    "DELETE_ACTION": "Delete word",
+    "DELETED": "Word “{{word}}” was deleted!"
   },
   "ACTIVE_QUIZZES": {
     "ALL": "All",
@@ -373,7 +473,8 @@
     "CANCEL": "Cancel",
     "SAVE": "Save",
     "CHANGE": "Change",
-    "REMOVE": "Remove"
+    "ADD": "Add",
+    "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
     "WORD": "WORD",
@@ -418,6 +519,18 @@
     "CANCEL": "Cancel",
     "SUBMIT": "Send email",
     "CONFIRMATION": "Check your inbox for a password reset email."
+  },
+  "CONFIRMATION": {
+    "TITLE": "Confirmation",
+    "EMAIL_VERIFIED": "Your email address has been verified.",
+    "EMAIL_VERIFICATION_ERROR": "We couldn't verify your email address. Please try again.",
+    "INVALID_LINK_TITLE": "Invalid link",
+    "INVALID_LINK_DESCRIPTION": "This link is invalid or has expired.",
+    "VERIFICATION_LINK_SENT": "If there’s an unverified account with this email address, we’ve sent a new verification link.",
+    "PASSWORD_CHANGED": "Your password has been changed.",
+    "EMAIL_CHANGED": "Your email address has been changed.",
+    "ACCOUNT_DELETED": "Your account has been deleted.",
+    "CONTACT_SENT": "Thanks for your message!"
   },
   "VERIFY_EMAIL_REQUIRED": {
     "TITLE": "Verify your email",

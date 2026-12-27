@@ -61,7 +61,7 @@ function ResetPassword() {
 
     try {
       await resetPassword(formValues.password1, uid, token);
-      setConfirmationMessage("Dein Password wurde erfolgreich geändert.");
+      setConfirmationMessage("CONFIRMATION.PASSWORD_CHANGED");
       navigate("/confirmation");
       setFormValues(initialValues);
     } catch (error) {

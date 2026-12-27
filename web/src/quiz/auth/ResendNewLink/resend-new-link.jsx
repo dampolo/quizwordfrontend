@@ -30,9 +30,7 @@ function ResendNewLink() {
 
     try {
       await postResendVerification(formValues);
-      setConfirmationMessage(
-        "Falls für diese E-Mail-Adresse ein unbestätigtes Konto besteht, haben wir einen neuen Bestätigungslink gesendet.",
-      );
+      setConfirmationMessage("CONFIRMATION.VERIFICATION_LINK_SENT");
       navigate("/confirmation?redirect=false");
       setFormValues(initialValues);
     } catch (error) {

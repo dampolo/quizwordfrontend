@@ -29,7 +29,7 @@ afterEach(async () => {
 });
 
 // Shared setup for the remaining scenarios; selectors do not depend on labels.
-function renderLogin({ loading = false } = {}) {
+function renderLogin({ loading = false, initialUrl = "/login" } = {}) {
   const user = userEvent.setup();
   const login = vi.fn().mockResolvedValue(true);
   const navigate = vi.fn();
@@ -37,7 +37,7 @@ function renderLogin({ loading = false } = {}) {
   useNavigate.mockReturnValue(navigate);
 
   const { container } = render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[initialUrl]}>
       <LoginQuiz />
     </MemoryRouter>
   );
@@ -155,6 +155,16 @@ it("does not navigate when login returns false", async () => {
   expect(login).toHaveBeenCalledTimes(1);
   expect(login).toHaveBeenCalledWith("test@example.com", "StrongPass123!");
   expect(navigate).not.toHaveBeenCalled();
+});
+
+it("returns to the profile with the original language after signing in again", async () => {
+  const { navigate, submitCredentials } = renderLogin({
+    initialUrl: "/login?returnToProfile=true&language=2",
+  });
+
+  await submitCredentials();
+
+  expect(navigate).toHaveBeenCalledWith("/my-quiz/profile?language=2", { replace: true });
 });
 
 it("disables submission while authentication is loading", async () => {

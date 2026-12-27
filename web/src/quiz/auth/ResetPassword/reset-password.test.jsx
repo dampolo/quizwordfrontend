@@ -225,7 +225,7 @@ it("resets the password with route credentials and confirms success", async () =
   expect(resetPassword).toHaveBeenCalledTimes(1);
   expect(resetPassword).toHaveBeenCalledWith("StrongPass123!", "test-uid", "test-token");
   await waitFor(() => {
-    expect(setConfirmationMessage).toHaveBeenCalledWith("Dein Password wurde erfolgreich geändert.");
+    expect(setConfirmationMessage).toHaveBeenCalledWith("CONFIRMATION.PASSWORD_CHANGED");
     expect(navigate).toHaveBeenCalledWith("/confirmation");
     expect(password.value).toBe("");
     expect(repeatedPassword.value).toBe("");

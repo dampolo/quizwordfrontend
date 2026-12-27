@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import styles from "./change-profile-image.module.scss";
@@ -9,6 +10,12 @@ import PreLoader from "../../../../components/PreLoader/PreLoader";
 function ChangeProfileImage() {
   const [formErrors, setFormErrors] = useState({});
   const { profile, updateProfile } = useAuth();
+  const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const language = searchParams.get("language");
+  const profileUrl = language
+    ? `/my-quiz/profile?language=${encodeURIComponent(language)}`
+    : "/my-quiz/profile";
   const [loading, setLoading] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
   const [preview, setPreview] = useState(null);
@@ -73,6 +80,7 @@ function ChangeProfileImage() {
     try {
       await updateProfile(payload);
       toast.success("Das Profilbild wurde geändert.");
+      navigate(profileUrl);
     } catch (err) {
       const message =
         err.image?.[0] ||
@@ -99,7 +107,7 @@ function ChangeProfileImage() {
 
   return (
     <section className={styles["change-profile-image"]}>
-      <BackButton className="arrow-profile" to="/my-quiz/profile/" />
+      <BackButton className="arrow-profile" to={profileUrl} />
 
       <div className={styles["form-title"]}>
         <h1 className={styles["form-title-name"]}>Ändere deine Foto</h1>

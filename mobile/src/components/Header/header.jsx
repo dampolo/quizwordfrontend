@@ -1,4 +1,5 @@
 import { confirmContactRedirect } from "../../components/Contact/contact";
+import { languageNames } from '@quizword/shared/i18n';
 import { Link } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, useWindowDimensions, View } from 'react-native';
@@ -31,13 +32,13 @@ export default function Header() {
           <Link href="/help-desk" style={header.link}>{t('FOOTER.FAQ')}</Link>
           <Text accessibilityRole="link" onPress={confirmContactRedirect} style={header.link}>{t('FOOTER.CONTACT')}</Text>
         </View>}
-        {!compact && <View style={header.actions}>
+        <View style={header.actions}>
           <View style={header.languages} accessibilityLabel={t('MOBILE.LANGUAGE')}>
-            {['de', 'en'].map((language) => (
+            {Object.entries(languageNames).map(([language, name]) => (
               <Pressable
                 key={language}
                 accessibilityRole="button"
-                accessibilityLabel={language === 'de' ? 'Deutsch' : 'English'}
+                accessibilityLabel={name}
                 accessibilityState={{ selected: i18n.resolvedLanguage === language }}
                 onPress={() => i18n.changeLanguage(language)}
               >
@@ -47,12 +48,14 @@ export default function Header() {
               </Pressable>
             ))}
           </View>
-          <Link href="https://quiz-word.com/create-account" asChild>
-            <Pressable accessibilityRole="link" style={header.registerButton}>
-              {({ pressed }) => <Text style={[header.registerButtonText, pressed && styles.pressed]}>{t('WEBSITE.HERO.REGISTER')}</Text>}
-            </Pressable>
-          </Link>
-        </View>}
+          {!compact && (
+            <Link href="https://quiz-word.com/create-account" asChild>
+              <Pressable accessibilityRole="link" style={header.registerButton}>
+                {({ pressed }) => <Text style={[header.registerButtonText, pressed && styles.pressed]}>{t('WEBSITE.HERO.REGISTER')}</Text>}
+              </Pressable>
+            </Link>
+          )}
+        </View>
       </View>
     </View>
   );

@@ -390,9 +390,8 @@
     "CANCEL": "Abbrechen",
     "SAVE": "Speichern",
     "CHANGE": "Ändern",
-    "REMOVE": "Entfernen",
     "ADD": "Hinzufügen",
-    "DELETE": "Löschen"
+    "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
     "WORD": "WORT",

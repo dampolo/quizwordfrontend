@@ -400,9 +400,8 @@
     "CANCEL": "Anuluj",
     "SAVE": "Zapisz",
     "CHANGE": "Zmień",
-    "REMOVE": "Usuń",
     "ADD": "Dodaj",
-    "DELETE": "Usuń"
+    "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
     "WORD": "SŁOWO",

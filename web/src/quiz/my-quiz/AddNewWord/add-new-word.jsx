@@ -1,6 +1,11 @@
 import useVocabulary from "../../../context/vocabulary/useVocabulary";
 import { useState, useEffect, useEffectEvent } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import {
+  Link,
+  useNavigate,
+  useLocation,
+  useSearchParams,
+} from "react-router-dom";
 import FormDialog from "../../../components/FormDialog/FormDialog";
 import BackButton from "../../../components/BackButton/BackButton";
 import PreLoader from "../../../components/PreLoader/PreLoader";
@@ -33,6 +38,10 @@ export default function AddNewWord() {
   const [createdCategory, setCreatedCategory] = useState(null);
   const [moreSource, setMoreSource] = useState(false);
   const [moreTarget, setMoreTarget] = useState(false);
+  const [searchParams] = useSearchParams();
+  const language = new URLSearchParams(searchParams);
+  language.get("language");
+  const returnTo = `/my-quiz/all-words?${language}`
 
   const { t } = useTranslation();
 
@@ -71,10 +80,9 @@ export default function AddNewWord() {
 
     try {
       const data = await createConcept(getConceptPayload());
-      
+
       // Confirmation needed
       if (data.requires_confirmation) {
-        
         openDialog({
           title: "Weitere Bedeutung hinzufügen?",
           description: "Für dieses Wort existiert bereits eine Übersetzung.",
@@ -138,7 +146,6 @@ export default function AddNewWord() {
         allow_new_meaning: true,
       };
 
-      
       await createConcept(newFormData);
 
       toast.success(
@@ -267,7 +274,7 @@ export default function AddNewWord() {
 
   return (
     <section className={styles["add-word-page"]}>
-      <BackButton to="/my-quiz/all-words/" />
+      <BackButton to={returnTo} />
       <header className={styles["page-header"]}>
         <div>
           <h1>Neues Wort hinzufügen</h1>
@@ -503,7 +510,9 @@ export default function AddNewWord() {
 
         <hr />
 
-        <div className={`${styles["action-buttons"]} ${styles["word-action-buttons"]}`}>
+        <div
+          className={`${styles["action-buttons"]} ${styles["word-action-buttons"]}`}
+        >
           <Link
             to="/my-quiz/all-words"
             className={`${styles["main-quiz-button-cancel"]} ${styles["cancel-btn"]}`}
@@ -516,7 +525,11 @@ export default function AddNewWord() {
           >
             {t("BUTTONS.SAVE")}
           </button>
-          <Tooltip title="Speicher und neues Wort hinzüfugen" placement="top" arrow>
+          <Tooltip
+            title="Speicher und neues Wort hinzüfugen"
+            placement="top"
+            arrow
+          >
             <button
               type="submit"
               value="add-another"

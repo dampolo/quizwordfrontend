@@ -47,7 +47,7 @@ function Profile() {
   const [searchParams] = useSearchParams();
   const language = new URLSearchParams(searchParams);
   language.get("language")
-  
+
   const locale = i18n.resolvedLanguage;
 
   const returnTo = `/my-quiz/all-words?${language}`
@@ -138,7 +138,7 @@ function Profile() {
           }
         />
         <EditButton
-          to="/my-quiz/edit-profile"
+          to={`/my-quiz/edit-profile?${language}`}
           className={styles["edit-button"]}
         />
       </div>

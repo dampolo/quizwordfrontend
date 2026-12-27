@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../../../context/auth/useAuth";
 import useVocabulary from "../../../../context/vocabulary/useVocabulary";
@@ -44,7 +44,13 @@ function Profile() {
   const { t, i18n } = useTranslation();
   const { user, profile, getProfile } = useAuth();
   const { userLanguages, nativeLanguage } = useVocabulary();
+  const [searchParams] = useSearchParams();
+  const language = new URLSearchParams(searchParams);
+  language.get("language")
+  
   const locale = i18n.resolvedLanguage;
+
+  const returnTo = `/my-quiz/all-words?${language}`
 
   useEffect(() => {
     getProfile();
@@ -73,7 +79,7 @@ function Profile() {
           </Link>
         </>
       )}
-      <BackButton to="/my-quiz/all-words/" label={t("MOBILE.GO_BACK")} />
+      <BackButton to={returnTo} label={t("MOBILE.GO_BACK")} />
       <h1 className={styles["title"]}>{t("PROFILE.TITLE")}</h1>
 
       {/* IMAGE */}

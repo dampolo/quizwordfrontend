@@ -45,12 +45,11 @@ function Profile() {
   const { user, profile, getProfile } = useAuth();
   const { userLanguages, nativeLanguage } = useVocabulary();
   const [searchParams] = useSearchParams();
-  const language = new URLSearchParams(searchParams);
-  language.get("language")
+  const language = searchParams.get("language");
+  const languageParam = language ? `language=${encodeURIComponent(language)}` : "";
+  const languageSearch = languageParam ? `?${languageParam}` : "";
 
   const locale = i18n.resolvedLanguage;
-
-  const returnTo = `/my-quiz/all-words?${language}`
 
   useEffect(() => {
     getProfile();
@@ -79,7 +78,7 @@ function Profile() {
           </Link>
         </>
       )}
-      <BackButton to={returnTo} label={t("MOBILE.GO_BACK")} />
+      <BackButton to={`/my-quiz/all-words?${searchParams}`} label={t("MOBILE.GO_BACK")} />
       <h1 className={styles["title"]}>{t("PROFILE.TITLE")}</h1>
 
       {/* IMAGE */}
@@ -97,7 +96,7 @@ function Profile() {
           }
         />
         <EditButton
-          to="/my-quiz/change-profile-image"
+          to={`/my-quiz/change-profile-image${languageSearch}`}
           className={styles["edit-button"]}
         />
       </div>
@@ -138,7 +137,7 @@ function Profile() {
           }
         />
         <EditButton
-          to={`/my-quiz/edit-profile?${language}`}
+          to={`/my-quiz/edit-profile${languageSearch}`}
           className={styles["edit-button"]}
         />
       </div>
@@ -147,7 +146,7 @@ function Profile() {
       <div className={styles["profile-user__card"]}>
         <InfoRow label={t("PROFILE.USERNAME")} value={profile.username} />
         <EditButton
-          to="/my-quiz/change-username"
+          to={`/my-quiz/change-username${languageSearch}`}
           className={styles["edit-button"]}
         />
       </div>
@@ -156,7 +155,7 @@ function Profile() {
       <div className={styles["profile-user__card"]}>
         <InfoRow label={`${t("LOGIN.EMAIL")}:`} value={profile.email} />
         <EditButton
-          to="/my-quiz/change-email"
+          to={`/my-quiz/change-email${languageSearch}`}
           className={styles["edit-button"]}
         />
       </div>
@@ -169,7 +168,7 @@ function Profile() {
           type="password"
         />
         <EditButton
-          to="/my-quiz/change-password"
+          to={`/my-quiz/change-password${languageSearch}`}
           className={styles["edit-button"]}
         />
       </div>
@@ -198,7 +197,7 @@ function Profile() {
           </ul>
         </div>
         <EditButton
-          to={`/my-quiz/edit-languages?redirect=true`}
+          to={`/my-quiz/edit-languages?redirect=true${languageParam ? `&${languageParam}` : ""}`}
           className={styles["edit-button"]}
         />
       </div>

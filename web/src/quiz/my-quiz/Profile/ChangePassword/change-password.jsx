@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import styles from "./change-password.module.scss";
 import { useAuth } from "../../../../context/auth/useAuth";
@@ -11,6 +11,12 @@ import PreLoader from "../../../../components/PreLoader/PreLoader";
 function ChangePassword() {
   const { t } = useTranslation();
   const { postChangePassword, setConfirmationMessage, logout } = useAuth();
+  const [searchParams] = useSearchParams();
+  const language = searchParams.get("language");
+  const languageParam = language ? `language=${encodeURIComponent(language)}` : "";
+  const profileUrl = languageParam
+    ? `/my-quiz/profile?${languageParam}`
+    : "/my-quiz/profile";
 
   const initialValues = {
     old_password: "",
@@ -72,7 +78,7 @@ function ChangePassword() {
       setConfirmationMessage("CONFIRMATION.PASSWORD_CHANGED");
       toast.success(t("CONFIRMATION.PASSWORD_CHANGED"));
       logout();
-      navigate("/confirmation?redirect=true");
+      navigate(`/confirmation?returnToProfile=true${languageParam ? `&${languageParam}` : ""}`);
       setFormValues(initialValues);
     } catch (error) {
       const message =
@@ -110,7 +116,7 @@ function ChangePassword() {
     <section className={styles["change-password-customer"]}>
       <BackButton
         className="arrow-profile"
-        to="/my-quiz/profile/"
+        to={profileUrl}
         label={t("CHOOSE_LANGUAGES.BACK_TO_PROFILE")}
       />
 

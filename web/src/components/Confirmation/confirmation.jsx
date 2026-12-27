@@ -14,6 +14,12 @@ function Confirmation() {
   const { uidb64, token } = useParams();
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get("redirect") === "true";
+  const returnToProfile = searchParams.get("returnToProfile") === "true";
+  const language = searchParams.get("language");
+  const languageParam = language ? `&language=${encodeURIComponent(language)}` : "";
+  const loginUrl = returnToProfile
+    ? `/login?returnToProfile=true${languageParam}`
+    : "/login";
 
   const verify = useEffectEvent(async (uidb64, token) => {
     await verifyEmail(uidb64, token);
@@ -64,7 +70,7 @@ function Confirmation() {
   return (
     <main className={styles["confirmation"]}>
       <section className={styles["content"]}>
-        {redirect && <BackButton to="/login" label={t("CREATE_ACCOUNT.BACK_TO_LOGIN")} />}
+        {redirect && <BackButton to={loginUrl} label={t("CREATE_ACCOUNT.BACK_TO_LOGIN")} />}
 
         <div className={styles["title"]}>
           <h1 className={styles["heading"]}>{t("CONFIRMATION.TITLE")}</h1>
@@ -80,7 +86,7 @@ function Confirmation() {
               </Link>
             </>
           ) : (
-            <Link className={styles["link"]} to="/login">
+            <Link className={styles["link"]} to={loginUrl}>
               {t("LOGIN.SUBMIT")}
             </Link>
           )}

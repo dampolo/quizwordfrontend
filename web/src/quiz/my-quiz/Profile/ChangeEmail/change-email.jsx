@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import styles from "./change-email.module.scss";
@@ -16,6 +16,12 @@ function ChangeEmail() {
   const [formErrors, setFormErrors] = useState({});
   const { postChangeEmail, loading, setConfirmationMessage, logout } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const language = searchParams.get("language");
+  const languageParam = language ? `language=${encodeURIComponent(language)}` : "";
+  const profileUrl = languageParam
+    ? `/my-quiz/profile?${languageParam}`
+    : "/my-quiz/profile";
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -41,7 +47,7 @@ function ChangeEmail() {
     try {
       await postChangeEmail(payload);
       setConfirmationMessage("CONFIRMATION.EMAIL_CHANGED");
-      navigate("/confirmation");
+      navigate(`/confirmation?returnToProfile=true${languageParam ? `&${languageParam}` : ""}`);
       await logout()
     } catch (err) {
       const message =
@@ -80,7 +86,7 @@ function ChangeEmail() {
     <section className={styles["change-email-customer"]}>
       <BackButton
         className="arrow-profile"
-        to="/my-quiz/profile/"
+        to={profileUrl}
         label={t("CHOOSE_LANGUAGES.BACK_TO_PROFILE")}
       />
 

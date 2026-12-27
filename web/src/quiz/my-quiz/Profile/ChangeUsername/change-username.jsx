@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 
 import styles from "./change-username.module.scss";
@@ -15,6 +15,11 @@ function ChangeUsername() {
   const [formErrors, setFormErrors] = useState({});
   const { patchChangeUsername } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const language = searchParams.get("language");
+  const profileUrl = language
+    ? `/my-quiz/profile?language=${encodeURIComponent(language)}`
+    : "/my-quiz/profile";
   const [loading, setLoading] = useState(false);
 
   function handleChange(e) {
@@ -44,7 +49,7 @@ function ChangeUsername() {
       await patchChangeUsername(payload);
       toast.success(t("CHANGE_USERNAME.SAVED"));
 
-      navigate("/my-quiz/profile");
+      navigate(profileUrl);
     } catch (err) {
       const message = err.response?.username?.[0] || t("CHANGE_USERNAME.ERROR");
 
@@ -69,7 +74,7 @@ function ChangeUsername() {
     <section className={styles["change-username"]}>
       <BackButton
         className="arrow-profile"
-        to="/my-quiz/profile/"
+        to={profileUrl}
         label={t("CHOOSE_LANGUAGES.BACK_TO_PROFILE")}
       />
 

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import styles from "./edit-profile.module.scss";
 import { useAuth } from "../../../../context/auth/useAuth";
@@ -81,6 +81,11 @@ function EditProfile() {
   const { profile, updateProfile } = useAuth();
   const [errors, setErrors] = useState({});
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const language = searchParams.get("language");
+  const profileUrl = language
+    ? `/my-quiz/profile?language=${encodeURIComponent(language)}`
+    : "/my-quiz/profile";
 
   const [form, setForm] = useState({
     id: "",
@@ -134,9 +139,7 @@ function EditProfile() {
       setErrors({});
       await updateProfile(form);
       toast.success(t("EDIT_PROFILE.SAVED"));
-      navigate(
-        `/my-quiz/profile`,
-      );
+      navigate(profileUrl);
     } catch (error) {
       toast.error(t("EDIT_PROFILE.SAVE_ERROR"));
       if (error.response?.data) {
@@ -160,7 +163,7 @@ function EditProfile() {
       <h1 className={styles["title"]}>{t("EDIT_PROFILE.TITLE")}</h1>
 
       <form className={styles["edit-profile__card"]} onSubmit={handleSubmit}>
-        <BackButton to="/my-quiz/profile/" label={t("MOBILE.GO_BACK")} />
+        <BackButton to={profileUrl} label={t("MOBILE.GO_BACK")} />
         <InfoRow
           label={t("PROFILE.CUSTOMER_NUMBER")}
           value={profile.customer_number}
@@ -277,7 +280,7 @@ function EditProfile() {
           isReadOnly
         />      
         <div className="action-buttons">
-          <Link to="/my-quiz/profile" className="main-quiz-button-cancel">
+          <Link to={profileUrl} className="main-quiz-button-cancel">
             {t("MOBILE.GO_BACK")}
           </Link>
           <button type="submit" className="main-quiz-button">

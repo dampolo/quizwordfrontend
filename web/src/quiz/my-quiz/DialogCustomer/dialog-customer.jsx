@@ -14,7 +14,11 @@ function DialogCustomer({ setIsProfileVisible }) {
     e.preventDefault();
     e.stopPropagation();
     setIsProfileVisible(false);
-    navigate(`/my-quiz/profile?language=${language}`);
+    navigate(
+      language
+        ? `/my-quiz/profile?language=${encodeURIComponent(language)}`
+        : "/my-quiz/profile",
+    );
   }
 
   async function logOut() {

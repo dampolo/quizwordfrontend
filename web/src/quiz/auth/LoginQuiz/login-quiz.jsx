@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../../../context/auth/useAuth";
 import PreLoader from "../../../components/PreLoader/PreLoader";
 import { toast } from "react-toastify";
@@ -16,6 +16,7 @@ function LoginQuiz() {
   const [formErrors, setFormErrors] = useState({});
   const { login, loginWithGoogle, loading } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -38,7 +39,15 @@ function LoginQuiz() {
       const response = await login(formValues.email, formValues.password);
       if (!response) return;
 
-      navigate("/my-quiz/all-words");
+      if (searchParams.get("returnToProfile") === "true") {
+        const language = searchParams.get("language");
+        const profileUrl = language
+          ? `/my-quiz/profile?language=${encodeURIComponent(language)}`
+          : "/my-quiz/profile";
+        navigate(profileUrl, { replace: true });
+      } else {
+        navigate("/my-quiz/all-words");
+      }
     } catch (err) {
       const message = err.response?.detail;
 

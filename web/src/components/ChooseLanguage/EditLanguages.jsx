@@ -16,6 +16,10 @@ function EditLanguages() {
 
   const [searchParams] = useSearchParams();
   const redirect = searchParams.get("redirect") === "true";
+  const language = searchParams.get("language");
+  const profileUrl = language
+    ? `/my-quiz/profile?language=${encodeURIComponent(language)}`
+    : "/my-quiz/profile";
   const [nativeLanguage, setNativeLanguage] = useState("");
   const [learningLanguages, setLearningLanguages] = useState([]);
 
@@ -61,7 +65,7 @@ function EditLanguages() {
 
       toast.success(t("CHOOSE_LANGUAGES.SAVED"));
       if (redirect) {
-        navigate("/my-quiz/profile/");
+        navigate(profileUrl);
       } else {
         navigate(`/my-quiz/all-words?language=${learningLanguages[0]}`);
       }
@@ -81,7 +85,7 @@ function EditLanguages() {
       <div className="main-content-customer choose-languages">
         <BackButton
           className="arrow-profile"
-          to="/my-quiz/profile/"
+          to={profileUrl}
           label={t("CHOOSE_LANGUAGES.BACK_TO_PROFILE")}
         />
 

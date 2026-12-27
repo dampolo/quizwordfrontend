@@ -18,10 +18,13 @@ function NavbarCustomer() {
     ? `/my-quiz/all-words?language=${languageUrl}`
     : "/my-quiz/all-words";
 
+  const addNewWordUrl = languageUrl
+    ? `/my-quiz/add-new-word?language=${languageUrl}`
+    : "/my-quiz/add-new-word";
+
   const quizzesUrl = languageUrl
     ? `/my-quiz/all-quizzes?language=${languageUrl}`
     : "/my-quiz/all-quizzes";
-
 
   return (
     <ul className={styles["navbar-customer"]}>
@@ -36,7 +39,9 @@ function NavbarCustomer() {
             src="/assets/categories-icon.svg"
             alt=""
           />
-          <span className={styles["nav-link-text"]}>{t("NAVBAR.CATEGORIES")}</span>
+          <span className={styles["nav-link-text"]}>
+            {t("NAVBAR.CATEGORIES")}
+          </span>
         </NavLink>
       </li>
 
@@ -46,13 +51,15 @@ function NavbarCustomer() {
           className={({ isActive }) => (isActive ? styles["active"] : "")}
         >
           <img width={24} height={24} src="/assets/words.svg" alt="" />
-          <span className={styles["nav-link-text"]}>{t("NAVBAR.ALL_WORDS")}</span>
+          <span className={styles["nav-link-text"]}>
+            {t("NAVBAR.ALL_WORDS")}
+          </span>
         </NavLink>
       </li>
 
       <li className={styles["add-new-word"]}>
         <NavLink
-          to="/my-quiz/add-new-word"
+          to={addNewWordUrl}
           className={({ isActive }) => (isActive ? styles["active"] : "")}
         >
           <img width={24} height={24} src="/assets/add.svg" alt="" />
@@ -71,9 +78,14 @@ function NavbarCustomer() {
       </li>
 
       <li>
-        <NavLink to="/my-quiz/translation" className={({ isActive }) => (isActive ? styles["active"] : "")}>
+        <NavLink
+          to="/my-quiz/translation"
+          className={({ isActive }) => (isActive ? styles["active"] : "")}
+        >
           <img width={24} height={24} src="/assets/translate.svg" alt="" />
-          <span className={styles["nav-link-text"]}>{t("NAVBAR.TRANSLATOR")}</span>
+          <span className={styles["nav-link-text"]}>
+            {t("NAVBAR.TRANSLATOR")}
+          </span>
         </NavLink>
       </li>
     </ul>

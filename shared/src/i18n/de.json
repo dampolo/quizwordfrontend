@@ -220,7 +220,9 @@
     "LANGUAGE": "Sprache",
     "DESCRIPTION": "Organisiere deine Vokabeln nach Themen oder Bereichen.",
     "CATEGORY_NAME": "Kategoriename:",
-    "CATEGORY_HINT": "Kurze, aussagekräftige Namen eignen sich am besten für die Navigation."
+    "CATEGORY_HINT": "Kurze, aussagekräftige Namen eignen sich am besten für die Navigation.",
+    "CREATED": "Kategorie „{{categoryName}}“ wurde hinzugefügt!",
+    "CREATE_ERROR": "Die Kategorie konnte nicht erstellt werden."
   },
   "EDIT_CATEGORY": {
     "TITLE": "Neue Kategorie",
@@ -297,7 +299,29 @@
     "EXAMPLE_SENTENCE": "Beispielsatz (Optional)",
     "EXAMPLE_SENTENCE_PLACEHOLDER": "Ihre Widerstandsfähigkeit nach dem Rückschlag war bewundernswert.",
     "PRO_TIP": "Profi-Tipp",
-    "PRO_TIP_TEXT": "Ein Beispielsatz hilft unserer KI dabei, bessere Karteikartenvarianten für deine nächste Lerneinheit zu erstellen."
+    "PRO_TIP_TEXT": "Ein Beispielsatz hilft unserer KI dabei, bessere Karteikartenvarianten für deine nächste Lerneinheit zu erstellen.",
+    "SOURCE_WORD_PLACEHOLDER": "z. B. Widerstandsfähigkeit",
+    "TARGET_WORD_PLACEHOLDER": "z. B. resiliencia",
+    "SELECT_CATEGORY": "Wähle eine Kategorie",
+    "CATEGORY_DIALOG_DESCRIPTION": "Gib einen Namen für die Kategorie in deiner gewählten Zielsprache ein.",
+    "MORE": "Mehr",
+    "LESS": "Weniger",
+    "MEANING_TITLE": "Weitere Bedeutung hinzufügen?",
+    "MEANING_DESCRIPTION": "Für dieses Wort existiert bereits eine Übersetzung.",
+    "SAVED": "Wort „{{word}}“ wurde hinzugefügt!",
+    "SAVE_ERROR": "Das Wort konnte nicht hinzugefügt werden.",
+    "SAVE_AND_ADD_ANOTHER": "Speichern und ein weiteres Wort hinzufügen"
+  },
+  "EDIT_WORD": {
+    "DESCRIPTION": "Hier kannst du dein Wort und seine Übersetzung bearbeiten.",
+    "TARGET_TIP_PLACEHOLDER": "Das Ende klingt wie das englische Wort „silence“",
+    "SAVED": "Wort „{{word}}“ wurde geändert!",
+    "SAVE_ERROR": "Das Wort konnte nicht geändert werden.",
+    "LOAD_ERROR": "Das Wort konnte nicht geladen werden.",
+    "DELETE_TITLE": "Wort löschen?",
+    "DELETE_DESCRIPTION": "Möchtest du dieses Wort wirklich löschen?",
+    "DELETE_ACTION": "Wort löschen",
+    "DELETED": "Wort „{{word}}“ wurde gelöscht!"
   },
   "ACTIVE_QUIZZES": {
     "ALL": "Alle",
@@ -366,7 +390,9 @@
     "CANCEL": "Abbrechen",
     "SAVE": "Speichern",
     "CHANGE": "Ändern",
-    "REMOVE": "Entfernen"
+    "REMOVE": "Entfernen",
+    "ADD": "Hinzufügen",
+    "DELETE": "Löschen"
   },
   "QUIZ_RESULTS": {
     "WORD": "WORT",

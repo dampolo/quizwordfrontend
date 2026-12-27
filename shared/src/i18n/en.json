@@ -220,7 +220,9 @@
     "LANGUAGE": "Language",
     "DESCRIPTION": "Organize your vocabulary by topics or themes.",
     "CATEGORY_NAME": "Category Name: ",
-    "CATEGORY_HINT": "Short, descriptive names work best for navigation."
+    "CATEGORY_HINT": "Short, descriptive names work best for navigation.",
+    "CREATED": "Category “{{categoryName}}” was added!",
+    "CREATE_ERROR": "The category could not be created."
   },
   "EDIT_CATEGORY": {
     "TITLE": "Edit Category",
@@ -297,7 +299,29 @@
     "EXAMPLE_SENTENCE": "Example Sentence (Optional)",
     "EXAMPLE_SENTENCE_PLACEHOLDER": "Her resilience after the setback was admirable.",
     "PRO_TIP": "Pro Tip",
-    "PRO_TIP_TEXT": "Adding an example sentence helps our AI generate better flashcard variations for your next study session."
+    "PRO_TIP_TEXT": "Adding an example sentence helps our AI generate better flashcard variations for your next study session.",
+    "SOURCE_WORD_PLACEHOLDER": "e.g. resilience",
+    "TARGET_WORD_PLACEHOLDER": "e.g. resiliencia",
+    "SELECT_CATEGORY": "Choose a category",
+    "CATEGORY_DIALOG_DESCRIPTION": "Enter a name for the category in your chosen target language.",
+    "MORE": "More",
+    "LESS": "Less",
+    "MEANING_TITLE": "Add another meaning?",
+    "MEANING_DESCRIPTION": "This word already has a translation.",
+    "SAVED": "Word “{{word}}” was added!",
+    "SAVE_ERROR": "The word could not be added.",
+    "SAVE_AND_ADD_ANOTHER": "Save and add another word"
+  },
+  "EDIT_WORD": {
+    "DESCRIPTION": "Here you can edit your word and its translation.",
+    "TARGET_TIP_PLACEHOLDER": "Sounds like “silence” at the end",
+    "SAVED": "Word “{{word}}” was updated!",
+    "SAVE_ERROR": "The word could not be updated.",
+    "LOAD_ERROR": "The word could not be loaded.",
+    "DELETE_TITLE": "Delete word?",
+    "DELETE_DESCRIPTION": "Are you sure you want to delete this word?",
+    "DELETE_ACTION": "Delete word",
+    "DELETED": "Word “{{word}}” was deleted!"
   },
   "ACTIVE_QUIZZES": {
     "ALL": "All",
@@ -366,7 +390,9 @@
     "CANCEL": "Cancel",
     "SAVE": "Save",
     "CHANGE": "Change",
-    "REMOVE": "Remove"
+    "REMOVE": "Remove",
+    "ADD": "Add",
+    "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
     "WORD": "WORD",

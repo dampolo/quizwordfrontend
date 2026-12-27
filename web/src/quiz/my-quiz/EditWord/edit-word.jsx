@@ -90,12 +90,12 @@ export default function EditWord() {
     e.preventDefault();
     try {
       await updateWord(Number(id), formData);
-      toast.success(`Wort "${formData.translations[1].word}" wurde geändert!`);
+      toast.success(t("EDIT_WORD.SAVED", { word: formData.translations[1].word }));
       finishSave();
     } catch (err) {
       console.error(err);
 
-      const message = err.language || "Failed to update the word.";
+      const message = err.language || t("EDIT_WORD.SAVE_ERROR");
 
       toast.error(message);
     }
@@ -137,10 +137,10 @@ export default function EditWord() {
 
   function handleDelete() {
     openDialog({
-      title: "Löschen?",
-      description: "Bist du sicher?",
-      confirmText: "Löschen",
-      cancelText: "Abbrechen",
+      title: t("EDIT_WORD.DELETE_TITLE"),
+      description: t("EDIT_WORD.DELETE_DESCRIPTION"),
+      confirmText: t("BUTTONS.DELETE"),
+      cancelText: t("BUTTONS.CANCEL"),
       confirmButtonClass: "main-quiz-button",
       cancelButtonClass: "main-quiz-button-cancel",
 
@@ -151,7 +151,7 @@ export default function EditWord() {
   async function deleteCurrentWord() {
     try {
       await deleteWord(Number(targetWord));
-      toast.success(`Wort "${formData.translations[1].word}" wurde gelöscht!`);
+      toast.success(t("EDIT_WORD.DELETED", { word: formData.translations[1].word }));
       navigate(
         `/my-quiz/all-words?language=${formData.translations[1].language}`,
       );
@@ -176,7 +176,7 @@ export default function EditWord() {
       } catch (err) {
         if (!ignore) {
           console.error(err);
-          toast.error("Das Wort konnte nicht geladen werden.");
+          toast.error(t("EDIT_WORD.LOAD_ERROR"));
         }
       }
     }
@@ -201,7 +201,7 @@ export default function EditWord() {
   if (loading) {
     return (
       <div className={styles["show-container"]}>
-        <PreLoader />
+        <PreLoader label={t("LOGIN.LOADING")} />
       </div>
     );
   }
@@ -210,6 +210,7 @@ export default function EditWord() {
     <section className={styles["add-word-page"]}>
       <BackButton
         to={returnTo}
+        label={t("MOBILE.GO_BACK")}
         onClick={(event) => {
           event.preventDefault();
           finishSave();
@@ -217,8 +218,8 @@ export default function EditWord() {
       />
       <header className={styles["page-header"]}>
         <div>
-          <h1>Edit Dein Word</h1>
-          <p>You can edit and adjust your word</p>
+          <h1>{t("ACTIVE_QUIZZES.EDIT_WORD")}</h1>
+          <p>{t("EDIT_WORD.DESCRIPTION")}</p>
         </div>
       </header>
 
@@ -228,7 +229,7 @@ export default function EditWord() {
             className={`${styles["form-group"]} ${styles["category-group"]}`}
           >
             <label htmlFor="category">
-              Kategorie <span>*</span>
+              {t("YOUR_VOCABULARY.CATEGORY")} <span>*</span>
             </label>
 
             <select
@@ -236,7 +237,7 @@ export default function EditWord() {
               value={formData.translations[1].category_id ?? ""}
               onChange={(e) => handleChange(1, e)}
             >
-              <option value="">Wähle Kategorie</option>
+              <option value="">{t("ADD_NEW_WORD.SELECT_CATEGORY")}</option>
               {categories.map((category) => (
                 <option key={category.category_id} value={category.category_id}>
                   {category.category_name}
@@ -257,28 +258,28 @@ export default function EditWord() {
             >
               <div className={styles["panel-title"]}>
                 <span></span>
-                <strong>SOURCE WORD</strong>
+                <strong>{t("ADD_NEW_WORD.SOURCE_WORD")}</strong>
               </div>
               <div className={styles["source_word-contianer"]}>
                 <div className={styles["source_word-input"]}>
                   <label htmlFor="source_word">
-                    Term <span>*</span>
+                    {t("ADD_NEW_WORD.TERM")} <span>*</span>
                   </label>
                   <input
                     name="word"
                     value={formData.translations[0].word}
                     onChange={(e) => handleChange(0, e)}
-                    placeholder="e.g. Resilience"
+                    placeholder={t("ADD_NEW_WORD.SOURCE_WORD_PLACEHOLDER")}
                     autoComplete="off"
                     required
                   />
                 </div>
 
                 <div className={styles["source_word-lang"]}>
-                  <label htmlFor="language">Lang:</label>
+                  <label htmlFor="language">{t("ADD_NEW_WORD.LANGUAGE")}:</label>
 
                   <select value={nativeLanguage?.id || ""} disabled>
-                    <option value="">Wähle Sprache</option>
+                    <option value="">{t("TRANSLATOR.SELECT_LANGUAGE")}</option>
 
                     {nativeLanguage && (
                       <option value={nativeLanguage.id}>
@@ -293,24 +294,24 @@ export default function EditWord() {
                 htmlFor="source_tip"
                 className={moreSource ? "" : styles["source_tip"]}
               >
-                Tip (Optional)
+                {t("ADD_NEW_WORD.TIP")}
               </label>
               <input
                 type="text"
                 name="tip"
                 value={formData.translations[0].tip}
                 onChange={(e) => handleChange(0, e)}
-                placeholder="Visualize a spring bouncing back"
+                placeholder={t("ADD_NEW_WORD.TIP_PLACEHOLDER")}
               />
 
               <label htmlFor="source_sentence">
-                Example Sentence (Optional)
+                {t("ADD_NEW_WORD.EXAMPLE_SENTENCE")}
               </label>
               <textarea
                 name="sentence"
                 value={formData.translations[0].sentence}
                 onChange={(e) => handleChange(0, e)}
-                placeholder="Her resilience after the setback was admirable."
+                placeholder={t("ADD_NEW_WORD.EXAMPLE_SENTENCE_PLACEHOLDER")}
               />
             </div>
             <div className={styles["button-container"]}>
@@ -320,7 +321,7 @@ export default function EditWord() {
                   type="button"
                   onClick={() => setMoreSource((prev) => !prev)}
                 >
-                  mehr
+                  {t("ADD_NEW_WORD.MORE")}
                 </button>
               ) : (
                 <button
@@ -328,7 +329,7 @@ export default function EditWord() {
                   type="button"
                   onClick={() => setMoreSource((prev) => !prev)}
                 >
-                  weniger
+                  {t("ADD_NEW_WORD.LESS")}
                 </button>
               )}
             </div>
@@ -346,25 +347,25 @@ export default function EditWord() {
             >
               <div className={styles["panel-title"]}>
                 <span></span>
-                <strong>TARGET WORD</strong>
+                <strong>{t("ADD_NEW_WORD.TARGET_WORD")}</strong>
               </div>
               <div className={styles["target_word-contianer"]}>
                 <div className={styles["target_word-input"]}>
                   <label htmlFor="target_word">
-                    Translation <span>*</span>
+                    {t("TRANSLATOR.RESULT")} <span>*</span>
                   </label>
                   <input
                     type="text"
                     name="word"
                     value={formData.translations[1].word || ""}
                     onChange={(e) => handleChange(1, e)}
-                    placeholder="e.g. Resiliencia"
+                    placeholder={t("ADD_NEW_WORD.TARGET_WORD_PLACEHOLDER")}
                     autoComplete="off"
                     required
                   />
                 </div>
                 <div className={styles["target_word-lang"]}>
-                  <label htmlFor="language">Lang:</label>
+                  <label htmlFor="language">{t("ADD_NEW_WORD.LANGUAGE")}:</label>
 
                   <select
                     name="language"
@@ -372,7 +373,7 @@ export default function EditWord() {
                     onChange={(e) => handleChange(1, e)}
                     required
                   >
-                    <option value="">Wähle</option>
+                    <option value="">{t("TRANSLATOR.SELECT_LANGUAGE")}</option>
                     {userLanguages.map((lang) => (
                       <option key={lang.id} value={lang.id}>
                         {lang.language_name}
@@ -386,25 +387,25 @@ export default function EditWord() {
                 htmlFor="target_tip"
                 className={moreTarget ? "" : styles["target_tip"]}
               >
-                Tip (Optional)
+                {t("ADD_NEW_WORD.TIP")}
               </label>
               <input
                 type="text"
                 name="tip"
                 value={formData.translations[1].tip}
                 onChange={(e) => handleChange(1, e)}
-                placeholder="Sounds like 'silence' at the end"
+                placeholder={t("EDIT_WORD.TARGET_TIP_PLACEHOLDER")}
                 autoComplete="off"
               />
 
               <label htmlFor="target_sentence">
-                Example Sentence (Optional)
+                {t("ADD_NEW_WORD.EXAMPLE_SENTENCE")}
               </label>
               <textarea
                 name="sentence"
                 value={formData.translations[1].sentence}
                 onChange={(e) => handleChange(1, e)}
-                placeholder="Su resiliencia tras el revés fue admirable."
+                placeholder={t("ADD_NEW_WORD.EXAMPLE_SENTENCE_PLACEHOLDER")}
               />
             </div>
             <div className={styles["button-container"]}>
@@ -414,7 +415,7 @@ export default function EditWord() {
                   type="button"
                   onClick={() => setMoreTarget((prev) => !prev)}
                 >
-                  mehr
+                  {t("ADD_NEW_WORD.MORE")}
                 </button>
               ) : (
                 <button
@@ -422,7 +423,7 @@ export default function EditWord() {
                   type="button"
                   onClick={() => setMoreTarget((prev) => !prev)}
                 >
-                  weniger
+                  {t("ADD_NEW_WORD.LESS")}
                 </button>
               )}
             </div>
@@ -432,11 +433,8 @@ export default function EditWord() {
         <div className={styles["pro-tip"]}>
           <span>💡</span>
           <div>
-            <strong>Pro Tip</strong>
-            <p>
-              Adding an example sentence helps our AI generate better flashcard
-              variations for your next study session.
-            </p>
+            <strong>{t("ADD_NEW_WORD.PRO_TIP")}</strong>
+            <p>{t("ADD_NEW_WORD.PRO_TIP_TEXT")}</p>
           </div>
         </div>
 
@@ -448,7 +446,7 @@ export default function EditWord() {
             onClick={handleDelete}
             className={styles["delete-button"]}
           >
-            <img width={24} height={24} src="/assets/trash.svg" alt="trash" />
+            <img width={24} height={24} src="/assets/trash.svg" alt={t("EDIT_WORD.DELETE_ACTION")} />
           </button>
 
           <Link

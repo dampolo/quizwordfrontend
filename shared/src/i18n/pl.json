@@ -224,7 +224,9 @@
     "LANGUAGE": "Język",
     "DESCRIPTION": "Grupuj słówka według tematów lub dziedzin.",
     "CATEGORY_NAME": "Nazwa kategorii:",
-    "CATEGORY_HINT": "Krótkie, czytelne nazwy ułatwiają znajdowanie kategorii."
+    "CATEGORY_HINT": "Krótkie, czytelne nazwy ułatwiają znajdowanie kategorii.",
+    "CREATED": "Dodano kategorię „{{categoryName}}”!",
+    "CREATE_ERROR": "Nie udało się utworzyć kategorii."
   },
   "EDIT_CATEGORY": {
     "TITLE": "Nowa kategoria",
@@ -305,7 +307,29 @@
     "EXAMPLE_SENTENCE": "Przykładowe zdanie (opcjonalnie)",
     "EXAMPLE_SENTENCE_PLACEHOLDER": "Jej zdolność do podniesienia się po porażce była godna podziwu.",
     "PRO_TIP": "Wskazówka",
-    "PRO_TIP_TEXT": "Przykładowe zdanie pomoże naszej sztucznej inteligencji przygotować lepsze warianty fiszek na kolejną sesję nauki."
+    "PRO_TIP_TEXT": "Przykładowe zdanie pomoże naszej sztucznej inteligencji przygotować lepsze warianty fiszek na kolejną sesję nauki.",
+    "SOURCE_WORD_PLACEHOLDER": "np. odporność",
+    "TARGET_WORD_PLACEHOLDER": "np. resiliencia",
+    "SELECT_CATEGORY": "Wybierz kategorię",
+    "CATEGORY_DIALOG_DESCRIPTION": "Wpisz nazwę kategorii w wybranym języku docelowym.",
+    "MORE": "Więcej",
+    "LESS": "Mniej",
+    "MEANING_TITLE": "Dodać kolejne znaczenie?",
+    "MEANING_DESCRIPTION": "To słowo ma już tłumaczenie.",
+    "SAVED": "Dodano słowo „{{word}}”!",
+    "SAVE_ERROR": "Nie udało się dodać słowa.",
+    "SAVE_AND_ADD_ANOTHER": "Zapisz i dodaj kolejne słowo"
+  },
+  "EDIT_WORD": {
+    "DESCRIPTION": "Tutaj możesz edytować słowo i jego tłumaczenie.",
+    "TARGET_TIP_PLACEHOLDER": "Końcówka brzmi jak angielskie słowo „silence”",
+    "SAVED": "Zaktualizowano słowo „{{word}}”!",
+    "SAVE_ERROR": "Nie udało się zaktualizować słowa.",
+    "LOAD_ERROR": "Nie udało się wczytać słowa.",
+    "DELETE_TITLE": "Usunąć słowo?",
+    "DELETE_DESCRIPTION": "Czy na pewno chcesz usunąć to słowo?",
+    "DELETE_ACTION": "Usuń słowo",
+    "DELETED": "Usunięto słowo „{{word}}”!"
   },
   "ACTIVE_QUIZZES": {
     "ALL": "Wszystkie",
@@ -376,7 +400,9 @@
     "CANCEL": "Anuluj",
     "SAVE": "Zapisz",
     "CHANGE": "Zmień",
-    "REMOVE": "Usuń"
+    "REMOVE": "Usuń",
+    "ADD": "Dodaj",
+    "DELETE": "Usuń"
   },
   "QUIZ_RESULTS": {
     "WORD": "SŁOWO",

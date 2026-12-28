@@ -35,18 +35,18 @@ function LoginQuiz() {
   }
 
   async function loginWithEmailAndPassword() {
+    const language = searchParams.get("language");
     try {
       const response = await login(formValues.email, formValues.password);
       if (!response) return;
 
       if (searchParams.get("returnToProfile") === "true") {
-        const language = searchParams.get("language");
         const profileUrl = language
           ? `/my-quiz/profile?language=${encodeURIComponent(language)}`
           : "/my-quiz/profile";
         navigate(profileUrl, { replace: true });
       } else {
-        navigate("/my-quiz/all-words");
+        navigate(`/my-quiz/all-words?language=${encodeURIComponent(language)}`);
       }
     } catch (err) {
       const message = err.response?.detail;
@@ -56,11 +56,9 @@ function LoginQuiz() {
     }
   }
 
-
   function handleSubmitWIthGoogle() {
     loginWithGoogle();
   }
-
 
   function validate(values) {
     const errors = {};
@@ -89,9 +87,7 @@ function LoginQuiz() {
           <h1 className="form-title-name">{t("LOGIN.TITLE")}</h1>
         </div>
 
-        <p className="description">
-          {t("LOGIN.DESCRIPTION")}
-        </p>
+        <p className="description">{t("LOGIN.DESCRIPTION")}</p>
         <p className="description">
           {t("LOGIN.NO_ACCOUNT")}{" "}
           <Link className="new-user-link" to="/create-account">
@@ -155,7 +151,11 @@ function LoginQuiz() {
                     ? "./assets/eye.svg"
                     : "./assets/eye-off.svg"
                 }
-                alt={t(isPasswordVisible ? "LOGIN.HIDE_PASSWORD" : "LOGIN.SHOW_PASSWORD")}
+                alt={t(
+                  isPasswordVisible
+                    ? "LOGIN.HIDE_PASSWORD"
+                    : "LOGIN.SHOW_PASSWORD",
+                )}
               />
             </button>
 
@@ -200,7 +200,13 @@ function LoginQuiz() {
             onClick={handleSubmitWIthGoogle}
             disabled={loading}
           >
-            <img src="/assets/google-logo-icon.svg" width={38} height={38} alt="" aria-hidden="true" />
+            <img
+              src="/assets/google-logo-icon.svg"
+              width={38}
+              height={38}
+              alt=""
+              aria-hidden="true"
+            />
             {t("LOGIN.GOOGLE")}
           </button>
         </form>

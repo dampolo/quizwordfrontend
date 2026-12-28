@@ -1,12 +1,14 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import styles from "./flip-card-quiz.module.scss";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import useQuiz from "../../../../context/quiz/useQuiz";
 import SpeakButton from "../../../../components/SpeakButton/SpeakButton";
 import PreLoader from "../../../../components/PreLoader/PreLoader";
 import useVocabulary from "../../../../context/vocabulary/useVocabulary";
 
 function FlipCardQuiz({ reverse = false }) {
+  const { t } = useTranslation();
   const firstTranslation = reverse ? 1 : 0;
   const secondTranslation = reverse ? 0 : 1;
   const [quiz, setQuiz] = useState(null);
@@ -28,7 +30,7 @@ function FlipCardQuiz({ reverse = false }) {
         className={styles.progress}
         role="progressbar"
         aria-hidden={hidden}
-        aria-label="Quizfortschritt"
+        aria-label={t("WEBSITE.EXAMPLES.PROGRESS")}
         aria-valuemin={0}
         aria-valuemax={totalQuestions || 1}
         aria-valuenow={questionNumber}
@@ -139,6 +141,7 @@ function FlipCardQuiz({ reverse = false }) {
           <button
             className={styles["sound-button"]}
             type="button"
+            aria-label={t("WEBSITE.EXAMPLES.PLAY_AUDIO")}
             onClick={() =>
               speakWord(
                 quiz?.concepts[currentQuestion].translations[firstTranslation]
@@ -169,7 +172,7 @@ function FlipCardQuiz({ reverse = false }) {
             className={styles["quiz-card__cancel"]}
             onClick={cancel}
           >
-            <img width={25} height={25} src="/assets/xbox.svg" alt="Close" />
+            <img width={25} height={25} src="/assets/xbox.svg" alt={t("WEBSITE.EXAMPLES.CLOSE")} />
           </button>
 
           <div className={styles["quiz-card__header"]}>
@@ -177,7 +180,7 @@ function FlipCardQuiz({ reverse = false }) {
               className={`${styles["quiz-card__title-learn"]} ${styles["flip-title"]}`}
             >
               {loadFlipCard ? (
-                <PreLoader />
+                <PreLoader label={t("LOGIN.LOADING")} />
               ) : (
                 quiz?.concepts[currentQuestion].translations[firstTranslation]
                   .word
@@ -191,6 +194,7 @@ function FlipCardQuiz({ reverse = false }) {
               <button
                 type="button"
                 className={styles["flip-card-button"]}
+                aria-label={t("WEBSITE.EXAMPLES.PREVIOUS")}
                 onClick={() => adjustCurrentQuestion("previous")}
               >
                 <svg
@@ -212,6 +216,7 @@ function FlipCardQuiz({ reverse = false }) {
               <button
                 type="button"
                 className={styles["flip-card-button"]}
+                aria-label={t("WEBSITE.EXAMPLES.NEXT")}
                 onClick={() => adjustCurrentQuestion("next")}
               >
                 <svg
@@ -239,7 +244,7 @@ function FlipCardQuiz({ reverse = false }) {
                   width={48}
                   height={48}
                   src="/assets/turn-around.svg"
-                  alt="turn around"
+                  alt={t("WEBSITE.EXAMPLES.FLIP_CARD")}
                 />
               </button>
             </div>
@@ -261,6 +266,7 @@ function FlipCardQuiz({ reverse = false }) {
 
           {/* Sound */}
           <button
+            aria-label={t("WEBSITE.EXAMPLES.PLAY_AUDIO")}
             onClick={() =>
               speakWord(
                 quiz?.concepts[currentQuestion].translations[secondTranslation]
@@ -279,7 +285,7 @@ function FlipCardQuiz({ reverse = false }) {
             className={styles["quiz-card__cancel"]}
             onClick={cancel}
           >
-            <img width={25} height={25} src="/assets/xbox.svg" alt="Close" />
+            <img width={25} height={25} src="/assets/xbox.svg" alt={t("WEBSITE.EXAMPLES.CLOSE")} />
           </button>
 
           {/* translation */}
@@ -301,6 +307,7 @@ function FlipCardQuiz({ reverse = false }) {
             <button
               type="button"
               className={styles["flip-card-button"]}
+              aria-label={t("WEBSITE.EXAMPLES.PREVIOUS")}
               onClick={() => adjustCurrentQuestion("previous")}
             >
               <svg
@@ -322,6 +329,7 @@ function FlipCardQuiz({ reverse = false }) {
             <button
               type="button"
               className={styles["flip-card-button"]}
+              aria-label={t("WEBSITE.EXAMPLES.NEXT")}
               onClick={() => adjustCurrentQuestion("next")}
             >
               <svg
@@ -349,7 +357,7 @@ function FlipCardQuiz({ reverse = false }) {
                 width={48}
                 height={48}
                 src="/assets/turn-around.svg"
-                alt="turn around"
+                alt={t("WEBSITE.EXAMPLES.FLIP_CARD")}
               />
             </button>
           </div>

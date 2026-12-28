@@ -320,6 +320,15 @@
     "SAVE_ERROR": "Nie udało się dodać słowa.",
     "SAVE_AND_ADD_ANOTHER": "Zapisz i dodaj kolejne słowo"
   },
+  "SHOW_WORD": {
+    "TITLE": "Zobacz słowo",
+    "TIP": "Podpowiedź",
+    "EXAMPLE_SENTENCE": "Przykładowe zdanie",
+    "REPEAT": "Powtórz słowo",
+    "PRONOUNCE": "Odtwórz wymowę słowa „{{word}}”",
+    "LOAD_ERROR": "Nie udało się wczytać słowa.",
+    "SCREEN_AWAKE": "Ekran pozostanie włączony podczas odtwarzania."
+  },
   "EDIT_WORD": {
     "DESCRIPTION": "Tutaj możesz edytować słowo i jego tłumaczenie.",
     "TARGET_TIP_PLACEHOLDER": "Końcówka brzmi jak angielskie słowo „silence”",

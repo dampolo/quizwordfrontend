@@ -312,6 +312,15 @@
     "SAVE_ERROR": "The word could not be added.",
     "SAVE_AND_ADD_ANOTHER": "Save and add another word"
   },
+  "SHOW_WORD": {
+    "TITLE": "View word",
+    "TIP": "Tip",
+    "EXAMPLE_SENTENCE": "Example sentence",
+    "REPEAT": "Repeat word",
+    "PRONOUNCE": "Pronounce “{{word}}”",
+    "LOAD_ERROR": "The word could not be loaded.",
+    "SCREEN_AWAKE": "The screen stays on during playback."
+  },
   "EDIT_WORD": {
     "DESCRIPTION": "Here you can edit your word and its translation.",
     "TARGET_TIP_PLACEHOLDER": "Sounds like “silence” at the end",

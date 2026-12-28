@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import useVocabulary from "../../../context/vocabulary/useVocabulary";
@@ -14,6 +15,7 @@ import SpeakButton from "../../../components/SpeakButton/SpeakButton";
 import RepeadButton from "../../../components/RepeadButton/RepeadButton";
 
 export default function ShowWord() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const { getConcept, speakWord, speakActive, activeSpeechId } =
@@ -43,7 +45,9 @@ export default function ShowWord() {
     audioDialogRef.current.close();
   }
 
-
+  const showLoadError = useEffectEvent(() => {
+    toast.error(t("SHOW_WORD.LOAD_ERROR"));
+  });
 
   useEffect(() => {
     async function loadWord() {
@@ -53,7 +57,7 @@ export default function ShowWord() {
         setFormData(concept);
       } catch (err) {
         console.error(err);
-        toast.error("Das Wort konnte nicht geladen werden.");
+        showLoadError();
       } finally {
         setWordLoaded(true);
       }
@@ -68,17 +72,27 @@ export default function ShowWord() {
         <BackButton
           to={`/my-quiz/all-words?${returnParams}`}
           className={styles["arrow-back"]}
+          label={t("MOBILE.GO_BACK")}
         />
 
-        <RepeadButton onClick={openAudioDialog} disabled={!canRepeat} />
+        <RepeadButton
+          onClick={openAudioDialog}
+          disabled={!canRepeat}
+          label={t("SHOW_WORD.REPEAT")}
+        />
 
-        {target && <EditButton to={`/my-quiz/${id}/edit-word?${editParams}`} />}
+        {target && (
+          <EditButton
+            to={`/my-quiz/${id}/edit-word?${editParams}`}
+            label={t("ACTIVE_QUIZZES.EDIT_WORD")}
+          />
+        )}
       </div>
 
-      <h1>Wort ansehen</h1>
+      <h1>{t("SHOW_WORD.TITLE")}</h1>
 
       {!wordLoaded ? (
-        <PreLoader />
+        <PreLoader label={t("LOGIN.LOADING")} />
       ) : (
         <div className={styles["word-grid"]}>
           {formData?.translations?.[0] && (
@@ -91,6 +105,7 @@ export default function ShowWord() {
 
                   <button
                     type="button"
+                    aria-label={t("SHOW_WORD.PRONOUNCE", { word: formData.translations[0].word })}
                     onClick={() =>
                       speakWord(
                         formData.translations[0].word,
@@ -111,12 +126,12 @@ export default function ShowWord() {
               </header>
 
               <div className={styles["word-detail"]}>
-                <h3>Tipp</h3>
+                <h3>{t("SHOW_WORD.TIP")}</h3>
                 <p>{formData.translations[0].tip || "---"}</p>
               </div>
 
               <div className={styles["word-detail"]}>
-                <h3>Beispielsatz</h3>
+                <h3>{t("SHOW_WORD.EXAMPLE_SENTENCE")}</h3>
                 <p>{formData.translations[0].sentence || "---"}</p>
               </div>
             </article>
@@ -131,6 +146,7 @@ export default function ShowWord() {
                   </p>
                   <button
                     type="button"
+                    aria-label={t("SHOW_WORD.PRONOUNCE", { word: formData.translations[1].word })}
                     onClick={() =>
                       speakWord(
                         formData.translations[1].word,
@@ -152,12 +168,12 @@ export default function ShowWord() {
               </header>
 
               <div className={styles["word-detail"]}>
-                <h3>Tipp</h3>
+                <h3>{t("SHOW_WORD.TIP")}</h3>
                 <p>{formData.translations[1].tip || "---"}</p>
               </div>
 
               <div className={styles["word-detail"]}>
-                <h3>Beispielsatz</h3>
+                <h3>{t("SHOW_WORD.EXAMPLE_SENTENCE")}</h3>
                 <p>{formData.translations[1].sentence || "---"}</p>
               </div>
             </article>

@@ -312,6 +312,15 @@
     "SAVE_ERROR": "Das Wort konnte nicht hinzugefügt werden.",
     "SAVE_AND_ADD_ANOTHER": "Speichern und ein weiteres Wort hinzufügen"
   },
+  "SHOW_WORD": {
+    "TITLE": "Wort ansehen",
+    "TIP": "Tipp",
+    "EXAMPLE_SENTENCE": "Beispielsatz",
+    "REPEAT": "Wort wiederholen",
+    "PRONOUNCE": "„{{word}}“ aussprechen",
+    "LOAD_ERROR": "Das Wort konnte nicht geladen werden.",
+    "SCREEN_AWAKE": "Der Bildschirm bleibt während der Wiedergabe eingeschaltet."
+  },
   "EDIT_WORD": {
     "DESCRIPTION": "Hier kannst du dein Wort und seine Übersetzung bearbeiten.",
     "TARGET_TIP_PLACEHOLDER": "Das Ende klingt wie das englische Wort „silence“",

@@ -93,7 +93,7 @@ function AllQuizWords() {
   }
 
   return (
-    <div className={styles["all-quiz-words"]}>
+    <section className={styles["all-quiz-words"]}>
       <BackButton
         to={`/my-quiz/all-quizzes?language=${quiz?.target_language}`}
       />
@@ -358,7 +358,7 @@ function AllQuizWords() {
       <button>
         <img onClick={handleDelete} src="/assets/trash.svg" alt="delete" />
       </button>
-    </div>
+    </section>
   );
 }
 

@@ -234,9 +234,10 @@
   }
 }
 
-@media (max-width: 768px) {
+
+@media (max-width: 56.25rem) {
   .add-word-page {
-    padding: 0.7rem;
+    padding: 1rem 0.5rem;
 
     .page-header {
       h1 {

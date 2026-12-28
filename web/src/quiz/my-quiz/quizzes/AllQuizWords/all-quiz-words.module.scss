@@ -3,7 +3,6 @@
 .all-quiz-words {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
   width: 100%;
   padding: 2rem;
   background: basic.$qw-bg-quiz;
@@ -98,6 +97,7 @@
     border-radius: basic.$qw-border-radius;
     overflow: hidden;
     border: 1px solid #ececec;
+    margin-bottom: 1rem;
   }
 
   .attempt-list {
@@ -106,6 +106,7 @@
     overflow: hidden;
     border: 1px solid #ececec;
     width: fit-content;
+    margin-bottom: 1rem;
   }
 
   .list-head,
@@ -424,6 +425,7 @@
     flex-direction: column;
     gap: 0.5rem;
     flex: 1;
+    margin-bottom: 1rem;
   }
 
   .action-button {

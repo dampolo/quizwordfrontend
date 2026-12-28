@@ -333,6 +333,10 @@
     "LOAD_ERROR": "Das Quiz konnte nicht geladen werden.",
     "SUBMIT_ERROR": "Das Quiz konnte nicht abgeschickt werden."
   },
+  "MULTIPLE_CHOICE_QUIZ": {
+    "TITLE": "Multiple-Choice-Quiz",
+    "PROMPT": "Was ist die richtige Übersetzung für:"
+  },
   "WORD_AUDIO_LOOP": {
     "PROGRESS": "Fortschritt der Wiederholung",
     "EMPTY": "Keine Wörter vorhanden.",

@@ -341,6 +341,10 @@
     "LOAD_ERROR": "Nie udało się wczytać quizu.",
     "SUBMIT_ERROR": "Nie udało się przesłać odpowiedzi."
   },
+  "MULTIPLE_CHOICE_QUIZ": {
+    "TITLE": "Quiz z wyborem odpowiedzi",
+    "PROMPT": "Która odpowiedź jest poprawnym tłumaczeniem słowa:"
+  },
   "WORD_AUDIO_LOOP": {
     "PROGRESS": "Postęp powtórki",
     "EMPTY": "Brak słów.",

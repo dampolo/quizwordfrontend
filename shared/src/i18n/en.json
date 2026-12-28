@@ -333,6 +333,10 @@
     "LOAD_ERROR": "The quiz could not be loaded.",
     "SUBMIT_ERROR": "The quiz could not be submitted."
   },
+  "MULTIPLE_CHOICE_QUIZ": {
+    "TITLE": "Multiple-choice quiz",
+    "PROMPT": "What is the correct translation for:"
+  },
   "WORD_AUDIO_LOOP": {
     "PROGRESS": "Review progress",
     "EMPTY": "No words available.",

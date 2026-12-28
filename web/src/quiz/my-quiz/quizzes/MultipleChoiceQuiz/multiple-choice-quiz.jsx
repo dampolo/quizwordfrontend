@@ -1,10 +1,12 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import styles from "./multiple-choice-quiz.module.scss";
 import useQuiz from "@quizword/shared/quiz/useQuiz";
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 function MultipleChoiceQuiz() {
+  const { t } = useTranslation();
   const { getMultipleChoiceQuiz, postQuizAnswers } = useQuiz();
   const { id } = useParams();
   const [quiz, setQuiz] = useState(null);
@@ -62,7 +64,8 @@ function MultipleChoiceQuiz() {
         const result = await postQuizAnswers(id, payload );
         navigate(`/my-quiz/${id}/quiz-results?language=${language}&redirect=true$reverse=${reverse}`, { state: result });
       } catch (error) {
-        toast.error(error.message || "Quiz could not be submitted.");
+        const message = error.message === "Quiz submission failed" ? "" : error.message;
+        toast.error(message || t("HEAR_QUIZ.SUBMIT_ERROR"));
       } finally {
         setIsSubmitting(false);
       }
@@ -74,6 +77,12 @@ function MultipleChoiceQuiz() {
     setSelectedOption(null);
     setFormData({ answer: "" });
   }
+
+  const showLoadError = useEffectEvent((error) => {
+    toast.error(
+      error.response?.message ?? error.response?.detail ?? t("HEAR_QUIZ.LOAD_ERROR"),
+    );
+  });
 
   useEffect(() => {
     async function loadData() {
@@ -88,11 +97,7 @@ function MultipleChoiceQuiz() {
         console.log(quizData);
         
       } catch (error) {
-        toast.error(
-          error.response?.message ?? error.response?.detail ?? error.message,
-        );
-
-        // toast.error(`Failed to load quiz. ${error}`);
+        showLoadError(error);
       }
     }
     loadData();
@@ -100,18 +105,18 @@ function MultipleChoiceQuiz() {
 
   return (
     <section className="play-quiz">
-      <div className={styles.quiz} aria-label="Multiple-Choice-Quiz">
+      <div className={styles.quiz} aria-label={t("MULTIPLE_CHOICE_QUIZ.TITLE")}>
         <header className={styles.header}>
           <div>
-            <div className={styles.prompt}>
-              <span>Was ist die richtige Übersetzung für:</span>
+            <div id="multiple-choice-prompt" className={styles.prompt}>
+              <span>{t("MULTIPLE_CHOICE_QUIZ.PROMPT")}</span>
             </div>
             <div className={styles.word}>
               <h1>{questionTranslations?.[0]?.word}</h1>
               <button
                 className={styles.audio}
                 type="button"
-                aria-label="Aussprache anhören"
+                aria-label={t("WEBSITE.EXAMPLES.PLAY_AUDIO")}
               >
                 <img src="/assets/hear.svg" alt="" />
               </button>
@@ -123,7 +128,7 @@ function MultipleChoiceQuiz() {
             onClick={cancel}
             className={styles["quiz-card__cancel"]}
           >
-            <img width={25} height={25} src="/assets/xbox.svg" alt="Close" />
+            <img width={25} height={25} src="/assets/xbox.svg" alt={t("WEBSITE.EXAMPLES.CLOSE")} />
           </button>
         </header>
 
@@ -204,7 +209,7 @@ function MultipleChoiceQuiz() {
 
         <footer className={styles.actions}>
           <button type="button" className={styles.hint}>
-            <span aria-hidden="true">💡</span> Tipp anzeigen
+            <span aria-hidden="true">💡</span> {t("HEAR_QUIZ.SHOW_HINT")}
           </button>
           <div className={styles.answerActions}>
             <button
@@ -214,7 +219,7 @@ function MultipleChoiceQuiz() {
               onClick={adjustCurrentQuestion}
             >
               {
-                currentQuestionIndex === concepts.length - 1 ? "Prüfen" : "Weiter"
+                t(currentQuestionIndex === concepts.length - 1 ? "WEBSITE.EXAMPLES.CHECK" : "WEBSITE.EXAMPLES.LEARN_NEXT")
               }
             </button>
           </div>

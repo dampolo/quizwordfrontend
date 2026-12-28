@@ -321,6 +321,9 @@
     "LOAD_ERROR": "Das Wort konnte nicht geladen werden.",
     "SCREEN_AWAKE": "Der Bildschirm bleibt während der Wiedergabe eingeschaltet."
   },
+  "PLAY_QUIZ": {
+    "INSTRUCTION": "Übersetze das Wort."
+  },
   "HEAR_QUIZ": {
     "INSTRUCTION": "Schreib das Wort, das du hörst.",
     "NO_HINT": "Du hast keinen Hinweis hinterlegt.",

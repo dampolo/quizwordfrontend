@@ -321,6 +321,9 @@
     "LOAD_ERROR": "The word could not be loaded.",
     "SCREEN_AWAKE": "The screen stays on during playback."
   },
+  "PLAY_QUIZ": {
+    "INSTRUCTION": "Translate the word."
+  },
   "HEAR_QUIZ": {
     "INSTRUCTION": "Write the word you hear.",
     "NO_HINT": "You haven't saved a hint.",

@@ -329,6 +329,9 @@
     "LOAD_ERROR": "Nie udało się wczytać słowa.",
     "SCREEN_AWAKE": "Ekran pozostanie włączony podczas odtwarzania."
   },
+  "PLAY_QUIZ": {
+    "INSTRUCTION": "Przetłumacz słowo."
+  },
   "HEAR_QUIZ": {
     "INSTRUCTION": "Wpisz słowo, które słyszysz.",
     "NO_HINT": "Nie masz zapisanej podpowiedzi.",

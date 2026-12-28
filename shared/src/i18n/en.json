@@ -326,6 +326,27 @@
     "EMPTY": "No words available.",
     "LOAD_ERROR": "The quiz could not be loaded."
   },
+  "RANDOM_REPEAT_WORDS": {
+    "BACK": "Back to all words",
+    "START_HINT": "Start the review.",
+    "SETTINGS": "Settings",
+    "OPEN_SETTINGS": "Open settings",
+    "CLOSE_SETTINGS": "Close settings",
+    "PAUSE": "Pause between words",
+    "SECONDS_one": "{{count}} second",
+    "SECONDS_other": "{{count}} seconds",
+    "MANUAL": "Advance words manually",
+    "LOADING": "Loading words.",
+    "NO_LANGUAGE": "Choose a language first.",
+    "NO_REPEAT_WORDS": "There are no words to review.",
+    "LOAD_ERROR": "The random words could not be loaded.",
+    "CACHE_ERROR": "The words could not be saved on this device. Playback will continue for this session.",
+    "PAUSE_SAVE_ERROR": "The pause setting could not be saved on this device.",
+    "PLAYING": "Playback is running.",
+    "PLAYING_SCREEN_AWAKE": "Playback is running. The screen will stay on.",
+    "READY_one": "{{count}} word ready. Playback stopped.",
+    "READY_other": "{{count}} words ready. Playback stopped."
+  },
   "SCREEN_WAKE_LOCK": {
     "UNAVAILABLE": "Your browser can't automatically keep the screen on.",
     "ERROR": "The screen could not be kept on."

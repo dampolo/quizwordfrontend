@@ -334,6 +334,31 @@
     "EMPTY": "Brak słów.",
     "LOAD_ERROR": "Nie udało się wczytać quizu."
   },
+  "RANDOM_REPEAT_WORDS": {
+    "BACK": "Wróć do wszystkich słów",
+    "START_HINT": "Rozpocznij powtórkę.",
+    "SETTINGS": "Ustawienia",
+    "OPEN_SETTINGS": "Otwórz ustawienia",
+    "CLOSE_SETTINGS": "Zamknij ustawienia",
+    "PAUSE": "Przerwa między słowami",
+    "SECONDS_one": "{{count}} sekunda",
+    "SECONDS_few": "{{count}} sekundy",
+    "SECONDS_many": "{{count}} sekund",
+    "SECONDS_other": "{{count}} sekundy",
+    "MANUAL": "Przełączaj słowa ręcznie",
+    "LOADING": "Wczytywanie słów.",
+    "NO_LANGUAGE": "Najpierw wybierz język.",
+    "NO_REPEAT_WORDS": "Brak słów do powtórki.",
+    "LOAD_ERROR": "Nie udało się wczytać losowych słów.",
+    "CACHE_ERROR": "Nie udało się zapisać słów na tym urządzeniu. Odtwarzanie będzie kontynuowane w tej sesji.",
+    "PAUSE_SAVE_ERROR": "Nie udało się zapisać ustawienia przerwy na tym urządzeniu.",
+    "PLAYING": "Trwa odtwarzanie.",
+    "PLAYING_SCREEN_AWAKE": "Trwa odtwarzanie. Ekran pozostanie włączony.",
+    "READY_one": "{{count}} słowo gotowe do powtórki. Odtwarzanie zatrzymane.",
+    "READY_few": "{{count}} słowa gotowe do powtórki. Odtwarzanie zatrzymane.",
+    "READY_many": "{{count}} słów gotowych do powtórki. Odtwarzanie zatrzymane.",
+    "READY_other": "{{count}} słowa gotowe do powtórki. Odtwarzanie zatrzymane."
+  },
   "SCREEN_WAKE_LOCK": {
     "UNAVAILABLE": "Twoja przeglądarka nie może automatycznie utrzymać włączonego ekranu.",
     "ERROR": "Nie udało się utrzymać włączonego ekranu."

@@ -138,6 +138,13 @@ function AllQuizWords() {
               <img src="/assets/flip-card.svg" alt="" width={40} height={40} />
               <span>Karteikarten</span>
             </Link>
+            <Link
+              className={styles["quiz-action"]}
+              to={`/my-quiz/${id}/multiple-choice-quiz?language=${quiz?.target_language}&redirect=true&reverse=false`}
+            >
+              <img src="/assets/multiple-choice.svg" alt="" width={40} height={40} />
+              <span>Multiple Choice</span>
+            </Link>
           </div>
           <div className={styles["action-button"]}>
             <Link
@@ -167,6 +174,13 @@ function AllQuizWords() {
             >
               <img src="/assets/repead-reverse.svg" alt="" width={40} height={40} />
               <span>Lernen und hören rückwärts</span>
+            </Link>
+            <Link
+              className={styles["quiz-action"]}
+              to={`/my-quiz/${id}/multiple-choice-quiz?language=${quiz?.target_language}&redirect=true&reverse=true`}
+            >
+              <img src="/assets/multiple-choice-reverse.svg" alt="" width={40} height={40} />
+              <span>Umgekehrte Multiple Choice</span>
             </Link>
           </div>
         </div>

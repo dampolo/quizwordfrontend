@@ -162,7 +162,7 @@
     "NATIVE_LANGUAGE": "Twój język ojczysty:",
     "LEARNING_LANGUAGES": "Języki, których się uczysz:",
     "SIGN_IN": "Logowanie",
-    "SIGNED_IN_WITH_EMAIL": "Adres e-mail użyty do logowania to {{email}}.",
+    "SIGNED_IN_WITH_EMAIL": "Jesteś zalogowany z {{email}}.",
     "DELETE_ACCOUNT": "Usuń konto",
     "DELETE_ACCOUNT_DESCRIPTION": "Usunięcie konta spowoduje skasowanie wszystkich Twoich słów, quizów i kategorii. Tej operacji nie można cofnąć."
   },

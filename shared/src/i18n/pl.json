@@ -548,6 +548,10 @@
       "WHO": {
         "QUESTION": "Dla kogo jest Quiz Word?",
         "ANSWER": "Quiz Word powstał z myślą o wszystkich, którzy lubią uczyć się języków."
+      },
+      "DELETE_ACCOUNT": {
+        "QUESTION": "Czy mogę usunąć konto?",
+        "ANSWER": "Możesz usunąć konto w dowolnym momencie. Spowoduje to usunięcie wszystkich Twoich słów, quizów i kategorii."
       }
     },
     "FONT_ERROR": "Nie udało się wczytać czcionki. Uruchom aplikację ponownie.",

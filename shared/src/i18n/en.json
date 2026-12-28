@@ -535,6 +535,10 @@
       "WHO": {
         "QUESTION": "Who is Quiz Word for?",
         "ANSWER": "Quiz Word was created for everyone who enjoys learning languages."
+      },
+      "DELETE_ACCOUNT": {
+        "QUESTION": "Can I delete my account?",
+        "ANSWER": "You can delete your account at any time. This will delete all your words, quizzes, and categories."
       }
     },
     "FONT_ERROR": "The font could not be loaded. Please restart the app.",

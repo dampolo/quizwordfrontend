@@ -42,6 +42,15 @@ function HelpDesk() {
               {t("MOBILE.FAQ.WHO.ANSWER")}
             </div>
           </details>
+
+          <details>
+            <summary className="help-desk-button collapsible">
+              {t("MOBILE.FAQ.DELETE_ACCOUNT.QUESTION")}
+            </summary>
+            <div className="help-desk-list-content">
+              {t("MOBILE.FAQ.DELETE_ACCOUNT.ANSWER")}
+            </div>
+          </details>
         </div>
       </section>
     </main>

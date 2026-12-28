@@ -160,7 +160,7 @@
     "NATIVE_LANGUAGE": "Your native language:",
     "LEARNING_LANGUAGES": "Languages you’re learning:",
     "SIGN_IN": "Sign-in",
-    "SIGNED_IN_WITH_EMAIL": "You’re signed in with the email address {{email}}.",
+    "SIGNED_IN_WITH_EMAIL": "You’re signed in with {{email}}.",
     "DELETE_ACCOUNT": "Delete account",
     "DELETE_ACCOUNT_DESCRIPTION": "Deleting your account will remove all your words, quizzes and categories. This action cannot be undone."
   },

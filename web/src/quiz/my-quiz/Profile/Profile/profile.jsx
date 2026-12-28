@@ -206,7 +206,7 @@ function Profile() {
         <>
           <h2 className={styles["features-title"]}>{t("PROFILE.SIGN_IN")}</h2>
           <div className={styles["profile-user__card"]}>
-            <p>{t("PROFILE.SIGNED_IN_WITH_EMAIL", { email: profile.email })}</p>
+            <p>{t("PROFILE.SIGNED_IN_WITH_EMAIL", { email: user.auth_provider })}</p>
           </div>
         </>
       )}

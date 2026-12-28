@@ -160,7 +160,7 @@
     "NATIVE_LANGUAGE": "Deine Muttersprache:",
     "LEARNING_LANGUAGES": "Deine Lernsprachen:",
     "SIGN_IN": "Anmeldung",
-    "SIGNED_IN_WITH_EMAIL": "Du bist mit der E-Mail-Adresse {{email}} angemeldet.",
+    "SIGNED_IN_WITH_EMAIL": "Du bist mit {{email}} angemeldet.",
     "DELETE_ACCOUNT": "Konto löschen",
     "DELETE_ACCOUNT_DESCRIPTION": "Wenn du dein Konto löschst, werden alle deine Wörter, Quizze und Kategorien entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
   },

@@ -1,14 +1,19 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 
 export default function useScreenWakeLock(enabled) {
+  const { t } = useTranslation();
   const [active, setActive] = useState(false);
+  const showWakeLockError = useEffectEvent((key) => {
+    toast.error(t(key));
+  });
 
   useEffect(() => {
     if (!enabled) return;
 
     if (!navigator.wakeLock?.request) {
-      toast.error("Dein Browser kann den Bildschirm nicht automatisch wach halten.");
+      showWakeLockError("SCREEN_WAKE_LOCK.UNAVAILABLE");
       return;
     }
 
@@ -38,7 +43,7 @@ export default function useScreenWakeLock(enabled) {
       } catch {
         if (!disposed && !notified) {
           notified = true;
-          toast.error("Der Bildschirm konnte nicht wach gehalten werden.");
+          showWakeLockError("SCREEN_WAKE_LOCK.ERROR");
         }
       } finally {
         requesting = false;

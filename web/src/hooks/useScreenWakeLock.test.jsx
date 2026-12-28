@@ -1,6 +1,7 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import { toast } from "react-toastify";
+import i18n from "../i18n/i18n";
 import useScreenWakeLock from "./useScreenWakeLock";
 
 vi.mock("react-toastify", () => ({ toast: { error: vi.fn() } }));
@@ -71,11 +72,11 @@ it("releases requests that finish after playback stops", async () => {
 it("reports a rejected request", async () => {
   const { rerender } = setup(vi.fn().mockRejectedValue(new Error("Denied")));
   rerender({ enabled: true });
-  await waitFor(() => expect(toast.error).toHaveBeenCalledWith("Der Bildschirm konnte nicht wach gehalten werden."));
+  await waitFor(() => expect(toast.error).toHaveBeenCalledWith(i18n.t("SCREEN_WAKE_LOCK.ERROR")));
 });
 
 it("reports unavailable browser support", () => {
   vi.spyOn(navigator, "wakeLock", "get").mockReturnValue(undefined);
   renderHook(() => useScreenWakeLock(true));
-  expect(toast.error).toHaveBeenCalledWith("Dein Browser kann den Bildschirm nicht automatisch wach halten.");
+  expect(toast.error).toHaveBeenCalledWith(i18n.t("SCREEN_WAKE_LOCK.UNAVAILABLE"));
 });

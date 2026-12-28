@@ -321,6 +321,15 @@
     "LOAD_ERROR": "Das Wort konnte nicht geladen werden.",
     "SCREEN_AWAKE": "Der Bildschirm bleibt während der Wiedergabe eingeschaltet."
   },
+  "WORD_AUDIO_LOOP": {
+    "PROGRESS": "Fortschritt der Wiederholung",
+    "EMPTY": "Keine Wörter vorhanden.",
+    "LOAD_ERROR": "Das Quiz konnte nicht geladen werden."
+  },
+  "SCREEN_WAKE_LOCK": {
+    "UNAVAILABLE": "Dein Browser kann den Bildschirm nicht automatisch wach halten.",
+    "ERROR": "Der Bildschirm konnte nicht wach gehalten werden."
+  },
   "EDIT_WORD": {
     "DESCRIPTION": "Hier kannst du dein Wort und seine Übersetzung bearbeiten.",
     "TARGET_TIP_PLACEHOLDER": "Das Ende klingt wie das englische Wort „silence“",

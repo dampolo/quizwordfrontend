@@ -2,6 +2,7 @@ import { afterEach, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, waitFor } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { toast } from "react-toastify";
+import "../../../../i18n/i18n";
 import useQuiz from "../../../../context/quiz/useQuiz";
 import WordAudioLoop from "./word-audio-loop";
 import WordAudioLoopReverse from "../WordAudioLoopReverse/word-audio-loop-reverse";

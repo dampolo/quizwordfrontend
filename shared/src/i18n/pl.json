@@ -329,6 +329,15 @@
     "LOAD_ERROR": "Nie udało się wczytać słowa.",
     "SCREEN_AWAKE": "Ekran pozostanie włączony podczas odtwarzania."
   },
+  "WORD_AUDIO_LOOP": {
+    "PROGRESS": "Postęp powtórki",
+    "EMPTY": "Brak słów.",
+    "LOAD_ERROR": "Nie udało się wczytać quizu."
+  },
+  "SCREEN_WAKE_LOCK": {
+    "UNAVAILABLE": "Twoja przeglądarka nie może automatycznie utrzymać włączonego ekranu.",
+    "ERROR": "Nie udało się utrzymać włączonego ekranu."
+  },
   "EDIT_WORD": {
     "DESCRIPTION": "Tutaj możesz edytować słowo i jego tłumaczenie.",
     "TARGET_TIP_PLACEHOLDER": "Końcówka brzmi jak angielskie słowo „silence”",

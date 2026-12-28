@@ -202,11 +202,11 @@ function Profile() {
         />
       </div>
 
-      {user?.auth_provider === "email" && (
+      {user?.auth_provider && (
         <>
           <h2 className={styles["features-title"]}>{t("PROFILE.SIGN_IN")}</h2>
           <div className={styles["profile-user__card"]}>
-            <p>{t("PROFILE.SIGNED_IN_WITH_EMAIL", { email: user.auth_provider })}</p>
+            <p>{t("PROFILE.SIGNED_IN_WITH_EMAIL", { email: user?.auth_provider })}</p>
           </div>
         </>
       )}

@@ -329,6 +329,15 @@
     "LOAD_ERROR": "Nie udało się wczytać słowa.",
     "SCREEN_AWAKE": "Ekran pozostanie włączony podczas odtwarzania."
   },
+  "HEAR_QUIZ": {
+    "INSTRUCTION": "Wpisz słowo, które słyszysz.",
+    "NO_HINT": "Nie masz zapisanej podpowiedzi.",
+    "ANSWER_LABEL": "Twoje tłumaczenie",
+    "ANSWER_PLACEHOLDER": "Wpisz odpowiedź…",
+    "SHOW_HINT": "Pokaż podpowiedź",
+    "LOAD_ERROR": "Nie udało się wczytać quizu.",
+    "SUBMIT_ERROR": "Nie udało się przesłać odpowiedzi."
+  },
   "WORD_AUDIO_LOOP": {
     "PROGRESS": "Postęp powtórki",
     "EMPTY": "Brak słów.",

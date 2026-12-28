@@ -321,6 +321,15 @@
     "LOAD_ERROR": "The word could not be loaded.",
     "SCREEN_AWAKE": "The screen stays on during playback."
   },
+  "HEAR_QUIZ": {
+    "INSTRUCTION": "Write the word you hear.",
+    "NO_HINT": "You haven't saved a hint.",
+    "ANSWER_LABEL": "Your translation",
+    "ANSWER_PLACEHOLDER": "Type your answer here…",
+    "SHOW_HINT": "Show hint",
+    "LOAD_ERROR": "The quiz could not be loaded.",
+    "SUBMIT_ERROR": "The quiz could not be submitted."
+  },
   "WORD_AUDIO_LOOP": {
     "PROGRESS": "Review progress",
     "EMPTY": "No words available.",

@@ -321,6 +321,15 @@
     "LOAD_ERROR": "Das Wort konnte nicht geladen werden.",
     "SCREEN_AWAKE": "Der Bildschirm bleibt während der Wiedergabe eingeschaltet."
   },
+  "HEAR_QUIZ": {
+    "INSTRUCTION": "Schreib das Wort, das du hörst.",
+    "NO_HINT": "Du hast keinen Hinweis hinterlegt.",
+    "ANSWER_LABEL": "Deine Übersetzung",
+    "ANSWER_PLACEHOLDER": "Gib deine Antwort ein …",
+    "SHOW_HINT": "Hinweis anzeigen",
+    "LOAD_ERROR": "Das Quiz konnte nicht geladen werden.",
+    "SUBMIT_ERROR": "Das Quiz konnte nicht abgeschickt werden."
+  },
   "WORD_AUDIO_LOOP": {
     "PROGRESS": "Fortschritt der Wiederholung",
     "EMPTY": "Keine Wörter vorhanden.",

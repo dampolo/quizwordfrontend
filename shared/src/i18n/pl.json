@@ -456,8 +456,11 @@
     "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
+    "TITLE": "Twoje wyniki",
     "WORD": "SŁOWO",
     "ANSWER": "ODPOWIEDŹ",
+    "CORRECT_ANSWER": "Poprawna odpowiedź",
+    "REPEAT": "Powtórz quiz",
     "MEANING": "Znaczenie"
   },
   "LOGIN": {

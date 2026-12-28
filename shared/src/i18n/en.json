@@ -442,8 +442,11 @@
     "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
+    "TITLE": "Your results",
     "WORD": "WORD",
     "ANSWER": "ANSWER",
+    "CORRECT_ANSWER": "Correct answer",
+    "REPEAT": "Repeat quiz",
     "MEANING": "MEANING"
   },
   "LOGIN": {

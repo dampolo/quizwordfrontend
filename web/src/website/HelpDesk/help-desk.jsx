@@ -1,41 +1,54 @@
+import { useTranslation } from "react-i18next";
 import BackButton from "../../components/BackButton/BackButton";
 import "./help-desk.scss";
 
 function HelpDesk() {
+  const { t } = useTranslation();
+
   return (
     <main className="help-desk-main">
       <section className="help-desk">
-        <BackButton to="/" className="back-button" />
-        <h1>Die häufigsten Fragen</h1>
+        <BackButton
+          to="/"
+          className="back-button"
+          label={t("WEBSITE.EXAMPLES.BACK_TO_HOME")}
+        />
+        <h1>{t("MOBILE.FAQ_TITLE")}</h1>
 
         <div className="help-desk-list-content">
           <details>
-            <summary class="help-desk-button collapsible">
-              Was ist Quiz Word?
+            <summary className="help-desk-button collapsible">
+              {t("MOBILE.FAQ.WHAT.QUESTION")}
             </summary>
             <div className="help-desk-list-content">
-              Quiz Word ist deine persönliche Vokabeldatenbank, in der du alle
-              Wörter speichern kannst, die du lernen möchtest. Aus diesen
-              Wörtern kannst du beliebig viele Quizze erstellen.
+              {t("MOBILE.FAQ.WHAT.ANSWER")}
             </div>
           </details>
 
           <details>
             <summary className="help-desk-button collapsible">
-              Was kostet Quiz Word?
+              {t("MOBILE.FAQ.COST.QUESTION")}
             </summary>
             <div className="help-desk-list-content">
-              Quiz Word is komplett kostenlos.
+              {t("MOBILE.FAQ.COST.ANSWER")}
             </div>
           </details>
 
           <details>
             <summary className="help-desk-button collapsible">
-              Für wen ist Quiz Word?
+              {t("MOBILE.FAQ.WHO.QUESTION")}
             </summary>
             <div className="help-desk-list-content">
-              Quiz Word wurde erstellt für alle Menschen die gerne Sprachen
-              lernen.
+              {t("MOBILE.FAQ.WHO.ANSWER")}
+            </div>
+          </details>
+
+          <details>
+            <summary className="help-desk-button collapsible">
+              {t("MOBILE.FAQ.DELETE_ACCOUNT.QUESTION")}
+            </summary>
+            <div className="help-desk-list-content">
+              {t("MOBILE.FAQ.DELETE_ACCOUNT.ANSWER")}
             </div>
           </details>
         </div>

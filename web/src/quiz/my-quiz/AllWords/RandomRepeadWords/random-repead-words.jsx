@@ -1,4 +1,5 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import useVocabulary from "../../../../context/vocabulary/useVocabulary";
@@ -7,6 +8,7 @@ import PreLoader from "../../../../components/PreLoader/PreLoader";
 import styles from "./random-repead-words.module.scss";
 
 function RandomRepeadWords() {
+  const { t } = useTranslation();
   const { getRandomRepeatWords } = useVocabulary();
   const [params] = useSearchParams();
   const language = params.get("language");
@@ -28,7 +30,7 @@ function RandomRepeadWords() {
     }
   });
   const [manual, setManual] = useState(false);
-  const [error, setError] = useState("");
+  const [errorKey, setErrorKey] = useState("");
   const titleId = useId();
   const answerId = useId();
   const pauseId = useId();
@@ -37,6 +39,9 @@ function RandomRepeadWords() {
   const settingsTitleId = useId();
   const current = concepts[conceptIndex];
   const screenAwake = useScreenWakeLock(playing);
+  const showError = useEffectEvent((key) => {
+    toast.error(t(key));
+  });
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -60,25 +65,28 @@ function RandomRepeadWords() {
       setPlaying(false);
       setConceptIndex(0);
       indexRef.current = 0;
-      setError("");
+      setErrorKey("");
       setConcepts([]);
       try {
         const data = await getRandomRepeatWords(language, { signal: controller.signal });
         if (controller.signal.aborted) return;
         let items = validConcepts(data);
-        if (!items.length) throw new Error("Keine Wörter zum Wiederholen vorhanden.");
+        if (!items.length) {
+          setErrorKey("RANDOM_REPEAT_WORDS.NO_REPEAT_WORDS");
+          showError("RANDOM_REPEAT_WORDS.NO_REPEAT_WORDS");
+          return;
+        }
         try {
           localStorage.setItem(storageKey, JSON.stringify(items));
           items = validConcepts(JSON.parse(localStorage.getItem(storageKey)));
         } catch {
-          toast.error("Die Wörter konnten nicht lokal gespeichert werden. Die Wiedergabe läuft für diese Sitzung weiter.");
+          showError("RANDOM_REPEAT_WORDS.CACHE_ERROR");
         }
         setConcepts(items);
-      } catch (error) {
+      } catch {
         if (!controller.signal.aborted) {
-          const message = error.message || "Zufällige Wörter konnten nicht geladen werden.";
-          setError(message);
-          toast.error(message);
+          setErrorKey("RANDOM_REPEAT_WORDS.LOAD_ERROR");
+          showError("RANDOM_REPEAT_WORDS.LOAD_ERROR");
         }
       } finally {
         if (!controller.signal.aborted) setLoading(false);
@@ -94,14 +102,14 @@ function RandomRepeadWords() {
     const controller = new AbortController();
     let timer;
 
-    function fail(message) {
+    function fail(key) {
       if (controller.signal.aborted) return;
       controller.abort();
       window.speechSynthesis.cancel();
       setLoading(false);
       setPlaying(false);
-      setError(message);
-      toast.error(message);
+      setErrorKey(key);
+      showError(key);
     }
 
     function speak(word, index) {
@@ -117,7 +125,7 @@ function RandomRepeadWords() {
           playWord((indexRef.current + 1) % concepts.length);
         }, pause);
       };
-      utterance.onerror = () => fail("Die Sprachausgabe konnte nicht abgespielt werden.");
+      utterance.onerror = () => fail("WEBSITE.EXAMPLES.AUDIO_ERROR");
       try {
         window.speechSynthesis.speak(utterance);
       } catch {
@@ -147,17 +155,17 @@ function RandomRepeadWords() {
     try {
       localStorage.setItem("random-repeat-words:pause-seconds", String(milliseconds / 1000));
     } catch {
-      toast.error("Die Pause konnte nicht lokal gespeichert werden.");
+      toast.error(t("RANDOM_REPEAT_WORDS.PAUSE_SAVE_ERROR"));
     }
   }
 
   function togglePlayback() {
     if (!playing && (!window.speechSynthesis || !window.SpeechSynthesisUtterance)) {
-      setError("Dein Browser unterstützt keine Sprachausgabe.");
-      toast.error("Dein Browser unterstützt keine Sprachausgabe.");
+      setErrorKey("WEBSITE.EXAMPLES.AUDIO_UNAVAILABLE");
+      toast.error(t("WEBSITE.EXAMPLES.AUDIO_UNAVAILABLE"));
       return;
     }
-    setError("");
+    setErrorKey("");
     setPlaying((value) => !value);
   }
 
@@ -169,20 +177,20 @@ function RandomRepeadWords() {
           {current?.translations[0].language_name} → {current?.translations[1].language_name}
         </span>
         <div className={styles.progress} role="progressbar"
-          aria-label="Fortschritt der Wiederholung" aria-valuemin={0}
+          aria-label={t("WORD_AUDIO_LOOP.PROGRESS")} aria-valuemin={0}
           aria-valuemax={concepts.length || 1} aria-valuenow={current ? conceptIndex + 1 : 0}>
           <span className={styles["progress__fill"]}
             style={{ width: `${current ? ((conceptIndex + 1) / concepts.length) * 100 : 0}%` }} />
         </div>
-        <h1 id={titleId} className="visually-hidden">Zufällige Wörter wiederholen</h1>
+        <h1 id={titleId} className="visually-hidden">{t("YOUR_VOCABULARY.REPEAT_TITLE")}</h1>
         <button type="button" name="close" className={styles["quiz-card__cancel"]}
-          aria-label="Zurück zu allen Wörtern" onClick={() => navigate(`/my-quiz/all-words?${params}`)}>
+          aria-label={t("RANDOM_REPEAT_WORDS.BACK")} onClick={() => navigate(`/my-quiz/all-words?${params}`)}>
           <img width={25} height={25} src="/assets/xbox.svg" alt="" />
         </button>
         <div className={styles["quiz-card__header"]}>
-          {loading && !current ? <div aria-hidden="true"><PreLoader /></div> : (
+          {loading && !current ? <div aria-hidden="true"><PreLoader label={t("LOGIN.LOADING")} /></div> : (
             <p data-word="source" className={styles["quiz-card__title-learn"]} lang={current?.translations[0].language_code}>
-              {current?.translations[0].word || "Starte die Wiederholung."}
+              {current?.translations[0].word || t("RANDOM_REPEAT_WORDS.START_HINT")}
             </p>
           )}
         </div>
@@ -193,16 +201,16 @@ function RandomRepeadWords() {
             className={styles["quiz-card__answer-wrapper-learn"]}>{current?.translations[1].word}</span>
           <button type="button" name="toggle-answer" className={styles["quiz-card__toggle-answer"]}
             onClick={() => setAnswerHidden((value) => !value)} disabled={!current}
-            aria-label="Antwort ausblenden" aria-controls={answerId} aria-pressed={answerHidden}>
+            aria-label={t("WEBSITE.EXAMPLES.HIDE_TRANSLATION")} aria-controls={answerId} aria-pressed={answerHidden}>
             <img width={24} height={24} src={answerHidden ? "/assets/eye.svg" : "/assets/eye-off.svg"} alt="" />
           </button>
         </div>
         <div className={styles["quiz-card__playback-controls"]}>
         <button type="button" name="random-repeat" className="main-quiz-button"
           onClick={togglePlayback} disabled={!language || loading || !concepts.length} aria-pressed={playing}>
-          {playing ? "Stoppen" : "Starten"}
+          {t(playing ? "WEBSITE.EXAMPLES.STOP_AUDIO_LOOP" : "WEBSITE.EXAMPLES.START_AUDIO_LOOP")}
         </button>
-          <button type="button" name="next-word" aria-label="Nächstes Wort"
+          <button type="button" name="next-word" aria-label={t("WEBSITE.EXAMPLES.NEXT")}
             className={`next-button ${styles["next-button"]}`}
             disabled={!manual || playing || loading || !concepts.length}
             onClick={() => {
@@ -216,7 +224,7 @@ function RandomRepeadWords() {
           </button>
         </div>
         <button type="button" name="open-settings" className={styles["quiz-card__settings-button"]}
-          aria-label="Einstellungen öffnen" aria-haspopup="dialog" aria-controls={settingsId}
+          aria-label={t("RANDOM_REPEAT_WORDS.OPEN_SETTINGS")} aria-haspopup="dialog" aria-controls={settingsId}
           onClick={() => {
             setPlaying(false);
             settingsRef.current.showModal();
@@ -226,31 +234,33 @@ function RandomRepeadWords() {
         <dialog ref={settingsRef} id={settingsId} className={styles["settings-dialog"]}
           aria-labelledby={settingsTitleId} onCancel={(event) => event.stopPropagation()}>
           <button type="button" name="close-settings" className={styles["settings-dialog__close"]}
-            aria-label="Einstellungen schließen" onClick={() => settingsRef.current.close()}>
+            aria-label={t("RANDOM_REPEAT_WORDS.CLOSE_SETTINGS")} onClick={() => settingsRef.current.close()}>
             <img src="/assets/xbox.svg" width={25} height={25} alt="" />
           </button>
-          <h2 id={settingsTitleId}>Einstellungen</h2>
+          <h2 id={settingsTitleId}>{t("RANDOM_REPEAT_WORDS.SETTINGS")}</h2>
           <div className={styles["quiz-card__settings"]}>
-          <label htmlFor={pauseId}>Pause zwischen Wörtern</label>
+          <label htmlFor={pauseId}>{t("RANDOM_REPEAT_WORDS.PAUSE")}</label>
           <select id={pauseId} name="pause" value={pause} disabled={playing || manual}
             onChange={handlePauseChange}>
-            <option value={1000}>1 Sekunde</option>
-            <option value={2000}>2 Sekunden</option>
-            <option value={3000}>3 Sekunden</option>
-            <option value={5000}>5 Sekunden</option>
+            <option value={1000}>{t("RANDOM_REPEAT_WORDS.SECONDS", { count: 1 })}</option>
+            <option value={2000}>{t("RANDOM_REPEAT_WORDS.SECONDS", { count: 2 })}</option>
+            <option value={3000}>{t("RANDOM_REPEAT_WORDS.SECONDS", { count: 3 })}</option>
+            <option value={5000}>{t("RANDOM_REPEAT_WORDS.SECONDS", { count: 5 })}</option>
           </select>
           <label htmlFor={manualId}>
             <input id={manualId} name="manual" type="checkbox" checked={manual} disabled={playing}
               onChange={(event) => setManual(event.target.checked)} />
-            Wörter manuell wechseln
+            {t("RANDOM_REPEAT_WORDS.MANUAL")}
           </label>
           </div>
         </dialog>
       </div>
       <p role="status" aria-live="polite" aria-atomic="true" className={styles["quiz-card__status"]}>
-        {error || (loading ? "Wörter werden geladen." : !language ? "Bitte wähle zuerst eine Sprache aus."
-          : playing ? `Wiedergabe läuft.${screenAwake ? " Der Bildschirm bleibt eingeschaltet." : ""}`
-          : concepts.length ? `${concepts.length} Wörter bereit. Wiedergabe gestoppt.` : "Keine Wörter vorhanden.")}
+        {errorKey ? t(errorKey) : loading ? t("RANDOM_REPEAT_WORDS.LOADING")
+          : !language ? t("RANDOM_REPEAT_WORDS.NO_LANGUAGE")
+          : playing ? t(screenAwake ? "RANDOM_REPEAT_WORDS.PLAYING_SCREEN_AWAKE" : "RANDOM_REPEAT_WORDS.PLAYING")
+          : concepts.length ? t("RANDOM_REPEAT_WORDS.READY", { count: concepts.length })
+          : t("WORD_AUDIO_LOOP.EMPTY")}
       </p>
     </dialog>
   );

@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import "./EditButton.scss";
 
-function EditButton({ to, className = "" }) {
+function EditButton({ to, className = "", label }) {
   return (
-    <Link to={to} className={`edit-button ${className}`.trim()}>
+    <Link to={to} className={`edit-button ${className}`.trim()} aria-label={label}>
       <svg
         width={40}
         height={40}

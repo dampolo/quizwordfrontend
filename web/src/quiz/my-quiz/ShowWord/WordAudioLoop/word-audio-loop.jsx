@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import useScreenWakeLock from "../../../../hooks/useScreenWakeLock";
 import styles from "./word-audio-loop.module.scss";
@@ -11,6 +12,7 @@ function stopSession(session) {
 }
 
 export default function WordAudioLoop({ translations, onClose }) {
+  const { t } = useTranslation();
   const playback = useRef(null);
   const [playing, setPlaying] = useState(false);
   const [answerHidden, setAnswerHidden] = useState(false);
@@ -28,7 +30,7 @@ export default function WordAudioLoop({ translations, onClose }) {
 
     const { speechSynthesis, SpeechSynthesisUtterance } = window;
     if (!speechSynthesis || !SpeechSynthesisUtterance) {
-      toast.error("Dein Browser unterstützt keine Sprachausgabe.");
+      toast.error(t("WEBSITE.EXAMPLES.AUDIO_UNAVAILABLE"));
       return;
     }
 
@@ -41,7 +43,7 @@ export default function WordAudioLoop({ translations, onClose }) {
       if (!session.active) return;
       stopSession(session);
       setPlaying(false);
-      toast.error("Die Sprachausgabe konnte nicht abgespielt werden.");
+      toast.error(t("WEBSITE.EXAMPLES.AUDIO_ERROR"));
     }
 
     function speak(index) {
@@ -69,7 +71,7 @@ export default function WordAudioLoop({ translations, onClose }) {
     <div >
       {screenAwake && (
         <p role="status" className={styles["quiz-card__wake-lock-message"]}>
-          Der Bildschirm bleibt während der Wiedergabe eingeschaltet.
+          {t("SHOW_WORD.SCREEN_AWAKE")}
         </p>
       )}
 
@@ -80,7 +82,7 @@ export default function WordAudioLoop({ translations, onClose }) {
         <button
           type="button"
           className={styles["quiz-card__cancel"]}
-          aria-label="Schließen"
+          aria-label={t("WEBSITE.EXAMPLES.CLOSE")}
           onClick={onClose}
         >
           <img width={25} height={25} src="/assets/xbox.svg" alt="" />
@@ -109,7 +111,7 @@ export default function WordAudioLoop({ translations, onClose }) {
             className={styles["quiz-card__toggle-answer"]}
             onClick={() => setAnswerHidden((hidden) => !hidden)}
             aria-label={
-              answerHidden ? "Antwort anzeigen" : "Antwort ausblenden"
+              t(answerHidden ? "WEBSITE.EXAMPLES.REVEAL" : "WEBSITE.EXAMPLES.HIDE_TRANSLATION")
             }
             aria-pressed={answerHidden}
           >
@@ -127,7 +129,7 @@ export default function WordAudioLoop({ translations, onClose }) {
           onClick={togglePlayback}
           aria-pressed={playing}
         >
-          {playing ? "Stoppen" : "Starten"}
+          {t(playing ? "WEBSITE.EXAMPLES.STOP_AUDIO_LOOP" : "WEBSITE.EXAMPLES.START_AUDIO_LOOP")}
         </button>
       </section>
     </div>

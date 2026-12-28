@@ -161,7 +161,7 @@
     "NATIVE_LANGUAGE": "Your native language:",
     "LEARNING_LANGUAGES": "Languages you’re learning:",
     "SIGN_IN": "Sign-in",
-    "SIGNED_IN_WITH_EMAIL": "You’re signed in with the email address {{email}}.",
+    "SIGNED_IN_WITH_EMAIL": "You’re signed in with {{email}}.",
     "DELETE_ACCOUNT": "Delete account",
     "DELETE_ACCOUNT_DESCRIPTION": "Deleting your account will remove all your words, quizzes and categories. This action cannot be undone."
   },
@@ -312,6 +312,61 @@
     "SAVED": "Word “{{word}}” was added!",
     "SAVE_ERROR": "The word could not be added.",
     "SAVE_AND_ADD_ANOTHER": "Save and add another word"
+  },
+  "SHOW_WORD": {
+    "TITLE": "View word",
+    "TIP": "Tip",
+    "EXAMPLE_SENTENCE": "Example sentence",
+    "REPEAT": "Repeat word",
+    "PRONOUNCE": "Pronounce “{{word}}”",
+    "LOAD_ERROR": "The word could not be loaded.",
+    "SCREEN_AWAKE": "The screen stays on during playback."
+  },
+  "PLAY_QUIZ": {
+    "INSTRUCTION": "Translate the word."
+  },
+  "HEAR_QUIZ": {
+    "INSTRUCTION": "Write the word you hear.",
+    "NO_HINT": "You haven't saved a hint.",
+    "ANSWER_LABEL": "Your translation",
+    "ANSWER_PLACEHOLDER": "Type your answer here…",
+    "SHOW_HINT": "Show hint",
+    "LOAD_ERROR": "The quiz could not be loaded.",
+    "SUBMIT_ERROR": "The quiz could not be submitted."
+  },
+  "MULTIPLE_CHOICE_QUIZ": {
+    "TITLE": "Multiple-choice quiz",
+    "PROMPT": "What is the correct translation for:"
+  },
+  "WORD_AUDIO_LOOP": {
+    "PROGRESS": "Review progress",
+    "EMPTY": "No words available.",
+    "LOAD_ERROR": "The quiz could not be loaded."
+  },
+  "RANDOM_REPEAT_WORDS": {
+    "BACK": "Back to all words",
+    "START_HINT": "Start the review.",
+    "SETTINGS": "Settings",
+    "OPEN_SETTINGS": "Open settings",
+    "CLOSE_SETTINGS": "Close settings",
+    "PAUSE": "Pause between words",
+    "SECONDS_one": "{{count}} second",
+    "SECONDS_other": "{{count}} seconds",
+    "MANUAL": "Advance words manually",
+    "LOADING": "Loading words.",
+    "NO_LANGUAGE": "Choose a language first.",
+    "NO_REPEAT_WORDS": "There are no words to review.",
+    "LOAD_ERROR": "The random words could not be loaded.",
+    "CACHE_ERROR": "The words could not be saved on this device. Playback will continue for this session.",
+    "PAUSE_SAVE_ERROR": "The pause setting could not be saved on this device.",
+    "PLAYING": "Playback is running.",
+    "PLAYING_SCREEN_AWAKE": "Playback is running. The screen will stay on.",
+    "READY_one": "{{count}} word ready. Playback stopped.",
+    "READY_other": "{{count}} words ready. Playback stopped."
+  },
+  "SCREEN_WAKE_LOCK": {
+    "UNAVAILABLE": "Your browser can't automatically keep the screen on.",
+    "ERROR": "The screen could not be kept on."
   },
   "EDIT_WORD": {
     "DESCRIPTION": "Here you can edit your word and its translation.",
@@ -477,8 +532,11 @@
     "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
+    "TITLE": "Your results",
     "WORD": "WORD",
     "ANSWER": "ANSWER",
+    "CORRECT_ANSWER": "Correct answer",
+    "REPEAT": "Repeat quiz",
     "MEANING": "MEANING"
   },
   "LOGIN": {
@@ -579,6 +637,10 @@
       "WHO": {
         "QUESTION": "Who is Quiz Word for?",
         "ANSWER": "Quiz Word was created for everyone who enjoys learning languages."
+      },
+      "DELETE_ACCOUNT": {
+        "QUESTION": "Can I delete my account?",
+        "ANSWER": "You can delete your account at any time. This will delete all your words, quizzes, and categories."
       }
     },
     "FONT_ERROR": "The font could not be loaded. Please restart the app.",

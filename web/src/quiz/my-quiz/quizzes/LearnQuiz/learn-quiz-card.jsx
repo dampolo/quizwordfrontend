@@ -6,9 +6,9 @@ export default function LearnQuizCard({
   words,
   onClose,
   titleId,
-  closeLabel = "Close",
-  nextLabel = "Weiter",
-  progressLabel = "Quizfortschritt",
+  closeLabel,
+  nextLabel,
+  progressLabel,
 }) {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const totalQuestions = words.length;

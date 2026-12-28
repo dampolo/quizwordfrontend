@@ -163,7 +163,7 @@
     "NATIVE_LANGUAGE": "Twój język ojczysty:",
     "LEARNING_LANGUAGES": "Języki, których się uczysz:",
     "SIGN_IN": "Logowanie",
-    "SIGNED_IN_WITH_EMAIL": "Adres e-mail użyty do logowania to {{email}}.",
+    "SIGNED_IN_WITH_EMAIL": "Jesteś zalogowany z {{email}}.",
     "DELETE_ACCOUNT": "Usuń konto",
     "DELETE_ACCOUNT_DESCRIPTION": "Usunięcie konta spowoduje skasowanie wszystkich Twoich słów, quizów i kategorii. Tej operacji nie można cofnąć."
   },
@@ -321,6 +321,65 @@
     "SAVE_ERROR": "Nie udało się dodać słowa.",
     "SAVE_AND_ADD_ANOTHER": "Zapisz i dodaj kolejne słowo"
   },
+  "SHOW_WORD": {
+    "TITLE": "Zobacz słowo",
+    "TIP": "Podpowiedź",
+    "EXAMPLE_SENTENCE": "Przykładowe zdanie",
+    "REPEAT": "Powtórz słowo",
+    "PRONOUNCE": "Odtwórz wymowę słowa „{{word}}”",
+    "LOAD_ERROR": "Nie udało się wczytać słowa.",
+    "SCREEN_AWAKE": "Ekran pozostanie włączony podczas odtwarzania."
+  },
+  "PLAY_QUIZ": {
+    "INSTRUCTION": "Przetłumacz słowo."
+  },
+  "HEAR_QUIZ": {
+    "INSTRUCTION": "Wpisz słowo, które słyszysz.",
+    "NO_HINT": "Nie masz zapisanej podpowiedzi.",
+    "ANSWER_LABEL": "Twoje tłumaczenie",
+    "ANSWER_PLACEHOLDER": "Wpisz odpowiedź…",
+    "SHOW_HINT": "Pokaż podpowiedź",
+    "LOAD_ERROR": "Nie udało się wczytać quizu.",
+    "SUBMIT_ERROR": "Nie udało się przesłać odpowiedzi."
+  },
+  "MULTIPLE_CHOICE_QUIZ": {
+    "TITLE": "Quiz z wyborem odpowiedzi",
+    "PROMPT": "Która odpowiedź jest poprawnym tłumaczeniem słowa:"
+  },
+  "WORD_AUDIO_LOOP": {
+    "PROGRESS": "Postęp powtórki",
+    "EMPTY": "Brak słów.",
+    "LOAD_ERROR": "Nie udało się wczytać quizu."
+  },
+  "RANDOM_REPEAT_WORDS": {
+    "BACK": "Wróć do wszystkich słów",
+    "START_HINT": "Rozpocznij powtórkę.",
+    "SETTINGS": "Ustawienia",
+    "OPEN_SETTINGS": "Otwórz ustawienia",
+    "CLOSE_SETTINGS": "Zamknij ustawienia",
+    "PAUSE": "Przerwa między słowami",
+    "SECONDS_one": "{{count}} sekunda",
+    "SECONDS_few": "{{count}} sekundy",
+    "SECONDS_many": "{{count}} sekund",
+    "SECONDS_other": "{{count}} sekundy",
+    "MANUAL": "Przełączaj słowa ręcznie",
+    "LOADING": "Wczytywanie słów.",
+    "NO_LANGUAGE": "Najpierw wybierz język.",
+    "NO_REPEAT_WORDS": "Brak słów do powtórki.",
+    "LOAD_ERROR": "Nie udało się wczytać losowych słów.",
+    "CACHE_ERROR": "Nie udało się zapisać słów na tym urządzeniu. Odtwarzanie będzie kontynuowane w tej sesji.",
+    "PAUSE_SAVE_ERROR": "Nie udało się zapisać ustawienia przerwy na tym urządzeniu.",
+    "PLAYING": "Trwa odtwarzanie.",
+    "PLAYING_SCREEN_AWAKE": "Trwa odtwarzanie. Ekran pozostanie włączony.",
+    "READY_one": "{{count}} słowo gotowe do powtórki. Odtwarzanie zatrzymane.",
+    "READY_few": "{{count}} słowa gotowe do powtórki. Odtwarzanie zatrzymane.",
+    "READY_many": "{{count}} słów gotowych do powtórki. Odtwarzanie zatrzymane.",
+    "READY_other": "{{count}} słowa gotowe do powtórki. Odtwarzanie zatrzymane."
+  },
+  "SCREEN_WAKE_LOCK": {
+    "UNAVAILABLE": "Twoja przeglądarka nie może automatycznie utrzymać włączonego ekranu.",
+    "ERROR": "Nie udało się utrzymać włączonego ekranu."
+  },
   "EDIT_WORD": {
     "DESCRIPTION": "Tutaj możesz edytować słowo i jego tłumaczenie.",
     "TARGET_TIP_PLACEHOLDER": "Końcówka brzmi jak angielskie słowo „silence”",
@@ -405,8 +464,11 @@
     "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
+    "TITLE": "Twoje wyniki",
     "WORD": "SŁOWO",
     "ANSWER": "ODPOWIEDŹ",
+    "CORRECT_ANSWER": "Poprawna odpowiedź",
+    "REPEAT": "Powtórz quiz",
     "MEANING": "Znaczenie"
   },
   "LOGIN": {
@@ -506,6 +568,10 @@
       "WHO": {
         "QUESTION": "Dla kogo jest Quiz Word?",
         "ANSWER": "Quiz Word powstał z myślą o wszystkich, którzy lubią uczyć się języków."
+      },
+      "DELETE_ACCOUNT": {
+        "QUESTION": "Czy mogę usunąć konto?",
+        "ANSWER": "Możesz usunąć konto w dowolnym momencie. Spowoduje to usunięcie wszystkich Twoich słów, quizów i kategorii."
       }
     },
     "FONT_ERROR": "Nie udało się wczytać czcionki. Uruchom aplikację ponownie.",

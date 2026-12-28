@@ -5,10 +5,12 @@ import {
   useNavigate,
   useSearchParams,
 } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import styles from "./quiz-results.module.scss";
 import BackButton from "../../../../components/BackButton/BackButton";
 
 function QuizResults() {
+  const { t } = useTranslation();
   const { id } = useParams();
   const { state } = useLocation();
   const [searchParams] = useSearchParams();
@@ -29,11 +31,13 @@ function QuizResults() {
 
   return (
     <section className={styles["results"]}>
-      <BackButton to={`/my-quiz/${id}/all-quiz-words/`} />
+      <BackButton to={`/my-quiz/${id}/all-quiz-words/`} label={t("MOBILE.GO_BACK")} />
       <div className={styles["vocabulary-card"]}>
         <div className={styles["card-header"]}>
-          <h3>Deine Ergebnise</h3>
-          <span className={styles["badge"]}>{details.length} Wörter</span>
+          <h3>{t("QUIZ_RESULTS.TITLE")}</h3>
+          <span className={styles["badge"]}>
+            {t("ACTIVE_QUIZZES.WORD_COUNT", { count: details.length })}
+          </span>
         </div>
 
         <div className={styles["table"]}>
@@ -51,19 +55,19 @@ function QuizResults() {
               </div>
 
               <div className={styles["column"]}>
-                <span className={styles["label"]}>Wort</span>
+                <span className={styles["label"]}>{t("QUIZ_RESULTS.WORD")}</span>
                 <h4>{item.source_word}</h4>
               </div>
 
               <div className={styles["column"]}>
-                <span className={styles["label"]}>Antwort</span>
+                <span className={styles["label"]}>{t("QUIZ_RESULTS.ANSWER")}</span>
                 <p className={!item.is_correct ? styles["incorrect"] : ""}>
                   {item.user_answer}
                 </p>
               </div>
 
               <div className={styles["column"]}>
-                <span className={styles["label"]}>Richtig</span>
+                <span className={styles["label"]}>{t("QUIZ_RESULTS.CORRECT_ANSWER")}</span>
                 <p className={styles["correct"]}>{item.correct_answer}</p>
               </div>
             </div>
@@ -75,13 +79,13 @@ function QuizResults() {
           className={`main-quiz-button-cancel ${styles["cancel-btn"]}`}
           to={`/my-quiz/${id}/all-quiz-words/`}
         >
-          Zurück
+          {t("MOBILE.GO_BACK")}
         </Link>
         <Link
           className={`main-quiz-button ${styles["save-btn"]}`}
           onClick={repead}
         >
-          Wiederholen
+          {t("QUIZ_RESULTS.REPEAT")}
         </Link>
       </div>
     </section>

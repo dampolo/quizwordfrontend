@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import useVocabulary from "../../../../context/vocabulary/useVocabulary";
 import { toast } from "react-toastify";
+import i18n from "../../../../i18n/i18n";
 import RandomRepeadWords from "./random-repead-words";
 
 vi.mock("../../../../context/vocabulary/useVocabulary", () => ({ default: vi.fn() }));
@@ -69,7 +70,7 @@ it("hides the answer from assistive technology and keeps a stable heading", asyn
   fireEvent.click(hideAnswer);
   expect(answer.getAttribute("aria-hidden")).toBe("true");
   expect(hideAnswer.getAttribute("aria-pressed")).toBe("true");
-  expect(container.querySelector("h1").textContent).toBe("Zufällige Wörter wiederholen");
+  expect(container.querySelector("h1").textContent).toBe(i18n.t("YOUR_VOCABULARY.REPEAT_TITLE"));
 });
 
 it("opens settings in a separate dialog and stops playback without refetching", async () => {
@@ -119,6 +120,25 @@ it("supports manual navigation and stops after speaking one pair", async () => {
   expect(fetchWord).toHaveBeenCalledTimes(1);
   fireEvent.click(manual);
   expect(getNext().disabled).toBe(true);
+});
+
+it("updates playback labels when the interface language changes without restarting speech", async () => {
+  const { button, fetchWord, status } = await setup();
+  const originalLanguage = i18n.language;
+  const { speak, cancel } = window.speechSynthesis;
+  fireEvent.click(button);
+  const cancellationCount = cancel.mock.calls.length;
+
+  try {
+    await act(async () => { await i18n.changeLanguage("pl"); });
+    expect(button.textContent).toBe(i18n.t("WEBSITE.EXAMPLES.STOP_AUDIO_LOOP"));
+    expect(status.textContent).toBe(i18n.t("RANDOM_REPEAT_WORDS.PLAYING"));
+    expect(speak).toHaveBeenCalledTimes(1);
+    expect(cancel).toHaveBeenCalledTimes(cancellationCount);
+    expect(fetchWord).toHaveBeenCalledTimes(1);
+  } finally {
+    await act(async () => { await i18n.changeLanguage(originalLanguage); });
+  }
 });
 
 it("caches the full list, speaks both translations, pauses and advances without another request", async () => {
@@ -198,7 +218,7 @@ it("does not overlap slow requests and reports a failed request once", async () 
   await act(async () => vi.advanceTimersByTime(3000));
   expect(fetchWord).toHaveBeenCalledTimes(1);
   await act(async () => reject(new Error("Failed")));
-  expect(toast.error).toHaveBeenCalledWith("Failed");
+  expect(toast.error).toHaveBeenCalledWith(i18n.t("RANDOM_REPEAT_WORDS.LOAD_ERROR"));
   await act(async () => vi.advanceTimersByTime(2000));
   expect(fetchWord).toHaveBeenCalledTimes(1);
 });

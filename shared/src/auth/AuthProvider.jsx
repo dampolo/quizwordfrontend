@@ -38,6 +38,7 @@ export function AuthProvider({ children, api, session, onProfileError = console.
         credentials: "include",
       });
 
+      
       if (response.status === 401) {
         const refreshResponse = await request(`${api}token/refresh/`, {
           method: "POST",
@@ -59,7 +60,7 @@ export function AuthProvider({ children, api, session, onProfileError = console.
         throw new Error("Not authenticated");
       }
 
-      const user = await response.json();
+      const user = await response.json();      
       setUser(user);
 
       // Avatar must be loaded after log in that why getProfile() 

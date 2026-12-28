@@ -161,7 +161,7 @@
     "NATIVE_LANGUAGE": "Deine Muttersprache:",
     "LEARNING_LANGUAGES": "Deine Lernsprachen:",
     "SIGN_IN": "Anmeldung",
-    "SIGNED_IN_WITH_EMAIL": "Du bist mit der E-Mail-Adresse {{email}} angemeldet.",
+    "SIGNED_IN_WITH_EMAIL": "Du bist mit {{email}} angemeldet.",
     "DELETE_ACCOUNT": "Konto löschen",
     "DELETE_ACCOUNT_DESCRIPTION": "Wenn du dein Konto löschst, werden alle deine Wörter, Quizze und Kategorien entfernt. Diese Aktion kann nicht rückgängig gemacht werden."
   },
@@ -312,6 +312,61 @@
     "SAVED": "Wort „{{word}}“ wurde hinzugefügt!",
     "SAVE_ERROR": "Das Wort konnte nicht hinzugefügt werden.",
     "SAVE_AND_ADD_ANOTHER": "Speichern und ein weiteres Wort hinzufügen"
+  },
+  "SHOW_WORD": {
+    "TITLE": "Wort ansehen",
+    "TIP": "Tipp",
+    "EXAMPLE_SENTENCE": "Beispielsatz",
+    "REPEAT": "Wort wiederholen",
+    "PRONOUNCE": "„{{word}}“ aussprechen",
+    "LOAD_ERROR": "Das Wort konnte nicht geladen werden.",
+    "SCREEN_AWAKE": "Der Bildschirm bleibt während der Wiedergabe eingeschaltet."
+  },
+  "PLAY_QUIZ": {
+    "INSTRUCTION": "Übersetze das Wort."
+  },
+  "HEAR_QUIZ": {
+    "INSTRUCTION": "Schreib das Wort, das du hörst.",
+    "NO_HINT": "Du hast keinen Hinweis hinterlegt.",
+    "ANSWER_LABEL": "Deine Übersetzung",
+    "ANSWER_PLACEHOLDER": "Gib deine Antwort ein …",
+    "SHOW_HINT": "Hinweis anzeigen",
+    "LOAD_ERROR": "Das Quiz konnte nicht geladen werden.",
+    "SUBMIT_ERROR": "Das Quiz konnte nicht abgeschickt werden."
+  },
+  "MULTIPLE_CHOICE_QUIZ": {
+    "TITLE": "Multiple-Choice-Quiz",
+    "PROMPT": "Was ist die richtige Übersetzung für:"
+  },
+  "WORD_AUDIO_LOOP": {
+    "PROGRESS": "Fortschritt der Wiederholung",
+    "EMPTY": "Keine Wörter vorhanden.",
+    "LOAD_ERROR": "Das Quiz konnte nicht geladen werden."
+  },
+  "RANDOM_REPEAT_WORDS": {
+    "BACK": "Zurück zu allen Wörtern",
+    "START_HINT": "Starte die Wiederholung.",
+    "SETTINGS": "Einstellungen",
+    "OPEN_SETTINGS": "Einstellungen öffnen",
+    "CLOSE_SETTINGS": "Einstellungen schließen",
+    "PAUSE": "Pause zwischen Wörtern",
+    "SECONDS_one": "{{count}} Sekunde",
+    "SECONDS_other": "{{count}} Sekunden",
+    "MANUAL": "Wörter manuell wechseln",
+    "LOADING": "Wörter werden geladen.",
+    "NO_LANGUAGE": "Bitte wähle zuerst eine Sprache aus.",
+    "NO_REPEAT_WORDS": "Keine Wörter zum Wiederholen vorhanden.",
+    "LOAD_ERROR": "Zufällige Wörter konnten nicht geladen werden.",
+    "CACHE_ERROR": "Die Wörter konnten nicht lokal gespeichert werden. Die Wiedergabe läuft für diese Sitzung weiter.",
+    "PAUSE_SAVE_ERROR": "Die Pause konnte nicht lokal gespeichert werden.",
+    "PLAYING": "Wiedergabe läuft.",
+    "PLAYING_SCREEN_AWAKE": "Wiedergabe läuft. Der Bildschirm bleibt eingeschaltet.",
+    "READY_one": "{{count}} Wort bereit. Wiedergabe gestoppt.",
+    "READY_other": "{{count}} Wörter bereit. Wiedergabe gestoppt."
+  },
+  "SCREEN_WAKE_LOCK": {
+    "UNAVAILABLE": "Dein Browser kann den Bildschirm nicht automatisch wach halten.",
+    "ERROR": "Der Bildschirm konnte nicht wach gehalten werden."
   },
   "EDIT_WORD": {
     "DESCRIPTION": "Hier kannst du dein Wort und seine Übersetzung bearbeiten.",
@@ -478,8 +533,11 @@
     "DELETE": "Delete"
   },
   "QUIZ_RESULTS": {
+    "TITLE": "Deine Ergebnisse",
     "WORD": "WORT",
     "ANSWER": "ANTWORT",
+    "CORRECT_ANSWER": "Richtige Antwort",
+    "REPEAT": "Wiederholen",
     "MEANING": "Bedeutung"
   },
   "LOGIN": {
@@ -579,6 +637,10 @@
       "WHO": {
         "QUESTION": "Für wen ist Quiz Word?",
         "ANSWER": "Quiz Word wurde für alle Menschen erstellt, die gerne Sprachen lernen."
+      },
+      "DELETE_ACCOUNT": {
+        "QUESTION": "Kann ich mein Konto löschen?",
+        "ANSWER": "Du kannst dein Konto jederzeit löschen. Dabei werden alle deine Wörter, Quizze und Kategorien gelöscht."
       }
     },
     "FONT_ERROR": "Die Schrift konnte nicht geladen werden. Bitte starte die App erneut.",

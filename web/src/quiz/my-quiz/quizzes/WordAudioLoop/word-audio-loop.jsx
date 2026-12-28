@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { toast } from "react-toastify";
 import useQuiz from "../../../../context/quiz/useQuiz";
@@ -7,6 +8,7 @@ import styles from "./word-audio-loop.module.scss";
 import useScreenWakeLock from "../../../../hooks/useScreenWakeLock";
 
 function WordAudioLoop({ reverse = false }) {
+  const { t } = useTranslation();
   const firstTranslation = reverse ? 1 : 0;
   const secondTranslation = reverse ? 0 : 1;
   const { id } = useParams();
@@ -30,6 +32,10 @@ function WordAudioLoop({ reverse = false }) {
     ) ?? [];
   const current = concepts[currentQuestion];
 
+  const showLoadError = useEffectEvent(() => {
+    toast.error(t("WORD_AUDIO_LOOP.LOAD_ERROR"));
+  });
+
   useEffect(() => {
     let mounted = true;
     async function load() {
@@ -43,7 +49,7 @@ function WordAudioLoop({ reverse = false }) {
         
         if (mounted) setQuiz(data);
       } catch {
-        if (mounted) toast.error("Das Quiz konnte nicht geladen werden.");
+        if (mounted) showLoadError();
       } finally {
         if (mounted) setLoading(false);
       }
@@ -73,7 +79,7 @@ function WordAudioLoop({ reverse = false }) {
       return;
     }
     if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-      toast.error("Dein Browser unterstützt keine Sprachausgabe.");
+      toast.error(t("WEBSITE.EXAMPLES.AUDIO_UNAVAILABLE"));
       return;
     }
     if (!concepts.length) return;
@@ -109,7 +115,7 @@ function WordAudioLoop({ reverse = false }) {
       utterance.onerror = () => {
         if (!session.active) return;
         stop();
-        toast.error("Die Sprachausgabe konnte nicht abgespielt werden.");
+        toast.error(t("WEBSITE.EXAMPLES.AUDIO_ERROR"));
       };
       try {
         window.speechSynthesis.speak(utterance);
@@ -139,7 +145,7 @@ function WordAudioLoop({ reverse = false }) {
           {current?.translations[secondTranslation].language_name}
         </span>
         <div className={styles.progress} role="progressbar"
-          aria-label="Fortschritt der Wiederholung" aria-valuemin={0}
+          aria-label={t("WORD_AUDIO_LOOP.PROGRESS")} aria-valuemin={0}
           aria-valuemax={concepts.length || 1} aria-valuenow={current ? currentQuestion + 1 : 0}>
           <span className={styles["progress__fill"]}
             style={{ width: `${current ? ((currentQuestion + 1) / concepts.length) * 100 : 0}%` }} />
@@ -154,15 +160,15 @@ function WordAudioLoop({ reverse = false }) {
           className={styles["quiz-card__cancel"]}
           onClick={cancel}
         >
-          <img width={25} height={25} src="/assets/xbox.svg" alt="Close" />
+          <img width={25} height={25} src="/assets/xbox.svg" alt={t("WEBSITE.EXAMPLES.CLOSE")} />
         </button>
         <div className={styles["quiz-card__header"]}>
           {loading ? (
-            <PreLoader />
+            <PreLoader label={t("LOGIN.LOADING")} />
           ) : (
             <h1 className={styles["quiz-card__title-learn"]}>
               {current?.translations[firstTranslation].word ||
-                "Keine Wörter vorhanden."}
+                t("WORD_AUDIO_LOOP.EMPTY")}
             </h1>
           )}
         </div>
@@ -180,7 +186,7 @@ function WordAudioLoop({ reverse = false }) {
             className={styles["quiz-card__toggle-answer"]}
             onClick={() => setAnswerHidden((hidden) => !hidden)}
             aria-label={
-              answerHidden ? "Antwort anzeigen" : "Antwort ausblenden"
+              t(answerHidden ? "WEBSITE.EXAMPLES.REVEAL" : "WEBSITE.EXAMPLES.HIDE_TRANSLATION")
             }
             aria-pressed={answerHidden}
             disabled={loading || !current}
@@ -201,12 +207,12 @@ function WordAudioLoop({ reverse = false }) {
           disabled={loading || !current}
           aria-pressed={playing}
         >
-          <span>{playing ? "Stoppen" : "Starten"}</span>
+          <span>{t(playing ? "WEBSITE.EXAMPLES.STOP_AUDIO_LOOP" : "WEBSITE.EXAMPLES.START_AUDIO_LOOP")}</span>
         </button>
       </div>
       {screenAwake && (
         <p role="status" className={styles["quiz-card__wake-lock-message"]}>
-          Der Bildschirm bleibt während der Wiedergabe eingeschaltet.
+          {t("SHOW_WORD.SCREEN_AWAKE")}
         </p>
       )}
     </section>

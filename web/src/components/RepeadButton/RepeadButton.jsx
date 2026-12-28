@@ -1,12 +1,12 @@
 import "./RepeadButton.scss";
 
-function RepeadButton({ onClick, disabled, className = "" }) {
+function RepeadButton({ onClick, disabled, className = "", label }) {
   return (
     <button
       type="button"
       onClick={onClick}
       disabled={disabled}
-      aria-label="Wort wiederholen"
+      aria-label={label}
       className={`repead-button ${className}`}
     >
       <svg

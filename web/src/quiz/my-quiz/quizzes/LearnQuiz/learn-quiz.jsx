@@ -1,9 +1,11 @@
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import LearnQuizCard from "./learn-quiz-card";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import useQuiz from "../../../../context/quiz/useQuiz";
 
 function LearnQuiz() {
+  const { t } = useTranslation();
   const [quiz, setQuiz] = useState(null);
   const { id } = useParams();
   const { getQuizWords } = useQuiz();
@@ -41,6 +43,9 @@ function LearnQuiz() {
           target: translations[1]?.word,
         })) ?? []}
         onClose={cancel}
+        closeLabel={t("WEBSITE.EXAMPLES.CLOSE")}
+        nextLabel={t("WEBSITE.EXAMPLES.LEARN_NEXT")}
+        progressLabel={t("WEBSITE.EXAMPLES.PROGRESS")}
       />
     </section>
   );

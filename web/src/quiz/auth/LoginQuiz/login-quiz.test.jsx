@@ -223,7 +223,7 @@ it("logs in with the entered credentials and navigates after success", async () 
   expect(login).toHaveBeenCalledTimes(1);
   expect(login).toHaveBeenCalledWith("test@example.com", "StrongPass123!");
   await waitFor(() => {
-    expect(navigate).toHaveBeenCalledWith("/my-quiz/all-words");
+    expect(navigate).toHaveBeenCalledWith("/my-quiz");
   });
 });
 

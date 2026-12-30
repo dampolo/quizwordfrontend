@@ -556,6 +556,10 @@
     "PRIVACY_3": "i wyrażam zgodę na przetwarzanie moich danych na opisanych w niej zasadach.",
     "CHECKBOX": "Zaakceptuj politykę prywatności."
   },
+  "PRICE": {
+    "TITLE": "Cennik",
+    "FREE": "Quiz Word jest całkowicie bezpłatny."
+  },
   "MOBILE": {
     "HOME": "Strona główna",
     "HOME_LABEL": "Strona główna Quiz Word",
@@ -563,8 +567,6 @@
     "LANGUAGE": "Język",
     "BOARD_LABEL": "Przegląd nauki w Quiz Word",
     "BOARD_CAPTION": "Twoje słowa. Twoje tempo. Twoje postępy.",
-    "PRICE_TITLE": "Cennik",
-    "FREE": "Quiz Word jest całkowicie bezpłatny.",
     "CONTACT_OPEN": "Otwórz formularz kontaktowy ↗",
     "CONTACT_NOTE": "Formularz kontaktowy otworzy się na naszej stronie internetowej.",
     "FAQ_TITLE": "Najczęściej zadawane pytania",

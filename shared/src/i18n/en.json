@@ -514,6 +514,11 @@
     "ACCOUNT_DELETED": "Your account has been deleted.",
     "CONTACT_SENT": "Thanks for your message!"
   },
+  "PAGE_NOT_FOUND": {
+    "TITLE": "Page not found",
+    "DESCRIPTION": "The page you’re looking for doesn’t exist.",
+    "BACK_TO_HOME": "Back to the homepage"
+  },
   "VERIFY_EMAIL_REQUIRED": {
     "TITLE": "Verify your email",
     "DESCRIPTION": "Please verify your email address. You'll find the verification link in your inbox.",

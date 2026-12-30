@@ -514,6 +514,11 @@
     "ACCOUNT_DELETED": "Dein Konto wurde erfolgreich gelöscht.",
     "CONTACT_SENT": "Danke für deine Nachricht!"
   },
+  "PAGE_NOT_FOUND": {
+    "TITLE": "Seite nicht gefunden",
+    "DESCRIPTION": "Die gesuchte Seite existiert nicht.",
+    "BACK_TO_HOME": "Zur Startseite"
+  },
   "VERIFY_EMAIL_REQUIRED": {
     "TITLE": "E-Mail bestätigen",
     "DESCRIPTION": "Bitte bestätige deine E-Mail-Adresse. Den Bestätigungslink findest du in deinem Postfach.",

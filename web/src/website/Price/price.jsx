@@ -1,14 +1,20 @@
-import "./price.scss"
+import { useTranslation } from "react-i18next";
+import PageTitle from "../../components/PageTitle/PageTitle";
+import "./price.scss";
 
 function Price() {
-    return (
-        <main className="main-price">
-            <section className="price">
-                <h1 className="title">Preise</h1>
-                <p>Quiz word is komplett kostenlos.</p>
-            </section>
-        </main>
-    )   
+  const { t } = useTranslation();
+  const title = t("PRICE.TITLE");
+
+  return (
+    <main className="main-price">
+      <PageTitle title={title} />
+      <section className="price">
+        <h1 className="title">{title}</h1>
+        <p>{t("PRICE.FREE")}</p>
+      </section>
+    </main>
+  );
 }
 
 export default Price;

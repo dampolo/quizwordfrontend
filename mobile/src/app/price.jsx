@@ -12,10 +12,10 @@ export default function Price() {
   return (
     <PublicLayout>
       <View style={[styles.container, styles.section]}>
-        <Text accessibilityRole="header" style={styles.heading}>{t('MOBILE.PRICE_TITLE')}</Text>
+        <Text accessibilityRole="header" style={styles.heading}>{t('PRICE.TITLE')}</Text>
         <View style={styles.card}>
           <Text style={styles.title}>0 €</Text>
-          <Text style={resets.text}>{t('MOBILE.FREE')}</Text>
+          <Text style={resets.text}>{t('PRICE.FREE')}</Text>
           <Link href="https://quiz-word.com/create-account" asChild>
             <Pressable accessibilityRole="link" style={priceStyles.registerButton}>
               {({ pressed }) => <Text style={[priceStyles.registerButtonText, pressed && styles.pressed]}>{t('WEBSITE.CTA.BUTTON')}</Text>}

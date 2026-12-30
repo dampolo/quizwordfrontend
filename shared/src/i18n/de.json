@@ -541,6 +541,10 @@
     "PRIVACY_3": "gelesen und stimme der Verarbeitung meiner Daten wie beschrieben zu.",
     "CHECKBOX": "Bitte akzeptiere die Datenschutzerklärung."
   },
+  "PRICE": {
+    "TITLE": "Preise",
+    "FREE": "Quiz Word ist komplett kostenlos."
+  },
   "MOBILE": {
     "HOME": "Startseite",
     "HOME_LABEL": "Quiz Word Startseite",
@@ -548,8 +552,6 @@
     "LANGUAGE": "Sprache",
     "BOARD_LABEL": "Quiz Word Lernübersicht",
     "BOARD_CAPTION": "Deine Wörter. Dein Tempo. Dein Fortschritt.",
-    "PRICE_TITLE": "Preise",
-    "FREE": "Quiz Word ist komplett kostenlos.",
     "CONTACT_OPEN": "Kontaktformular öffnen ↗",
     "CONTACT_NOTE": "Das Kontaktformular öffnet sich auf unserer Website.",
     "FAQ_TITLE": "Die häufigsten Fragen",

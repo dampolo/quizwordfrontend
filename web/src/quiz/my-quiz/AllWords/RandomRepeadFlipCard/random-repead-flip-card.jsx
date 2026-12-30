@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { toast } from "react-toastify";
 import useVocabulary from "../../../../context/vocabulary/useVocabulary";
 import PreLoader from "../../../../components/PreLoader/PreLoader";
@@ -7,10 +8,12 @@ import SpeakButton from "../../../../components/SpeakButton/SpeakButton";
 import styles from "./random-repead-flip-card.module.scss";
 
 function RandomRepeadFlipCard() {
+  const { t } = useTranslation();
   const { getRandomRepeatWords, speakWord, speakActive } = useVocabulary();
   const [params] = useSearchParams();
   const language = params.get("language");
   const navigate = useNavigate();
+  const allWordsUrl = `/my-quiz/all-words?${params}`;
   const [result, setResult] = useState(null);
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
@@ -45,26 +48,34 @@ function RandomRepeadFlipCard() {
               (item) => item?.translations?.[0]?.word && item?.translations?.[1]?.word,
             )
           : [];
+        if (concepts.length === 0) {
+          toast.error(t("RANDOM_REPEAT_WORDS.NO_REPEAT_WORDS"));
+          navigate(allWordsUrl, { replace: true });
+          return;
+        }
+
         setCurrentQuestion(0);
         setIsFlipped(false);
         setPendingDirection(null);
         setResult({ language, concepts });
       } catch (error) {
         if (!controller.signal.aborted) {
-          const message = error.message || "Die Karteikarten konnten nicht geladen werden.";
-          setResult({ language, error: message });
+          const message =
+            error.response?.detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");
+
           toast.error(message);
+          navigate(allWordsUrl, { replace: true });
         }
       }
     }
 
     loadCards();
     return () => controller.abort();
-  }, [language, getRandomRepeatWords]);
+  }, [language, getRandomRepeatWords, allWordsUrl, navigate, t]);
 
 
   function cancel() {
-    navigate(`/my-quiz/all-words?${params}`);
+    navigate(allWordsUrl);
   }
 
 
@@ -150,10 +161,6 @@ function RandomRepeadFlipCard() {
 
     setPendingDirection(null);
   }
-
-  const status = !language
-    ? "Bitte wähle zuerst eine Sprache aus."
-    : currentResult?.error;
 
   return (
     <section className={`play-quiz ${styles["play-quiz"]}`}>
@@ -395,7 +402,11 @@ function RandomRepeadFlipCard() {
         </div>
       ) : (
         <div className={styles["quiz-card"]}>
-          {status ? <p role="status">{status}</p> : <PreLoader />}
+          {language ? (
+            <PreLoader />
+          ) : (
+            <p role="status">{t("RANDOM_REPEAT_WORDS.NO_LANGUAGE")}</p>
+          )}
           <button type="button" className={styles["quiz-card__cancel"]}
             aria-label="Zurück zu allen Wörtern" onClick={cancel}>
             <img width={25} height={25} src="/assets/xbox.svg" alt="" />

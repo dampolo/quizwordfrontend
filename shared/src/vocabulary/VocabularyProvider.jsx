@@ -53,7 +53,12 @@ export function VocabularyProvider({ children, api: apiOverride, apiFetch: fetch
       credentials: "include",
       signal,
     });
-    if (!response.ok) throw new Error("ZufÃ¤llige WÃ¶rter konnten nicht geladen werden.");
+    if (!response.ok) {
+      const error = new Error("Zufällige Wörter konnten nicht geladen werden.");
+      error.response = await response.json().catch(() => null);
+      error.status = response.status;
+      throw error;
+    }
     return await response.json();
   }, [api, apiFetch]);
 

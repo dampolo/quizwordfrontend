@@ -5,7 +5,7 @@ import { useAuth } from "@quizword/shared/auth/useAuth";
 
 function Price() {
   const { t } = useTranslation();
-  const { user, profile } = useAuth();
+  const { user } = useAuth();
   const title = t("PRICE.TITLE");
 
   return (
@@ -13,7 +13,7 @@ function Price() {
       <PageTitle title={title} />
       <section className="price">
         <h1 className="title">{title}</h1>
-        {user | profile && user.is_superuser === true || profile.is_superuser === true && <p>{t("PRICE.FREE")}</p>}
+        {user && user.is_superuser === false && <p>{t("PRICE.FREE")}</p>}
       </section>
     </main>
   );

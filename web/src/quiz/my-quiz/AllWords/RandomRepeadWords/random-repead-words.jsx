@@ -39,8 +39,8 @@ function RandomRepeadWords() {
   const settingsTitleId = useId();
   const current = concepts[conceptIndex];
   const screenAwake = useScreenWakeLock(playing);
-  const showError = useEffectEvent((key) => {
-    toast.error(t(key));
+  const showError = useEffectEvent((key, detail) => {
+    toast.error(detail || t(key));
   });
 
   useEffect(() => {
@@ -83,10 +83,14 @@ function RandomRepeadWords() {
           showError("RANDOM_REPEAT_WORDS.CACHE_ERROR");
         }
         setConcepts(items);
-      } catch {
+      } catch (error) {
         if (!controller.signal.aborted) {
-          setErrorKey("RANDOM_REPEAT_WORDS.LOAD_ERROR");
-          showError("RANDOM_REPEAT_WORDS.LOAD_ERROR");
+          const detail = error.response?.detail;
+          const key = error.status === 404 && detail
+            ? "RANDOM_REPEAT_WORDS.NO_REPEAT_WORDS"
+            : "RANDOM_REPEAT_WORDS.LOAD_ERROR";
+          setErrorKey(key);
+          showError(key, detail);
         }
       } finally {
         if (!controller.signal.aborted) setLoading(false);

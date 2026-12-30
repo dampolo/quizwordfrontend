@@ -30,6 +30,7 @@ function AllWords() {
     nextPage,
     previousPage,
     getConcepts,
+    getRandomRepeatWords,
   } = useVocabulary();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -176,6 +177,18 @@ function AllWords() {
     params.set("target-word", String(target.id));
     params.set("language", String(target.language));
     return `/my-quiz/${word.id}/${action}?${params}`;
+  }
+
+  async function playRandomRepeadFlipCard() {
+    try {
+      await getRandomRepeatWords(language);
+      navigate(`/my-quiz/random-repeat-flip-card?${searchParams}`);
+    } catch (error) {
+      const message =
+        error.response?.detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");
+
+      toast.error(message);
+    }
   }
 
   async function playLastFlipCard() {
@@ -398,9 +411,7 @@ function AllWords() {
           <button
             type="button"
             disabled={!language}
-            onClick={() =>
-              navigate(`/my-quiz/random-repeat-flip-card?${searchParams}`)
-            }
+            onClick={playRandomRepeadFlipCard}
           >
             {t("ACTIVE_QUIZZES.START")}
           </button>

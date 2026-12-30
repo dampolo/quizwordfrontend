@@ -24,9 +24,12 @@ function Price() {
             <span className="pricing-badge">
               <span aria-hidden="true">✦</span> {t("PRICING.BADGE")}
             </span>
-          )}
+        )}
           <h1 id="pricing-title">{title}</h1>
+          {
+            !isSuperuser && 
           <p>{t("PRICE.FREE")}</p>
+          }
           {isSuperuser && <p>{t("PRICING.DESCRIPTION")}</p>}
         </header>
 

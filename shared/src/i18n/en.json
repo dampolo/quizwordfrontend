@@ -1,5 +1,12 @@
 {
   "WEBSITE": {
+    "METADATA": {
+      "TITLE": "Quiz Word | Learn Languages with Vocabulary and Quizzes",
+      "DESCRIPTION": "Learn languages with Quiz Word. Create your own vocabulary lists, categories and quizzes, and build your vocabulary step by step.",
+      "PREVIEW_DESCRIPTION": "Create your own vocabulary lists and quizzes, and build your vocabulary step by step.",
+      "IMAGE_ALT": "Quiz Word – learn languages with vocabulary and quizzes"
+    },
+    "NOSCRIPT": "Enable JavaScript in your browser to use Quiz Word.",
     "HERO": {
       "BADGE": "Progress-Focused Learning",
       "TITLE": "Welcome on",

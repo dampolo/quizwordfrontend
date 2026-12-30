@@ -1,5 +1,12 @@
 {
   "WEBSITE": {
+    "METADATA": {
+      "TITLE": "Quiz Word | Ucz się języków ze słówkami i quizami",
+      "DESCRIPTION": "Ucz się języków z Quiz Word. Twórz własne listy słówek, kategorie i quizy oraz krok po kroku poszerzaj swoje słownictwo.",
+      "PREVIEW_DESCRIPTION": "Twórz własne listy słówek i quizy oraz krok po kroku poszerzaj swoje słownictwo.",
+      "IMAGE_ALT": "Quiz Word – nauka języków ze słówkami i quizami"
+    },
+    "NOSCRIPT": "Włącz JavaScript w przeglądarce, aby korzystać z Quiz Word.",
     "HERO": {
       "BADGE": "Nauka z widocznymi postępami",
       "TITLE": "Witaj w",

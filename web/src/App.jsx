@@ -56,6 +56,7 @@ import FlipCardQuizReverse from "./quiz/my-quiz/quizzes/FlipCardQuizReverse/flip
 import Translation from "./quiz/my-quiz/Translate/Translation";
 import { TranslationProvider } from "./context/translation/TranslationProvider";
 import MultipleChoiceQuiz from "./quiz/my-quiz/quizzes/MultipleChoiceQuiz/multiple-choice-quiz";
+import { homePages } from "./i18n/home-pages";
 
 function App() {
   return (
@@ -63,7 +64,9 @@ function App() {
     <>
       <Routes>
         <Route element={<PublicLayout />}>
-          <Route path="/" element={<Website />} />
+          {Object.values(homePages).map(({ path }) => (
+            <Route key={path} path={path} element={<Website />} />
+          ))}
           <Route path="/more-examples" element={<MoreExamples />} />
           <Route path="/login" element={<Login />} />
           <Route path="/imprint" element={<Imprint />} />

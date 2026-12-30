@@ -1,13 +1,30 @@
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import PreLoader from "../../components/PreLoader/PreLoader";
 import { useAuth } from "../../context/auth/useAuth";
 import Examples from "../Examples/Examples";
 import "./website.scss";
-import { Link, Navigate } from "react-router-dom";
+import { Link, Navigate, useLocation } from "react-router-dom";
+import { getHomeMetadata, homePages } from "../../i18n/home-pages";
 
 function Website() {
   const { loading, isAuthenticated } = useAuth();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const { pathname, search, hash } = useLocation();
+  const language = i18n.resolvedLanguage ?? "en";
+  const homePath = homePages[language].path;
+
+  useEffect(() => {
+    const { title, url, names, properties } = getHomeMetadata(language);
+    document.title = title;
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", url);
+
+    for (const [attribute, entries] of Object.entries({ name: names, property: properties })) {
+      for (const [key, content] of Object.entries(entries)) {
+        document.querySelector(`meta[${attribute}="${key}"]`)?.setAttribute("content", content);
+      }
+    }
+  }, [language]);
 
   if (loading) {
     return (
@@ -19,6 +36,10 @@ function Website() {
 
   if (isAuthenticated) {
     return <Navigate to="/my-quiz" replace />;
+  }
+
+  if (pathname !== homePath) {
+    return <Navigate to={{ pathname: homePath, search, hash }} replace />;
   }
 
   return (

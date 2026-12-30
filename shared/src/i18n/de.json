@@ -1,5 +1,12 @@
 {
   "WEBSITE": {
+    "METADATA": {
+      "TITLE": "Quiz Word | Sprachen lernen mit Vokabeln & Quiz",
+      "DESCRIPTION": "Lerne Sprachen mit Quiz Word. Erstelle deine eigenen Vokabeln, Kategorien und Quizze und verbessere Schritt für Schritt deinen Wortschatz.",
+      "PREVIEW_DESCRIPTION": "Erstelle deine eigenen Vokabeln und Quizze und verbessere Schritt für Schritt deinen Wortschatz.",
+      "IMAGE_ALT": "Quiz Word – Sprachen lernen mit Vokabeln und Quiz"
+    },
+    "NOSCRIPT": "Bitte aktiviere JavaScript in deinem Browser, um Quiz Word zu nutzen.",
     "HERO": {
       "BADGE": "Fortschrittsorientiertes Lernen",
       "TITLE": "Willkomen auf",
@@ -590,6 +597,11 @@
     "EMAIL_CHANGED": "Deine E-Mail-Adresse wurde erfolgreich geändert.",
     "ACCOUNT_DELETED": "Dein Konto wurde erfolgreich gelöscht.",
     "CONTACT_SENT": "Danke für deine Nachricht!"
+  },
+  "PAGE_NOT_FOUND": {
+    "TITLE": "Seite nicht gefunden",
+    "DESCRIPTION": "Die gesuchte Seite existiert nicht.",
+    "BACK_TO_HOME": "Zur Startseite"
   },
   "VERIFY_EMAIL_REQUIRED": {
     "TITLE": "E-Mail bestätigen",

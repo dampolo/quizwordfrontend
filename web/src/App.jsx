@@ -63,6 +63,7 @@ import PaymentSuccess from "./website/Price/PaymentSuccess/payment-success";
 import PaymentCancelled from "./website/Price/PaymentCancelled/payment-cancelled";
 import ContractWithdrawal from "./website/ContractWithdrawal/contract-withdrawal";
 import TestComponent from "./quiz/my-quiz/quizzes/TestComponent/test-component";
+import { homePages } from "./i18n/home-pages";
 
 function App() {
   return (
@@ -70,7 +71,9 @@ function App() {
     <>
       <Routes>
         <Route element={<PublicLayout />}>
-          <Route path="/" element={<Website />} />
+          {Object.values(homePages).map(({ path }) => (
+            <Route key={path} path={path} element={<Website />} />
+          ))}
           <Route path="/more-examples" element={<MoreExamples />} />
           <Route path="/login" element={<Login />} />
           <Route path="/imprint" element={<Imprint />} />

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { languageNames } from "@quizword/shared/i18n";
+import { getHomeMetadata } from "../../i18n/home-pages";
 import "./footer.scss";
 
 import { Link } from "react-router-dom";
@@ -12,7 +13,7 @@ function Footer({ language, onLanguageChange }) {
     const shareData = {
       title: "Quiz Word",
       text: t("MOBILE.SHARE_TEXT"),
-      url: "https://quiz-word.com",
+      url: getHomeMetadata(language ?? "en").url,
     };
 
     try {

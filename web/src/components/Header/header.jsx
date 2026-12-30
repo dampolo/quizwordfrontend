@@ -4,10 +4,12 @@ import { useState } from "react";
 import Logo from "../Logo/logo";
 import { HashLink } from "react-router-hash-link";
 import { useTranslation } from "react-i18next";
+import { homePages } from "../../i18n/home-pages";
 
 function Header() {
   const [active, setActive] = useState("");
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const homePath = homePages[i18n.resolvedLanguage ?? "en"].path;
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -39,7 +41,7 @@ function Header() {
     <header className={`navbar${isMenuOpen ? " pos-fix" : ""}`} onBlur={handleHeaderBlur}>
       <div className="navbar__container">
         {/* Logo */}
-        <Link to="/" className="navbar__logo" onClick={closeMenu}>
+        <Link to={homePath} className="navbar__logo" onClick={closeMenu}>
           <Logo />
         </Link>
 
@@ -63,7 +65,7 @@ function Header() {
         >
           <HashLink
             smooth
-            to="/#how-it-works"
+            to={`${homePath}#how-it-works`}
             className={
               active === "how-it-works"
                 ? "navbar__link navbar__link--active"
@@ -76,7 +78,7 @@ function Header() {
 
           <HashLink
             smooth
-            to="/#how-to-use-it"
+            to={`${homePath}#how-to-use-it`}
             className={
               active === "how-to-use-it"
                 ? "navbar__link navbar__link--active"
@@ -88,7 +90,7 @@ function Header() {
           </HashLink>
 
           <HashLink
-            to="/#success-stories"
+            to={`${homePath}#success-stories`}
             className={
               active === "success-stories"
                 ? "navbar__link navbar__link--active"

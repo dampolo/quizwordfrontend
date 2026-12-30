@@ -46,7 +46,7 @@ function LoginQuiz() {
           : "/my-quiz/profile";
         navigate(profileUrl, { replace: true });
       } else {
-        navigate(`/my-quiz/all-words?language=${encodeURIComponent(language)}`);
+        navigate("/my-quiz");
       }
     } catch (err) {
       const message = err.response?.detail;

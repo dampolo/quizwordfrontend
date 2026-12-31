@@ -191,6 +191,18 @@ function AllWords() {
     }
   }
 
+  async function playRandomRepeadWords() {
+    try {
+      await getRandomRepeatWords(language);
+      navigate(`/my-quiz/random-repeat-words?${searchParams}`);
+    } catch (error) {
+      const message =
+        error.response?.detail || t("RANDOM_REPEAT_WORDS.LOAD_ERROR");
+
+      toast.error(message);
+    }
+  }
+
   async function playLastFlipCard() {
     try {
       const response = await getLastFlipCard();
@@ -419,6 +431,7 @@ function AllWords() {
 
         {/* Random Flipcard Ende*/}
 
+        {/* Random Repead Words */}
         <div className={`${styles["card"]} ${styles["random"]}`}>
           <h3>{t("YOUR_VOCABULARY.REPEAT_TITLE")}</h3>
           <p>
@@ -432,13 +445,13 @@ function AllWords() {
           <button
             type="button"
             disabled={!language}
-            onClick={() =>
-              navigate(`/my-quiz/random-repeat-words?language=${language}`)
-            }
+            onClick={playRandomRepeadWords}
           >
             {t("ACTIVE_QUIZZES.START")}
           </button>
         </div>
+        {/* Random Repead Words ENDE*/}
+
         <div className={`${styles["card"]} goal`}>
           <h3>{t("YOUR_VOCABULARY.GOAL_TITLE")}</h3>
           <p>{t("YOUR_VOCABULARY.GOAL_DESCRIPTION", { count: 20 })}</p>

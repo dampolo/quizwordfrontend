@@ -37,13 +37,15 @@ function Quizzes() {
     try {
       const quiz = await getRandomFlipCard(language);
       navigate(
-        `/my-quiz/${quiz.quiz_id}/flip-card-quiz?language=${language}&redirect=true`,
+        `/my-quiz/${quiz.quiz_id}/flip-card-quiz?language=${language ?? ""}&redirect=true`,
       );
     } catch (error) {
-      toast.error(
-        error.response?.detail ||
-          t("ACTIVE_QUIZZES.FLASHCARDS_ERROR"),
-      );
+      const { code, detail } = error.response ?? {};
+      const message = code === "NO_RANDOM_FLIPCARD_QUIZ"
+        ? t("ACTIVE_QUIZZES.RANDOM_EMPTY")
+        : detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");
+
+      toast.error(message);
     }
   }
 

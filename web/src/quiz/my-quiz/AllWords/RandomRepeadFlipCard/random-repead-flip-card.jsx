@@ -60,8 +60,10 @@ function RandomRepeadFlipCard() {
         setResult({ language, concepts });
       } catch (error) {
         if (!controller.signal.aborted) {
-          const message =
-            error.response?.detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");
+          const { code, detail } = error.response ?? {};
+          const message = code === "NO_REPEAT_WORDS"
+            ? t("RANDOM_REPEAT_WORDS.NO_REPEAT_WORDS")
+            : detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");
 
           toast.error(message);
           navigate(allWordsUrl, { replace: true });

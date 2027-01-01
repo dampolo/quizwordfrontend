@@ -179,14 +179,16 @@ function AllWords() {
     return `/my-quiz/${word.id}/${action}?${params}`;
   }
 
-  // This funktion is for "Random flashcards(english)"
   async function playRandomRepeadFlipCard() {
     try {
       await getRandomRepeatWords(language);
       navigate(`/my-quiz/random-repeat-flip-card?${searchParams}`);
     } catch (error) {
-      const message =
-        error.response?.detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");      
+      const { code, detail } = error.response ?? {};
+      const message = code === "NO_REPEAT_WORDS"
+        ? t("RANDOM_REPEAT_WORDS.NO_REPEAT_WORDS")
+        : detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");
+
       toast.error(message);
     }
   }

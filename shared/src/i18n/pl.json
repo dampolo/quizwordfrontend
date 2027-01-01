@@ -424,6 +424,7 @@
     "CREATED": "Utworzono",
     "RANDOM_TITLE": "Losowe fiszki",
     "RANDOM_DESCRIPTION": "Rozpocznij naukę z fiszkami z losowego quizu.",
+    "RANDOM_EMPTY": "Nie znaleziono pasującego quizu.",
     "START": "Rozpocznij",
     "CLOSE_PREVIEW": "Zamknij podgląd",
     "EDIT_WORD": "Edytuj słowo",

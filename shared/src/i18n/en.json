@@ -410,6 +410,7 @@
     "CREATED": "Created",
     "RANDOM_TITLE": "Random flashcards",
     "RANDOM_DESCRIPTION": "Start the flashcards from a random quiz.",
+    "RANDOM_EMPTY": "No matching quiz found.",
     "START": "Start",
     "CLOSE_PREVIEW": "Close preview",
     "EDIT_WORD": "Edit word",

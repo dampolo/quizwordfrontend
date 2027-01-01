@@ -410,6 +410,7 @@
     "CREATED": "Erstellt",
     "RANDOM_TITLE": "Zufällige Karteikarten",
     "RANDOM_DESCRIPTION": "Starte die Karteikarten eines zufälligen Quizzes.",
+    "RANDOM_EMPTY": "Kein passendes Quiz gefunden.",
     "START": "Start",
     "CLOSE_PREVIEW": "Vorschau schließen",
     "EDIT_WORD": "Wort bearbeiten",

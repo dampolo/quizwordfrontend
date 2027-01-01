@@ -242,9 +242,8 @@ export function QuizProvider({
   async function getRandomFlipCard(language) {
     setLoadFlipCard(true);
     try {
-      const response = await apiFetch(
-        `${api}random-flipcard-quiz/?language=${language}`,
-      );
+      const query = language ? `?${new URLSearchParams({ language })}` : "";
+      const response = await apiFetch(`${api}random-flipcard-quiz/${query}`);
 
       const data = await response.json();
 

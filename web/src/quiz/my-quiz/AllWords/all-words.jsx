@@ -233,8 +233,15 @@ function AllWords() {
         t("YOUR_VOCABULARY.QUIZ_CREATED", { quizName: response.quiz_name }),
       );
     } catch (error) {
-      const message =
-        error.response?.detail || t("YOUR_VOCABULARY.CREATE_ERROR");
+      const { code, detail, required_count: requiredCount } = error.response ?? {};
+      let message;
+      if (code === "INVALID_QUIZ_LANGUAGE") {
+        message = t("YOUR_VOCABULARY.RANDOM_QUIZ_INVALID_LANGUAGE");
+      } else if (code === "NOT_ENOUGH_QUIZ_WORDS") {
+        message = t("YOUR_VOCABULARY.RANDOM_QUIZ_NOT_ENOUGH_WORDS", { count: requiredCount });
+      } else {
+        message = detail || t("YOUR_VOCABULARY.CREATE_ERROR");
+      }
 
       toast.error(message);
     }

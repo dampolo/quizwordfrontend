@@ -270,6 +270,8 @@
     "RANDOM_QUIZ": "Zufälliges Quiz",
     "RANDOM_QUIZ_DESCRIPTION": "Erstelle ein Quiz aus {{count}} zufälligen Wörtern.",
     "RANDOM_QUIZ_LANGUAGE": "Erstelle ein Quiz auf {{language}} aus {{count}} zufälligen Wörtern.",
+    "RANDOM_QUIZ_INVALID_LANGUAGE": "Bitte wähle eine gültige Sprache für das Quiz aus.",
+    "RANDOM_QUIZ_NOT_ENOUGH_WORDS": "Für dieses Sprachpaar brauchst du mindestens {{count}} Wörter.",
     "LAST_FLASHCARDS": "Setze deine letzten Karteikarten fort.",
     "LAST_FLASHCARDS_ERROR": "Die letzten Karteikarten konnten nicht geladen werden.",
     "CLOSE": "Schließen",

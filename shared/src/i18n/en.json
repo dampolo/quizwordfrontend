@@ -270,6 +270,8 @@
     "RANDOM_QUIZ": "Random quiz",
     "RANDOM_QUIZ_DESCRIPTION": "Create a quiz from {{count}} random words.",
     "RANDOM_QUIZ_LANGUAGE": "Create a quiz in {{language}} from {{count}} random words.",
+    "RANDOM_QUIZ_INVALID_LANGUAGE": "Choose a valid language for the quiz.",
+    "RANDOM_QUIZ_NOT_ENOUGH_WORDS": "You need at least {{count}} words for this language pair.",
     "LAST_FLASHCARDS": "Resume your last flashcards.",
     "LAST_FLASHCARDS_ERROR": "The last flashcards could not be loaded.",
     "CLOSE": "Close",

@@ -276,6 +276,8 @@
     "RANDOM_QUIZ": "Losowy quiz",
     "RANDOM_QUIZ_DESCRIPTION": "Utwórz quiz z losowymi słowami ({{count}}).",
     "RANDOM_QUIZ_LANGUAGE": "Utwórz quiz z losowymi słowami (język: {{language}}, liczba słów: {{count}}).",
+    "RANDOM_QUIZ_INVALID_LANGUAGE": "Wybierz prawidłowy język quizu.",
+    "RANDOM_QUIZ_NOT_ENOUGH_WORDS": "Dla tej pary języków potrzebujesz co najmniej {{count}} słów.",
     "LAST_FLASHCARDS": "Wróć do ostatnio używanych fiszek.",
     "LAST_FLASHCARDS_ERROR": "Nie udało się wczytać ostatnio używanych fiszek.",
     "CLOSE": "Zamknij",

@@ -185,9 +185,10 @@ function AllWords() {
       navigate(`/my-quiz/random-repeat-flip-card?${searchParams}`);
     } catch (error) {
       const { code, detail } = error.response ?? {};
-      const message = code === "NO_REPEAT_WORDS"
-        ? t("RANDOM_REPEAT_WORDS.NO_REPEAT_WORDS")
-        : detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");
+      const message =
+        code === "NO_REPEAT_WORDS"
+          ? t("RANDOM_REPEAT_WORDS.NO_REPEAT_WORDS")
+          : detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");
 
       toast.error(message);
     }
@@ -198,8 +199,11 @@ function AllWords() {
       await getRandomRepeatWords(language);
       navigate(`/my-quiz/random-repeat-words?${searchParams}`);
     } catch (error) {
+      const { code, detail } = error.response ?? {};
       const message =
-        error.response?.detail || t("RANDOM_REPEAT_WORDS.LOAD_ERROR");
+        code === "NO_REPEAT_WORDS"
+          ? t("RANDOM_REPEAT_WORDS.NO_REPEAT_WORDS")
+          : detail || t("ACTIVE_QUIZZES.FLASHCARDS_ERROR");
 
       toast.error(message);
     }
@@ -213,9 +217,10 @@ function AllWords() {
       );
     } catch (error) {
       const { code, detail } = error.response ?? {};
-      const message = code === "NO_LAST_FLIPCARD_QUIZ"
-        ? t("ACTIVE_QUIZZES.EMPTY")
-        : detail || t("YOUR_VOCABULARY.LAST_FLASHCARDS_ERROR");
+      const message =
+        code === "NO_LAST_FLIPCARD_QUIZ"
+          ? t("ACTIVE_QUIZZES.EMPTY")
+          : detail || t("YOUR_VOCABULARY.LAST_FLASHCARDS_ERROR");
 
       toast.error(message);
     }
@@ -371,9 +376,7 @@ function AllWords() {
               </div>
 
               <div className={styles["actions"]}>
-                <Link
-                  to={getWordUrl(word, "edit-word")}
-                >
+                <Link to={getWordUrl(word, "edit-word")}>
                   <img
                     src="/assets/edit.svg"
                     alt={t("ACTIVE_QUIZZES.EDIT_WORD")}

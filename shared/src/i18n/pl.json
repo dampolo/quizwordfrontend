@@ -431,6 +431,7 @@
     "CLOSE_PREVIEW": "Zamknij podgląd",
     "EDIT_WORD": "Edytuj słowo",
     "LAST_DESCRIPTION": "Rozpocznij ostatni quiz.",
+    "LAST_EMPTY": "Nie masz jeszcze żadnych podejść do quizów.",
     "LAST_ERROR": "Nie udało się wczytać ostatniego quizu.",
     "TITLE": "Aktywne quizy",
     "DESCRIPTION": "Kontynuuj naukę. Sprawdź znajomość ostatnio dodanych słówek lub poćwicz to, co sprawia Ci trudność.",

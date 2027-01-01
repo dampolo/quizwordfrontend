@@ -16,9 +16,13 @@ function PlayLastQuiz({ redirect = false }) {
         `/my-quiz/${quiz.quiz_id}/play-quiz?language=${quiz.target_language}${redirect ? "&redirect=true" : ""}`,
       );
     } catch (error) {
-      toast.error(
-        error.response?.detail || t("ACTIVE_QUIZZES.LAST_ERROR"),
-      );
+      const { code, detail } = error.response ?? {};
+      const message =
+        code === "NO_QUIZ_ATTEMPT"
+          ? t("ACTIVE_QUIZZES.LAST_EMPTY")
+          : detail || t("ACTIVE_QUIZZES.LAST_ERROR");
+
+      toast.error(message);
     }
   }
 

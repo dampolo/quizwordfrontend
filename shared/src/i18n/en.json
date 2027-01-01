@@ -417,6 +417,7 @@
     "CLOSE_PREVIEW": "Close preview",
     "EDIT_WORD": "Edit word",
     "LAST_DESCRIPTION": "Start your last quiz.",
+    "LAST_EMPTY": "You haven't played a quiz yet.",
     "LAST_ERROR": "The last quiz could not be loaded.",
     "TITLE": "Active Quizzes",
     "DESCRIPTION": "Continue your learning journey. Test your knowledge on recently added vocabulary or focus on your weak areas.",

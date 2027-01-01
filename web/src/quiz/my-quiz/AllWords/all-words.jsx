@@ -210,8 +210,10 @@ function AllWords() {
         `/my-quiz/${response.quiz_id}/flip-card-quiz?language=${response?.target_language}`,
       );
     } catch (error) {
-      const message =
-        error.response?.detail || t("YOUR_VOCABULARY.LAST_FLASHCARDS_ERROR");
+      const { code, detail } = error.response ?? {};
+      const message = code === "NO_LAST_FLIPCARD_QUIZ"
+        ? t("ACTIVE_QUIZZES.EMPTY")
+        : detail || t("YOUR_VOCABULARY.LAST_FLASHCARDS_ERROR");
 
       toast.error(message);
     }
